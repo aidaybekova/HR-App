@@ -1,0 +1,362 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Department" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Add Department" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === BACK LINK === */
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+        transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* === PAGE HEADER === */
+    .form-page-header {
+        margin-bottom: 24px;
+    }
+    .form-page-header h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .form-page-header p {
+        color: var(--text-muted); font-size: 14px;
+    }
+
+    /* === ALERTS === */
+    .alert {
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .alert.error {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #FCA5A5;
+    }
+
+    /* === FORM WRAPPER ===
+       Center the form, max-width readable like a settings page */
+    .form-wrap {
+        max-width: 720px;
+    }
+
+    /* === SECTION === */
+    .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        margin-bottom: 18px;
+    }
+    .section-title {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+    .section-title svg {
+        width: 16px; height: 16px;
+        color: var(--indigo);
+    }
+
+    /* === FIELD GRID === */
+    .field-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 16px 20px;
+    }
+    @media (max-width: 700px) {
+        .field-grid { grid-template-columns: 1fr; }
+    }
+    .field-full { grid-column: 1 / -1; }
+
+    .form-field { display: flex; flex-direction: column; }
+    .form-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .form-label .required { color: #F87171; margin-left: 3px; }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        width: 100%;
+        transition: all 0.15s;
+    }
+    .form-textarea { resize: vertical; min-height: 80px; }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+    .form-select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 36px;
+    }
+    .form-input.has-error,
+    .form-select.has-error,
+    .form-textarea.has-error {
+        border-color: #EF4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    .form-help {
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-top: 6px;
+    }
+    .form-error {
+        font-size: 12px;
+        color: #F87171;
+        margin-top: 6px;
+        font-weight: 500;
+    }
+
+    /* === CHECKBOX === */
+    .form-check-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        cursor: pointer;
+        transition: border-color 0.15s;
+    }
+    .form-check-row:hover { border-color: var(--indigo); }
+    .form-check-row input[type="checkbox"] {
+        width: 18px; height: 18px;
+        accent-color: var(--indigo);
+        cursor: pointer;
+    }
+    .form-check-label {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* === ACTIONS === */
+    .form-actions {
+        display: flex; align-items: center; justify-content: flex-end;
+        gap: 10px;
+        padding-top: 22px;
+    }
+    .btn-cancel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 14px; font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .btn-cancel:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .btn-submit {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 11px 24px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 14px; font-weight: 600;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        transition: all 0.15s;
+    }
+    .btn-submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'employees:dept_list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to departments" %}
+</a>
+
+<div class="form-page-header">
+    <h1>{% trans "Add new department" %}</h1>
+    <p>{% trans "Create a new department in your organization." %}</p>
+</div>
+
+{% if form.non_field_errors %}
+<div class="alert error">
+    {{ form.non_field_errors }}
+</div>
+{% endif %}
+
+<div class="form-wrap">
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <!-- ===== BASIC INFO ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+            </svg>
+            {% trans "Department Info" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field">
+                <label class="form-label" for="{{ form.name.id_for_label }}">
+                    {{ form.name.label }} <span class="required">*</span>
+                </label>
+                <input type="text"
+                       name="{{ form.name.name }}"
+                       id="{{ form.name.id_for_label }}"
+                       value="{{ form.name.value|default:'' }}"
+                       class="form-input {% if form.name.errors %}has-error{% endif %}"
+                       placeholder="{% trans 'e.g. Information Technology' %}"
+                       required>
+                {% for err in form.name.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.code.id_for_label }}">
+                    {{ form.code.label }} <span class="required">*</span>
+                </label>
+                <input type="text"
+                       name="{{ form.code.name }}"
+                       id="{{ form.code.id_for_label }}"
+                       value="{{ form.code.value|default:'' }}"
+                       class="form-input {% if form.code.errors %}has-error{% endif %}"
+                       placeholder="IT"
+                       style="text-transform: uppercase;"
+                       maxlength="10"
+                       required>
+                <div class="form-help">{{ form.code.help_text }}</div>
+                {% for err in form.code.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field field-full">
+                <label class="form-label" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                <textarea name="{{ form.description.name }}"
+                          id="{{ form.description.id_for_label }}"
+                          class="form-textarea {% if form.description.errors %}has-error{% endif %}"
+                          rows="3"
+                          placeholder="{% trans 'What does this department do?' %}">{{ form.description.value|default:'' }}</textarea>
+                {% for err in form.description.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HIERARCHY & LEADERSHIP ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            {% trans "Hierarchy & Leadership" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field">
+                <label class="form-label" for="{{ form.parent.id_for_label }}">{{ form.parent.label }}</label>
+                <select name="{{ form.parent.name }}"
+                        id="{{ form.parent.id_for_label }}"
+                        class="form-select {% if form.parent.errors %}has-error{% endif %}">
+                    <option value="">{% trans "— None (top-level) —" %}</option>
+                    {% for d in form.parent.field.queryset %}
+                    <option value="{{ d.id }}"
+                            {% if form.parent.value|stringformat:"s" == d.id|stringformat:"s" %}selected{% endif %}>
+                        {{ d.name }} ({{ d.code }})
+                    </option>
+                    {% endfor %}
+                </select>
+                <div class="form-help">{{ form.parent.help_text }}</div>
+                {% for err in form.parent.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.head.id_for_label }}">{{ form.head.label }}</label>
+                <select name="{{ form.head.name }}"
+                        id="{{ form.head.id_for_label }}"
+                        class="form-select {% if form.head.errors %}has-error{% endif %}">
+                    <option value="">{% trans "— Not assigned —" %}</option>
+                    {% for u in form.head.field.queryset %}
+                    <option value="{{ u.id }}"
+                            {% if form.head.value|stringformat:"s" == u.id|stringformat:"s" %}selected{% endif %}>
+                        {{ u.full_name }} ({{ u.get_role_display }})
+                    </option>
+                    {% endfor %}
+                </select>
+                <div class="form-help">{{ form.head.help_text }}</div>
+                {% for err in form.head.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field field-full">
+                <label class="form-check-row" for="{{ form.is_active.id_for_label }}">
+                    <input type="checkbox"
+                           name="{{ form.is_active.name }}"
+                           id="{{ form.is_active.id_for_label }}"
+                           {% if form.is_active.value %}checked{% endif %}>
+                    <span class="form-check-label">{% trans "Active" %}</span>
+                </label>
+                {% for err in form.is_active.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACTIONS ===== -->
+    <div class="form-actions">
+        <a href="{% url 'employees:dept_list' %}" class="btn-cancel">{% trans "Cancel" %}</a>
+        <button type="submit" class="btn-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            {% trans "Create Department" %}
+        </button>
+    </div>
+</form>
+</div>
+
+{% endblock %}

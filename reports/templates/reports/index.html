@@ -1,0 +1,866 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Reports & Analytics" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Reports & Analytics" %}{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+    /* ===== PAGE HEADER ===== */
+    .page-head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 22px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .page-head h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .page-head p {
+        color: var(--text-muted); font-size: 14px;
+    }
+    .page-head-actions {
+        display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .btn-export {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 16px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px; font-weight: 500;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 8px;
+        transition: all 0.15s;
+    }
+    .btn-export:hover {
+        border-color: var(--indigo);
+        color: var(--indigo);
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-bar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+    }
+    .filter-field { display: flex; flex-direction: column; gap: 4px; }
+    .filter-field-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        font-weight: 600;
+    }
+    .filter-select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 30px 8px 12px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        min-width: 160px;
+    }
+    .filter-apply {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+        display: flex; gap: 4px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 20px;
+        max-width: 540px;
+    }
+    .tab-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: all 0.15s;
+    }
+    .tab-btn.active {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .tab-btn svg { width: 14px; height: 14px; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ===== KPI CARDS ===== */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+    .kpi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+    .kpi-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 3px; height: 100%;
+        background: var(--accent);
+    }
+    .kpi-card.indigo { --accent: linear-gradient(180deg, var(--indigo), var(--violet)); }
+    .kpi-card.green  { --accent: linear-gradient(180deg, #10B981, #059669); }
+    .kpi-card.amber  { --accent: linear-gradient(180deg, #F59E0B, #D97706); }
+    .kpi-card.pink   { --accent: linear-gradient(180deg, var(--pink), #BE185D); }
+    .kpi-card.blue   { --accent: linear-gradient(180deg, #3B82F6, #1D4ED8); }
+    .kpi-card.violet { --accent: linear-gradient(180deg, var(--violet), var(--pink)); }
+    .kpi-card.red    { --accent: linear-gradient(180deg, #EF4444, #DC2626); }
+
+    .kpi-label {
+        font-size: 11px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 600; margin-bottom: 6px;
+    }
+    .kpi-value {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+    .kpi-sub {
+        font-size: 11px;
+        color: var(--text-dim);
+    }
+
+    /* ===== CHART GRID ===== */
+    .chart-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 22px;
+    }
+    @media (max-width: 1100px) {
+        .chart-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+    }
+    .chart-card-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+    }
+    .chart-canvas-wrap {
+        position: relative;
+        height: 280px;
+    }
+
+    /* ===== TOP TABLES ===== */
+    .top-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+    .top-card-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+    }
+    .top-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .top-table tbody tr {
+        border-bottom: 1px solid var(--border);
+    }
+    .top-table tbody tr:last-child { border-bottom: none; }
+    .top-table td {
+        padding: 10px 0;
+    }
+    .top-rank {
+        font-weight: 800;
+        color: var(--indigo);
+        font-family: 'SF Mono', Consolas, monospace;
+        width: 30px;
+    }
+    .top-name {
+        font-weight: 600;
+        color: var(--text);
+    }
+    .top-sub {
+        font-size: 11px;
+        color: var(--text-dim);
+    }
+    .top-value {
+        text-align: right;
+        font-weight: 700;
+        font-family: 'SF Mono', Consolas, monospace;
+        color: var(--text);
+    }
+
+    .empty-mini {
+        padding: 30px 12px;
+        text-align: center;
+        color: var(--text-dim);
+        font-size: 13px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <h1>{% trans "Reports & Analytics" %}</h1>
+        <p>{% trans "Workforce, leave, and attendance insights across the organization." %}</p>
+    </div>
+    <div class="page-head-actions">
+        <a href="{% url 'reports:export_employees' %}" class="btn-export">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            {% trans "Export Employees" %}
+        </a>
+        <a href="{% url 'reports:export_leave' %}" class="btn-export">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            {% trans "Export Leave" %}
+        </a>
+    </div>
+</div>
+
+<!-- ===== FILTER BAR ===== -->
+<form method="get" class="filter-bar">
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Year" %}</label>
+        <select name="year" class="filter-select">
+            {% for y in year_choices %}
+            <option value="{{ y }}" {% if selected_year == y %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+            <option value="all" {% if selected_year == "all" %}selected{% endif %}>{% trans "All time" %}</option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Department" %}</label>
+        <select name="department" class="filter-select">
+            <option value="">{% trans "All departments" %}</option>
+            {% for d in departments_for_filter %}
+            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="filter-apply">{% trans "Apply" %}</button>
+</form>
+
+<!-- ===== TABS ===== -->
+<div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="workforce" onclick="switchTab('workforce')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+        </svg>
+        {% trans "Workforce" %}
+    </button>
+    <button type="button" class="tab-btn" data-tab="leave" onclick="switchTab('leave')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        {% trans "Leave" %}
+    </button>
+    <button type="button" class="tab-btn" data-tab="attendance" onclick="switchTab('attendance')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        {% trans "Attendance" %}
+    </button>
+</div>
+
+<!-- =================================================================== -->
+<!-- TAB 1: WORKFORCE                                                    -->
+<!-- =================================================================== -->
+<div id="tab-workforce" class="tab-pane active">
+
+    <div class="kpi-grid">
+        <div class="kpi-card indigo">
+            <div class="kpi-label">{% trans "Total Employees" %}</div>
+            <div class="kpi-value">{{ workforce_total }}</div>
+            <div class="kpi-sub">{% trans "All on file" %}</div>
+        </div>
+        <div class="kpi-card green">
+            <div class="kpi-label">{% trans "Active" %}</div>
+            <div class="kpi-value">{{ workforce_active }}</div>
+            <div class="kpi-sub">{% trans "Currently employed" %}</div>
+        </div>
+        <div class="kpi-card amber">
+            <div class="kpi-label">{% trans "On Leave Today" %}</div>
+            <div class="kpi-value">{{ on_leave_today }}</div>
+            <div class="kpi-sub">{% trans "Approved leave covering today" %}</div>
+        </div>
+        <div class="kpi-card pink">
+            <div class="kpi-label">{% trans "New Hires" %}</div>
+            <div class="kpi-value">{{ new_hires }}</div>
+            <div class="kpi-sub">{% trans "Last 30 days" %}</div>
+        </div>
+        <div class="kpi-card blue">
+            <div class="kpi-label">{% trans "Departments" %}</div>
+            <div class="kpi-value">{{ departments_count }}</div>
+            <div class="kpi-sub">{% trans "Active departments" %}</div>
+        </div>
+        <div class="kpi-card violet">
+            <div class="kpi-label">{% trans "Avg Tenure" %}</div>
+            <div class="kpi-value">{{ avg_tenure_years }}<span style="font-size: 16px; font-weight: 600;"> {% trans "yrs" %}</span></div>
+            <div class="kpi-sub">{% trans "Across all employees" %}</div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Headcount by Department" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartHeadcountByDept"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Employees by Status" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartStatusDist"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Hires per Month" %} ({% trans "last 12 months" %})</div>
+            <div class="chart-canvas-wrap"><canvas id="chartHiresByMonth"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Gender Distribution" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartGenderDist"></canvas></div>
+        </div>
+    </div>
+
+    <div class="top-card">
+        <div class="top-card-title">{% trans "Top 5 Departments by Headcount" %}</div>
+        <table class="top-table">
+            <tbody>
+            {% for d in top_departments %}
+                <tr>
+                    <td class="top-rank">#{{ forloop.counter }}</td>
+                    <td><div class="top-name">{{ d.label }}</div></td>
+                    <td class="top-value">{{ d.count }} {% trans "employees" %}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="empty-mini">{% trans "No data" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- =================================================================== -->
+<!-- TAB 2: LEAVE                                                         -->
+<!-- =================================================================== -->
+<div id="tab-leave" class="tab-pane">
+
+    <div class="kpi-grid">
+        <div class="kpi-card indigo">
+            <div class="kpi-label">{% trans "Total Days Used" %}</div>
+            <div class="kpi-value">{{ total_days_used|floatformat:"-1" }}</div>
+            <div class="kpi-sub">{% trans "Approved leave only" %}</div>
+        </div>
+        <div class="kpi-card green">
+            <div class="kpi-label">{% trans "Approval Rate" %}</div>
+            <div class="kpi-value">{{ approval_rate }}<span style="font-size: 18px; font-weight: 600;">%</span></div>
+            <div class="kpi-sub">{% trans "Of decided requests" %}</div>
+        </div>
+        <div class="kpi-card amber">
+            <div class="kpi-label">{% trans "Pending" %}</div>
+            <div class="kpi-value">{{ leave_pending }}</div>
+            <div class="kpi-sub">{% trans "Awaiting decision" %}</div>
+        </div>
+        <div class="kpi-card pink">
+            <div class="kpi-label">{% trans "Most Used Type" %}</div>
+            <div class="kpi-value" style="font-size: 18px;">{{ most_used_type }}</div>
+            <div class="kpi-sub">{% trans "By days approved" %}</div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Leave Days by Department" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartLeaveByDept"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Request Status Distribution" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartLeaveStatusDist"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Requests per Month" %} ({% trans "last 12 months" %})</div>
+            <div class="chart-canvas-wrap"><canvas id="chartLeaveByMonth"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Days by Leave Type" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartLeaveByType"></canvas></div>
+        </div>
+    </div>
+
+    <div class="top-card">
+        <div class="top-card-title">{% trans "Top 5 Employees by Leave Days Used" %}</div>
+        <table class="top-table">
+            <tbody>
+            {% for e in top_employees %}
+                <tr>
+                    <td class="top-rank">#{{ forloop.counter }}</td>
+                    <td>
+                        <div class="top-name">{{ e.name }}</div>
+                        <div class="top-sub">{{ e.employee_id }} · {{ e.department }}</div>
+                    </td>
+                    <td class="top-value">{{ e.days|floatformat:"-1" }} {% trans "days" %}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="empty-mini">{% trans "No approved leave yet" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- =================================================================== -->
+<!-- TAB 3: ATTENDANCE                                                    -->
+<!-- =================================================================== -->
+<div id="tab-attendance" class="tab-pane">
+
+    <div class="kpi-grid">
+        <div class="kpi-card green">
+            <div class="kpi-label">{% trans "Attendance Rate" %}</div>
+            <div class="kpi-value">{{ attendance_rate }}<span style="font-size: 18px; font-weight: 600;">%</span></div>
+            <div class="kpi-sub">{% trans "Last 30 days" %}</div>
+        </div>
+        <div class="kpi-card indigo">
+            <div class="kpi-label">{% trans "Total Hours" %}</div>
+            <div class="kpi-value">{{ total_hours_30|floatformat:"-1" }}</div>
+            <div class="kpi-sub">{% trans "Last 30 days" %}</div>
+        </div>
+        <div class="kpi-card amber">
+            <div class="kpi-label">{% trans "Avg Late (min)" %}</div>
+            <div class="kpi-value">{{ avg_late_min|floatformat:"-1" }}</div>
+            <div class="kpi-sub">{% trans "Per late arrival" %}</div>
+        </div>
+        <div class="kpi-card red">
+            <div class="kpi-label">{% trans "Days w/ Absences" %}</div>
+            <div class="kpi-value">{{ days_with_absences }}</div>
+            <div class="kpi-sub">{% trans "Days with at least one" %}</div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Avg Hours by Department" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartAvgHoursByDept"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Attendance Status Distribution" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartAttStatusDist"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Daily Attendance Rate (30 days)" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartDailyRate"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">{% trans "Late Minutes by Department" %}</div>
+            <div class="chart-canvas-wrap"><canvas id="chartLateByDept"></canvas></div>
+        </div>
+    </div>
+
+    <div class="top-card">
+        <div class="top-card-title">{% trans "Top 5 Late Employees" %} ({% trans "last 30 days" %})</div>
+        <table class="top-table">
+            <tbody>
+            {% for e in top_late %}
+                <tr>
+                    <td class="top-rank">#{{ forloop.counter }}</td>
+                    <td>
+                        <div class="top-name">{{ e.name }}</div>
+                        <div class="top-sub">{{ e.employee_id }} · {{ e.department }}</div>
+                    </td>
+                    <td class="top-value">{{ e.late }} {% trans "min" %}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="empty-mini">{% trans "No late arrivals — great team!" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{# Data for Chart.js — emitted as JSON via the json_script filter #}
+{{ by_dept_data|json_script:"data-by-dept" }}
+{{ status_dist_data|json_script:"data-status-dist" }}
+{{ hires_by_month|json_script:"data-hires-month" }}
+{{ gender_dist_data|json_script:"data-gender-dist" }}
+{{ by_dept_leave_data|json_script:"data-leave-by-dept" }}
+{{ leave_status_data|json_script:"data-leave-status" }}
+{{ leave_by_month|json_script:"data-leave-month" }}
+{{ by_type_data|json_script:"data-by-type" }}
+{{ avg_hours_by_dept_data|json_script:"data-avg-hours-by-dept" }}
+{{ att_status_data|json_script:"data-att-status" }}
+{{ daily_rate_data|json_script:"data-daily-rate" }}
+{{ late_by_dept_data|json_script:"data-late-by-dept" }}
+
+<script>
+// ============ TAB SWITCHING ============
+function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    // Force a resize so charts in the now-visible tab render correctly
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 10);
+}
+
+// ============ CHART DEFAULTS ============
+Chart.defaults.color = '#94A3B8';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+
+const PALETTE = [
+    '#4F46E5', '#7C3AED', '#EC4899', '#F59E0B',
+    '#10B981', '#3B82F6', '#EF4444', '#06B6D4',
+    '#8B5CF6', '#F97316', '#84CC16', '#A855F7',
+];
+
+function readData(id) {
+    const el = document.getElementById(id);
+    if (!el) return [];
+    try { return JSON.parse(el.textContent); } catch (e) { return []; }
+}
+
+// ============ WORKFORCE CHARTS ============
+
+// Headcount by Department (bar)
+{
+    const data = readData('data-by-dept');
+    new Chart(document.getElementById('chartHeadcountByDept'), {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Employees',
+                data: data.map(d => d.count),
+                backgroundColor: data.map((_, i) => PALETTE[i % PALETTE.length]),
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+
+// Status Distribution (doughnut)
+{
+    const data = readData('data-status-dist');
+    new Chart(document.getElementById('chartStatusDist'), {
+        type: 'doughnut',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                data: data.map(d => d.count),
+                backgroundColor: ['#10B981', '#F59E0B', '#EF4444', '#94A3B8', '#7C3AED'],
+                borderColor: 'rgba(0,0,0,0)',
+                borderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            cutout: '60%',
+        }
+    });
+}
+
+// Hires by Month (bar)
+{
+    const data = readData('data-hires-month');
+    new Chart(document.getElementById('chartHiresByMonth'), {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Hires',
+                data: data.map(d => d.count),
+                backgroundColor: '#7C3AED',
+                borderRadius: 4,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+
+// Gender Distribution (doughnut)
+{
+    const data = readData('data-gender-dist');
+    new Chart(document.getElementById('chartGenderDist'), {
+        type: 'doughnut',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                data: data.map(d => d.count),
+                backgroundColor: ['#3B82F6', '#EC4899', '#94A3B8'],
+                borderColor: 'rgba(0,0,0,0)',
+                borderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            cutout: '60%',
+        }
+    });
+}
+
+// ============ LEAVE CHARTS ============
+
+// Leave days by department (bar)
+{
+    const data = readData('data-leave-by-dept');
+    new Chart(document.getElementById('chartLeaveByDept'), {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Days',
+                data: data.map(d => d.count),
+                backgroundColor: data.map((_, i) => PALETTE[i % PALETTE.length]),
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+// Leave status distribution (doughnut)
+{
+    const data = readData('data-leave-status');
+    new Chart(document.getElementById('chartLeaveStatusDist'), {
+        type: 'doughnut',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                data: data.map(d => d.count),
+                backgroundColor: ['#F59E0B', '#10B981', '#EF4444', '#94A3B8'],
+                borderColor: 'rgba(0,0,0,0)',
+                borderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            cutout: '60%',
+        }
+    });
+}
+
+// Leave per month (line)
+{
+    const data = readData('data-leave-month');
+    new Chart(document.getElementById('chartLeaveByMonth'), {
+        type: 'line',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Requests',
+                data: data.map(d => d.count),
+                borderColor: '#4F46E5',
+                backgroundColor: 'rgba(79, 70, 229, 0.15)',
+                tension: 0.35,
+                fill: true,
+                pointRadius: 4,
+                pointBackgroundColor: '#4F46E5',
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+
+// Days by leave type (bar — uses each type's actual color from DB)
+{
+    const data = readData('data-by-type');
+    new Chart(document.getElementById('chartLeaveByType'), {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Days',
+                data: data.map(d => d.count),
+                backgroundColor: data.map(d => d.color || '#4F46E5'),
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+// ============ ATTENDANCE CHARTS ============
+
+// Avg hours by department (bar)
+{
+    const data = readData('data-avg-hours-by-dept');
+    new Chart(document.getElementById('chartAvgHoursByDept'), {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Avg Hours',
+                data: data.map(d => d.count),
+                backgroundColor: data.map((_, i) => PALETTE[i % PALETTE.length]),
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+// Attendance status distribution (doughnut)
+{
+    const data = readData('data-att-status');
+    new Chart(document.getElementById('chartAttStatusDist'), {
+        type: 'doughnut',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                data: data.map(d => d.count),
+                backgroundColor: ['#10B981', '#F59E0B', '#EF4444', '#7C3AED', '#94A3B8'],
+                borderColor: 'rgba(0,0,0,0)',
+                borderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            cutout: '60%',
+        }
+    });
+}
+
+// Daily attendance rate (line)
+{
+    const data = readData('data-daily-rate');
+    new Chart(document.getElementById('chartDailyRate'), {
+        type: 'line',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Attendance %',
+                data: data.map(d => d.count),
+                borderColor: '#10B981',
+                backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                tension: 0.35,
+                fill: true,
+                pointRadius: 3,
+                pointBackgroundColor: '#10B981',
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: v => v + '%' }
+                }
+            }
+        }
+    });
+}
+
+// Late minutes by department (bar)
+{
+    const data = readData('data-late-by-dept');
+    new Chart(document.getElementById('chartLateByDept'), {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.label),
+            datasets: [{
+                label: 'Late Minutes',
+                data: data.map(d => d.count),
+                backgroundColor: '#F59E0B',
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,701 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Review" %}: {{ review.employee.user.full_name }} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Performance Review" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* ===== HERO ===== */
+    .review-hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+    }
+    .review-hero::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 280px; height: 280px;
+        background: radial-gradient(circle, rgba(79, 70, 229, 0.15), transparent 70%);
+        border-radius: 50%;
+        transform: translate(40%, -40%);
+        pointer-events: none;
+    }
+    .review-hero > * { position: relative; z-index: 1; }
+
+    .review-hero-top {
+        display: flex; align-items: center; gap: 16px;
+        margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .review-avatar {
+        width: 64px; height: 64px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 22px;
+    }
+    .review-emp-info { flex: 1; min-width: 0; }
+    .review-emp-name {
+        font-size: 22px; font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+    .review-emp-meta {
+        font-size: 13px; color: var(--text-muted);
+        margin-top: 4px;
+    }
+    .review-cycle-info {
+        text-align: right;
+    }
+    .review-cycle-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        font-weight: 600;
+    }
+    .review-cycle-name {
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: 3px;
+    }
+
+    .status-pill-big {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .status-pill-big.draft          { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+    .status-pill-big.self_review    { background: rgba(59, 130, 246, 0.18); color: #60A5FA; }
+    .status-pill-big.manager_review { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .status-pill-big.completed      { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+
+    .overall-score {
+        display: flex; align-items: center; gap: 14px;
+        padding: 16px 20px;
+        background: rgba(79, 70, 229, 0.1);
+        border: 1px solid rgba(79, 70, 229, 0.3);
+        border-radius: 12px;
+        margin-top: 16px;
+    }
+    .overall-score-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+    .overall-score-value {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text);
+    }
+    .overall-score-out {
+        font-size: 18px;
+        color: var(--text-dim);
+        font-weight: 600;
+    }
+
+    /* ===== PANELS ===== */
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+    .panel-head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 16px;
+        flex-wrap: wrap; gap: 10px;
+    }
+    .panel-title {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+    }
+    .panel-actions { display: flex; gap: 8px; }
+
+    .btn-ai {
+        background: linear-gradient(135deg, #8B5CF6, #EC4899);
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 12px; font-weight: 600;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px;
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+    .btn-ai:hover { transform: translateY(-1px); }
+    .btn-ai svg { width: 14px; height: 14px; }
+
+    .btn-secondary {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 12px; font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-secondary:hover { border-color: var(--indigo); color: var(--text); }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-success {
+        background: linear-gradient(135deg, #10B981, #059669);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .btn-danger {
+        background: transparent;
+        border: none;
+        color: var(--danger);
+        padding: 6px;
+        cursor: pointer;
+        opacity: 0.6;
+    }
+    .btn-danger:hover { opacity: 1; }
+
+    /* ===== KPI TABLE ===== */
+    .kpi-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    .kpi-table thead th {
+        text-align: left;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        font-weight: 600;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+    }
+    .kpi-table tbody td {
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+    }
+    .kpi-table tbody tr:last-child td { border-bottom: none; }
+
+    .kpi-title-cell { min-width: 200px; }
+    .kpi-title {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+    }
+    .kpi-desc {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.4;
+    }
+    .kpi-target { font-style: italic; color: var(--text-muted); font-size: 12px; }
+    .kpi-weight-pill {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.18);
+        color: #C4B5FD;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: 'SF Mono', Consolas, monospace;
+    }
+    .ai-badge {
+        display: inline-flex; align-items: center; gap: 3px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+        color: #C4B5FD;
+        font-size: 10px;
+        font-weight: 700;
+        margin-left: 6px;
+    }
+
+    .score-input {
+        width: 70px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+    }
+    .score-input:focus { outline: none; border-color: var(--indigo); }
+    .notes-input {
+        width: 100%;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-family: inherit; font-size: 12px;
+        resize: vertical;
+        min-height: 40px;
+    }
+
+    .weight-total {
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: var(--bg-2);
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex; justify-content: space-between;
+    }
+    .weight-total.ok { color: #34D399; }
+    .weight-total.warn { color: #FBBF24; }
+
+    /* ===== ADD KPI FORM ===== */
+    .add-kpi-form {
+        background: var(--bg-2);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 80px;
+        gap: 10px;
+        align-items: end;
+    }
+    @media (max-width: 700px) {
+        .add-kpi-form { grid-template-columns: 1fr; }
+    }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        font-weight: 600;
+    }
+    .form-input {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: inherit; font-size: 13px;
+    }
+
+    /* ===== FEEDBACK ===== */
+    .feedback-textarea {
+        width: 100%;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        resize: vertical;
+        min-height: 120px;
+        line-height: 1.5;
+    }
+    .feedback-textarea:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .feedback-hint {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-top: 6px;
+    }
+
+    .ai-summary-box {
+        padding: 16px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.08));
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text);
+        white-space: pre-line;
+    }
+
+    /* ===== COMPLETE BAR ===== */
+    .complete-bar {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 18px;
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 12px;
+    }
+    .complete-bar-text {
+        font-size: 14px;
+        color: var(--text);
+    }
+    .complete-bar-text strong { font-weight: 700; }
+
+    .empty-kpi {
+        padding: 40px 20px;
+        text-align: center;
+        color: var(--text-dim);
+    }
+    .empty-kpi-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.6; }
+
+    .message-strip {
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .message-strip.success { background: rgba(16, 185, 129, 0.12); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .message-strip.error   { background: rgba(239, 68, 68, 0.12);  color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .message-strip.warning { background: rgba(245, 158, 11, 0.12); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .message-strip.info    { background: rgba(79, 70, 229, 0.12);  color: #C4B5FD; border: 1px solid rgba(79, 70, 229, 0.3); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% if is_self %}{% url 'performance:my_reviews' %}{% else %}{% url 'performance:cycle_detail' pk=review.cycle.pk %}{% endif %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back" %}
+</a>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="message-strip {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<!-- ===== HERO ===== -->
+<section class="review-hero">
+    <div class="review-hero-top">
+        <div class="review-avatar">
+            {{ review.employee.user.first_name|slice:":1"|upper }}{{ review.employee.user.last_name|slice:":1"|upper }}
+        </div>
+        <div class="review-emp-info">
+            <div class="review-emp-name">{{ review.employee.user.full_name }}</div>
+            <div class="review-emp-meta">
+                {{ review.employee.employee_id }}
+                {% if review.employee.department %} · {{ review.employee.department.name }}{% endif %}
+                {% if review.employee.position %} · {{ review.employee.position.title }}{% endif %}
+            </div>
+        </div>
+        <div class="review-cycle-info">
+            <div class="review-cycle-label">{% trans "Cycle" %}</div>
+            <div class="review-cycle-name">{{ review.cycle.name }}</div>
+            <div style="margin-top: 8px;">
+                <span class="status-pill-big {{ review.status|lower }}">{{ review.get_status_display }}</span>
+            </div>
+        </div>
+    </div>
+
+    {% if review.overall_score > 0 %}
+    <div class="overall-score">
+        <div>
+            <div class="overall-score-label">{% trans "Overall Score" %}</div>
+            <div><span class="overall-score-value">{{ review.overall_score }}</span><span class="overall-score-out">/10</span></div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<!-- ===== KPIs ===== -->
+<section class="panel">
+    <div class="panel-head">
+        <div class="panel-title">{% trans "KPIs" %} ({{ kpis|length }})</div>
+        {% if can_edit_kpis %}
+        <div class="panel-actions">
+            <form method="post" action="{% url 'performance:ai_suggest_kpis' pk=review.pk %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="btn-ai" title="{% trans 'Generate KPIs based on this employee\'s role using AI' %}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    {% trans "Suggest with AI" %}
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if kpis %}
+    <form method="post" action="{% url 'performance:review_detail' pk=review.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_scores">
+        <table class="kpi-table">
+            <thead>
+            <tr>
+                <th>{% trans "KPI" %}</th>
+                <th>{% trans "Weight" %}</th>
+                <th>{% trans "Target" %}</th>
+                {% if can_score %}<th>{% trans "Score" %}</th>{% else %}<th>{% trans "Score" %}</th>{% endif %}
+                <th>{% trans "Notes" %}</th>
+                {% if can_edit_kpis %}<th></th>{% endif %}
+            </tr>
+            </thead>
+            <tbody>
+            {% for kpi in kpis %}
+            <tr>
+                <td class="kpi-title-cell">
+                    <div class="kpi-title">
+                        {{ kpi.title }}
+                        {% if kpi.is_ai_generated %}<span class="ai-badge">✨ AI</span>{% endif %}
+                    </div>
+                    {% if kpi.description %}<div class="kpi-desc">{{ kpi.description }}</div>{% endif %}
+                </td>
+                <td><span class="kpi-weight-pill">{{ kpi.weight }}%</span></td>
+                <td class="kpi-target">{{ kpi.target|default:"—" }}</td>
+                <td>
+                    {% if can_score %}
+                    <input type="number" name="score_{{ kpi.id }}" class="score-input"
+                           min="0" max="10" step="0.1" value="{{ kpi.score|floatformat:'-1' }}">
+                    {% else %}
+                    {% if kpi.score is not None %}
+                    <span class="kpi-weight-pill">{{ kpi.score|floatformat:'-1' }}/10</span>
+                    {% else %}
+                    <span class="kpi-weight-pill" style="color: var(--text-dim);">{% trans "Not scored" %}</span>
+                    {% endif %}
+                    {% endif %}
+                </td>
+                <td style="min-width: 200px;">
+                    {% if can_score %}
+                    <textarea name="notes_{{ kpi.id }}" class="notes-input" rows="2">{{ kpi.notes }}</textarea>
+                    {% else %}
+                    <div style="font-size: 12px; color: var(--text-muted);">{{ kpi.notes|default:"—" }}</div>
+                    {% endif %}
+                </td>
+                {% if can_edit_kpis %}
+                <td>
+                    <button type="button" class="btn-danger" title="{% trans 'Remove' %}"
+                            onclick="if(confirm('{% trans "Remove this KPI?" %}')) { document.getElementById('del-{{ kpi.id }}').submit(); }">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6l-2 14H7L5 6"/>
+                        </svg>
+                    </button>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="weight-total {% if total_weight == 100 %}ok{% elif total_weight != 0 %}warn{% endif %}">
+            <span>{% trans "Total weight" %}</span>
+            <span><strong>{{ total_weight }}%</strong> {% if total_weight != 100 %}{% trans "(should be 100%)" %}{% endif %}</span>
+        </div>
+
+        {% if can_score %}
+        <div style="margin-top: 14px; text-align: right;">
+            <button type="submit" class="btn-primary">{% trans "Save Scores" %}</button>
+        </div>
+        {% endif %}
+    </form>
+    {% else %}
+    <div class="empty-kpi">
+        <div class="empty-kpi-icon">📊</div>
+        <div>{% trans "No KPIs defined yet." %}</div>
+        {% if can_edit_kpis %}
+        <div style="font-size: 12px; margin-top: 6px;">{% trans "Add KPIs manually below or click 'Suggest with AI'." %}</div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Add KPI form -->
+    {% if can_edit_kpis %}
+    <form method="post" action="{% url 'performance:kpi_add' pk=review.pk %}" class="add-kpi-form">
+        {% csrf_token %}
+        <div class="form-field">
+            <label class="form-field-label">{% trans "Add new KPI" %}</label>
+            <input type="text" name="title" class="form-input" placeholder="{% trans 'KPI title (required)' %}" required>
+        </div>
+        <div class="form-field">
+            <label class="form-field-label">{% trans "Target" %}</label>
+            <input type="text" name="target" class="form-input" placeholder="{% trans 'e.g. 90% of...' %}">
+        </div>
+        <div class="form-field">
+            <label class="form-field-label">{% trans "Weight %" %}</label>
+            <input type="number" name="weight" class="form-input" value="10" min="1" max="100">
+        </div>
+        <button type="submit" class="btn-secondary" style="grid-column: 1 / -1;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            {% trans "Add KPI" %}
+        </button>
+    </form>
+
+    <!-- Hidden delete forms -->
+    {% for kpi in kpis %}
+    <form method="post" action="{% url 'performance:kpi_delete' pk=review.pk kpi_id=kpi.id %}" id="del-{{ kpi.id }}" style="display:none;">{% csrf_token %}</form>
+    {% endfor %}
+    {% endif %}
+</section>
+
+<!-- ===== SELF FEEDBACK ===== -->
+{% if is_self or review.self_feedback %}
+<section class="panel">
+    <div class="panel-head">
+        <div class="panel-title">{% trans "Self Assessment" %}</div>
+    </div>
+
+    {% if is_self and not review.is_completed %}
+    <form method="post" action="{% url 'performance:review_detail' pk=review.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_self_feedback">
+        <textarea name="self_feedback" class="feedback-textarea"
+                  placeholder="{% trans 'Reflect on your performance during this period. What went well? What was challenging?' %}">{{ review.self_feedback }}</textarea>
+        <div style="margin-top: 12px; text-align: right;">
+            <button type="submit" class="btn-primary">{% trans "Save Self-Review" %}</button>
+        </div>
+    </form>
+    {% else %}
+        {% if review.self_feedback %}
+        <div style="font-size: 14px; color: var(--text); line-height: 1.6; white-space: pre-line;">{{ review.self_feedback }}</div>
+        {% else %}
+        <div style="color: var(--text-dim); font-style: italic;">{% trans "Employee has not submitted a self-review yet." %}</div>
+        {% endif %}
+    {% endif %}
+</section>
+{% endif %}
+
+<!-- ===== MANAGER FEEDBACK ===== -->
+{% if is_manager or user.is_hr_admin or review.manager_feedback %}
+<section class="panel">
+    <div class="panel-head">
+        <div class="panel-title">{% trans "Manager Feedback" %}</div>
+        {% if can_score and review.manager_feedback %}
+        <div class="panel-actions">
+            <form method="post" action="{% url 'performance:ai_score' pk=review.pk %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="btn-ai" title="{% trans 'Score KPIs from the feedback above using AI' %}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    {% trans "Score with AI" %}
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if can_score %}
+    <form method="post" action="{% url 'performance:review_detail' pk=review.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_manager_feedback">
+        <textarea name="manager_feedback" class="feedback-textarea"
+                  placeholder="{% trans 'Provide detailed feedback. Describe achievements, areas for improvement, and concrete examples. The richer the feedback, the better AI can score the KPIs from it.' %}">{{ review.manager_feedback }}</textarea>
+        <div class="feedback-hint">{% trans "Tip: Mention specific KPIs, numbers, and incidents so AI can score accurately." %}</div>
+        <div style="margin-top: 12px; text-align: right;">
+            <button type="submit" class="btn-primary">{% trans "Save Feedback" %}</button>
+        </div>
+    </form>
+    {% else %}
+        {% if review.manager_feedback %}
+        <div style="font-size: 14px; color: var(--text); line-height: 1.6; white-space: pre-line;">{{ review.manager_feedback }}</div>
+        {% else %}
+        <div style="color: var(--text-dim); font-style: italic;">{% trans "No feedback yet." %}</div>
+        {% endif %}
+    {% endif %}
+</section>
+{% endif %}
+
+<!-- ===== AI SUMMARY ===== -->
+{% if review.ai_summary or can_score %}
+<section class="panel">
+    <div class="panel-head">
+        <div class="panel-title">{% trans "AI Summary" %}</div>
+        {% if can_score and kpis %}
+        <div class="panel-actions">
+            <form method="post" action="{% url 'performance:ai_summary' pk=review.pk %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="btn-ai">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    {% if review.ai_summary %}{% trans "Regenerate" %}{% else %}{% trans "Generate Summary" %}{% endif %}
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if review.ai_summary %}
+    <div class="ai-summary-box">{{ review.ai_summary }}</div>
+    {% else %}
+    <div style="color: var(--text-dim); font-style: italic; font-size: 13px;">
+        {% trans "Click 'Generate Summary' to have AI write a balanced review paragraph based on the scores and feedback." %}
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
+<!-- ===== COMPLETE BAR ===== -->
+{% if can_score and review.status != review.Status.COMPLETED and kpis %}
+<div class="complete-bar">
+    <div class="complete-bar-text">
+        {% trans "When you're done, complete the review to finalize it and notify the employee." %}
+    </div>
+    <form method="post" action="{% url 'performance:complete_review' pk=review.pk %}" style="margin:0;"
+          onsubmit="return confirm('{% trans "Mark this review as complete? The employee will be notified." %}');">
+        {% csrf_token %}
+        <button type="submit" class="btn-success">
+            ✓ {% trans "Complete Review" %}
+        </button>
+    </form>
+</div>
+{% endif %}
+
+{% if review.is_completed %}
+<div class="complete-bar">
+    <div class="complete-bar-text">
+        ✓ <strong>{% trans "Review completed" %}</strong>
+        {% if review.completed_at %} {% trans "on" %} {{ review.completed_at|date:"M j, Y" }}{% endif %}
+        {% if review.reviewed_by %} {% trans "by" %} {{ review.reviewed_by.full_name }}{% endif %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

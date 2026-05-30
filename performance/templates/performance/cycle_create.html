@@ -1,0 +1,176 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "New Review Cycle" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "New Review Cycle" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 680px;
+    }
+    .form-card h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+    .form-card-sub {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 26px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+    }
+    .form-input, .form-textarea {
+        width: 100%;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+    }
+    .form-input:focus, .form-textarea:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .form-textarea { resize: vertical; min-height: 90px; }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    @media (max-width: 600px) {
+        .form-row { grid-template-columns: 1fr; }
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 28px;
+    }
+    .btn-cancel {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .btn-submit {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .hint {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-top: 4px;
+    }
+
+    .message-strip {
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .message-strip.error { background: rgba(239, 68, 68, 0.12); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'performance:cycle_list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to cycles" %}
+</a>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="message-strip {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="form-card">
+    <h1>{% trans "Create Review Cycle" %}</h1>
+    <p class="form-card-sub">{% trans "A cycle is a review period (quarterly, annual). Once created, you can spawn reviews for all active employees." %}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label class="form-label">{% trans "Cycle Name" %} *</label>
+            <input type="text" name="name" class="form-input"
+                   placeholder="{% trans 'e.g. Q1 2026 Review, Annual 2026' %}"
+                   required maxlength="120">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">{% trans "Period Start" %} *</label>
+                <input type="date" name="start_date" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">{% trans "Period End" %} *</label>
+                <input type="date" name="end_date" class="form-input" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">{% trans "Description" %}</label>
+            <textarea name="description" class="form-textarea"
+                      placeholder="{% trans 'Optional notes about this review cycle...' %}"></textarea>
+            <div class="hint">{% trans "Visible to managers when working on reviews." %}</div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'performance:cycle_list' %}" class="btn-cancel">{% trans "Cancel" %}</a>
+            <button type="submit" class="btn-submit">{% trans "Create Cycle" %}</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

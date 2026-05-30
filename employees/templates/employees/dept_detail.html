@@ -1,0 +1,400 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ department.name }} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Department" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === BACK LINK === */
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+        transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* === HERO HEADER === */
+    .dept-hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+    }
+    .dept-hero::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 300px; height: 300px;
+        background: radial-gradient(circle, rgba(124, 58, 237, 0.2), transparent 70%);
+        border-radius: 50%;
+        transform: translate(40%, -40%);
+        pointer-events: none;
+    }
+    .dept-hero > * { position: relative; z-index: 1; }
+
+    .dept-hero-top {
+        display: flex; align-items: center; gap: 12px;
+        margin-bottom: 12px;
+    }
+    .dept-hero-name {
+        font-size: 28px; font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+    .dept-hero-code {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 12px;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(124, 58, 237, 0.2));
+        color: #C4B5FD;
+        padding: 4px 10px;
+        border-radius: 8px;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+    }
+    .dept-hero-desc {
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        max-width: 640px;
+    }
+    .dept-hero-desc.empty {
+        color: var(--text-dim); font-style: italic;
+    }
+
+    .dept-hero-head {
+        display: inline-flex; align-items: center; gap: 12px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 16px 10px 10px;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.15s;
+    }
+    .dept-hero-head:hover {
+        border-color: var(--indigo);
+        transform: translateY(-1px);
+    }
+    .dept-hero-head-avatar {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+        flex-shrink: 0;
+    }
+    .dept-hero-head-avatar.empty {
+        background: var(--bg-3); color: var(--text-dim);
+    }
+    .dept-hero-head-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        font-weight: 600;
+    }
+    .dept-hero-head-name {
+        font-size: 13px;
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    /* === STAT CARDS === */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 3px; height: 100%;
+        background: linear-gradient(180deg, var(--indigo), var(--violet));
+    }
+    .stat-card.success::before { background: linear-gradient(180deg, #10B981, #059669); }
+    .stat-card.pink::before    { background: linear-gradient(180deg, #EC4899, #DB2777); }
+    .stat-card.blue::before    { background: linear-gradient(180deg, #3B82F6, #2563EB); }
+
+    .stat-card-label {
+        font-size: 11px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 600; margin-bottom: 6px;
+    }
+    .stat-card-value {
+        font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+        line-height: 1;
+    }
+
+    /* === TWO-COLUMN === */
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 1100px) {
+        .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+    .panel-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 18px;
+    }
+    .panel-title {
+        font-size: 13px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-muted);
+    }
+    .panel-meta {
+        font-size: 12px; color: var(--text-dim);
+    }
+
+    /* === EMPLOYEE LIST === */
+    .emp-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.15s;
+    }
+    .emp-row:hover { opacity: 0.75; }
+    .emp-row:last-child { border-bottom: none; }
+    .emp-row-avatar {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+        flex-shrink: 0;
+    }
+    .emp-row-info { flex: 1; min-width: 0; }
+    .emp-row-name {
+        font-size: 13px; font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .emp-row-meta {
+        font-size: 12px; color: var(--text-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .emp-row-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 11px; color: var(--text-dim);
+        flex-shrink: 0;
+    }
+
+    /* === POSITIONS === */
+    .pos-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        gap: 12px;
+    }
+    .pos-row:last-child { border-bottom: none; }
+    .pos-title {
+        font-size: 13px; font-weight: 500;
+        color: var(--text);
+    }
+    .pos-salary {
+        font-size: 11px;
+        color: var(--text-dim);
+        font-family: 'SF Mono', Consolas, monospace;
+        margin-top: 2px;
+    }
+    .pos-count {
+        font-size: 13px; font-weight: 600;
+        color: var(--text-muted);
+        background: var(--bg-2);
+        padding: 3px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    /* === STATUS PILLS === */
+    .status-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+    }
+    .status-pill {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        display: flex; align-items: center; justify-content: space-between;
+    }
+    .status-pill-label { font-size: 12px; color: var(--text-muted); }
+    .status-pill-value { font-size: 16px; font-weight: 700; }
+
+    .empty-state {
+        text-align: center;
+        padding: 24px 16px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'employees:dept_list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to departments" %}
+</a>
+
+<!-- ===== HERO ===== -->
+<section class="dept-hero">
+    <div class="dept-hero-top">
+        <h1 class="dept-hero-name">{{ department.name }}</h1>
+        <span class="dept-hero-code">{{ department.code }}</span>
+    </div>
+
+    <p class="dept-hero-desc {% if not department.description %}empty{% endif %}">
+        {{ department.description|default:_("No description provided.") }}
+    </p>
+
+    {% if department.head %}
+        {% with head_employee=department.head.employee %}
+        {% if head_employee %}
+        <a href="{% url 'employees:detail' employee_id=head_employee.employee_id %}" class="dept-hero-head">
+            <div class="dept-hero-head-avatar">
+                {{ department.head.first_name|slice:":1"|upper }}{{ department.head.last_name|slice:":1"|upper }}
+            </div>
+            <div>
+                <div class="dept-hero-head-label">{% trans "Department head" %}</div>
+                <div class="dept-hero-head-name">{{ department.head.full_name }}</div>
+            </div>
+        </a>
+        {% else %}
+        <div class="dept-hero-head">
+            <div class="dept-hero-head-avatar">
+                {{ department.head.first_name|slice:":1"|upper }}{{ department.head.last_name|slice:":1"|upper }}
+            </div>
+            <div>
+                <div class="dept-hero-head-label">{% trans "Department head" %}</div>
+                <div class="dept-hero-head-name">{{ department.head.full_name }}</div>
+            </div>
+        </div>
+        {% endif %}
+        {% endwith %}
+    {% else %}
+    <div class="dept-hero-head">
+        <div class="dept-hero-head-avatar empty">?</div>
+        <div>
+            <div class="dept-hero-head-label">{% trans "Department head" %}</div>
+            <div class="dept-hero-head-name">{% trans "Not assigned" %}</div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-label">{% trans "Total" %}</div>
+        <div class="stat-card-value">{{ total_employees }}</div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-card-label">{% trans "Active" %}</div>
+        <div class="stat-card-value">{{ active_count }}</div>
+    </div>
+    <div class="stat-card blue">
+        <div class="stat-card-label">{% trans "Male" %}</div>
+        <div class="stat-card-value">{{ male_count }}</div>
+    </div>
+    <div class="stat-card pink">
+        <div class="stat-card-label">{% trans "Female" %}</div>
+        <div class="stat-card-value">{{ female_count }}</div>
+    </div>
+</div>
+
+<!-- ===== MAIN GRID ===== -->
+<div class="detail-grid">
+
+    <!-- LEFT: Employees -->
+    <div>
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">{% trans "Employees" %}</div>
+                <div class="panel-meta">{{ total_employees }} {% trans "people" %}</div>
+            </div>
+            {% for emp in employees %}
+            <a href="{% url 'employees:detail' employee_id=emp.employee_id %}" class="emp-row">
+                <div class="emp-row-avatar">
+                    {{ emp.user.first_name|slice:":1"|upper }}{{ emp.user.last_name|slice:":1"|upper }}
+                </div>
+                <div class="emp-row-info">
+                    <div class="emp-row-name">{{ emp.user.full_name }}</div>
+                    <div class="emp-row-meta">{{ emp.position.title }} · {{ emp.get_status_display }}</div>
+                </div>
+                <div class="emp-row-id">{{ emp.employee_id }}</div>
+            </a>
+            {% empty %}
+            <div class="empty-state">{% trans "No employees in this department yet." %}</div>
+            {% endfor %}
+        </section>
+    </div>
+
+    <!-- RIGHT: Positions + status -->
+    <div>
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">{% trans "Positions" %}</div>
+                <div class="panel-meta">{{ positions|length }}</div>
+            </div>
+            {% for pos in positions %}
+            <div class="pos-row">
+                <div>
+                    <div class="pos-title">{{ pos.title }}</div>
+                    <div class="pos-salary">{{ pos.base_salary|floatformat:0 }} UZS</div>
+                </div>
+                <span class="pos-count">{{ pos.emp_count }}</span>
+            </div>
+            {% empty %}
+            <div class="empty-state">{% trans "No positions defined." %}</div>
+            {% endfor %}
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">{% trans "Status Breakdown" %}</div>
+            </div>
+            <div class="status-grid">
+                {% for s in by_status %}
+                <div class="status-pill">
+                    <span class="status-pill-label">{{ s.label }}</span>
+                    <span class="status-pill-value">{{ s.count }}</span>
+                </div>
+                {% empty %}
+                <div class="empty-state">{% trans "No data." %}</div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+
+{% endblock %}

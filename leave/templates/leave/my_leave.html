@@ -1,0 +1,450 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My Leave" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "My Leave" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === PAGE HEADER === */
+    .leave-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .leave-header-text h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .leave-header-text p {
+        color: var(--text-muted); font-size: 14px;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 14px; font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .section-title-row {
+        display: flex; align-items: baseline; gap: 12px;
+        margin: 8px 0 16px 0;
+    }
+    .section-title-row h2 {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+    }
+    .section-title-row .section-meta {
+        font-size: 12px; color: var(--text-dim);
+    }
+
+    /* === BALANCE CARDS === */
+    .balance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+    .balance-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+        display: flex; flex-direction: column; gap: 16px;
+    }
+    .balance-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 4px; height: 100%;
+        background: var(--accent);
+    }
+
+    .balance-top {
+        display: flex; align-items: center; justify-content: space-between;
+    }
+    .balance-name {
+        font-size: 15px; font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+    .balance-badge {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        color: var(--text-muted);
+        font-weight: 700;
+    }
+    .balance-badge.paid     { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .balance-badge.unpaid   { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+
+    .ring-wrap {
+        display: flex; align-items: center; gap: 18px;
+    }
+    .ring {
+        position: relative;
+        width: 80px; height: 80px;
+        flex-shrink: 0;
+    }
+    .ring svg {
+        transform: rotate(-90deg);
+        width: 80px; height: 80px;
+    }
+    .ring-track {
+        fill: none;
+        stroke: var(--bg-3);
+        stroke-width: 8;
+    }
+    .ring-fill {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 8;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 0.4s ease;
+    }
+    .ring-center {
+        position: absolute;
+        inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        flex-direction: column;
+        line-height: 1;
+    }
+    .ring-center-num {
+        font-size: 22px; font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    .ring-center-label {
+        font-size: 10px; color: var(--text-dim);
+        font-weight: 600;
+        margin-top: 2px;
+    }
+
+    .balance-stats { flex: 1; }
+    .balance-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 5px 0;
+        font-size: 13px;
+    }
+    .balance-row-label { color: var(--text-muted); }
+    .balance-row-value {
+        font-weight: 700;
+        font-family: 'SF Mono', Consolas, monospace;
+    }
+    .balance-row.remaining .balance-row-value {
+        color: var(--accent);
+        font-size: 15px;
+    }
+
+    .balance-unlimited {
+        flex: 1;
+        display: flex; align-items: center; justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px;
+    }
+    .balance-unlimited-icon { font-size: 28px; line-height: 1; }
+    .balance-unlimited-text {
+        font-size: 12px; color: var(--text-muted); text-align: center;
+    }
+
+    /* === LIST PANELS === */
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+    .panel-empty {
+        text-align: center;
+        padding: 20px 12px;
+        color: var(--text-dim);
+        font-size: 13px;
+    }
+    .panel-empty .icon {
+        font-size: 28px;
+        margin-bottom: 6px;
+        opacity: 0.6;
+    }
+
+    .req-row {
+        display: grid;
+        grid-template-columns: 8px 1fr auto auto;
+        gap: 14px;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .req-row.pending-row {
+        grid-template-columns: 8px 1fr auto auto auto;
+    }
+    .req-row:last-child { border-bottom: none; }
+    .req-row-stripe {
+        width: 4px;
+        height: 36px;
+        border-radius: 4px;
+        background: var(--indigo);
+    }
+    .req-main { min-width: 0; }
+    .req-link {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        transition: opacity 0.15s;
+        display: block;
+    }
+    .req-link:hover { opacity: 0.7; }
+    .req-title {
+        font-size: 14px; font-weight: 600;
+        margin-bottom: 2px;
+    }
+    .req-meta { font-size: 12px; color: var(--text-muted); }
+    .req-reason {
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-top: 4px;
+        font-style: italic;
+        max-width: 480px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .req-days {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-family: 'SF Mono', Consolas, monospace;
+    }
+    .req-days strong {
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .btn-cancel-req {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-dim);
+        width: 30px; height: 30px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        transition: all 0.15s;
+    }
+    .btn-cancel-req:hover {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.4);
+        color: #F87171;
+    }
+
+    .badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .badge.pending   { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .badge.approved  { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .badge.rejected  { background: rgba(239, 68, 68, 0.15);  color: #F87171; }
+    .badge.cancelled { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+
+    .alert-info {
+        background: rgba(79, 70, 229, 0.12);
+        border: 1px solid rgba(79, 70, 229, 0.3);
+        color: #C4B5FD;
+        border-radius: 12px;
+        padding: 18px 22px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="leave-header">
+    <div class="leave-header-text">
+        <h1>{% trans "My Leave" %} {{ year }}</h1>
+        <p>{% trans "Track your balance and request time off." %}</p>
+    </div>
+    {% if employee %}
+    <a href="{% url 'leave:request' %}" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        {% trans "Request Leave" %}
+    </a>
+    {% endif %}
+</div>
+
+{% if no_employee %}
+<div class="alert-info">
+    {% blocktrans %}
+    Your account is not linked to an Employee profile yet, so leave balances aren't available.
+    Please ask HR to create an Employee record for you.
+    {% endblocktrans %}
+</div>
+{% else %}
+
+<div class="section-title-row">
+    <h2>{% trans "Balances" %}</h2>
+    <span class="section-meta">{% trans "as of today" %}</span>
+</div>
+
+<div class="balance-grid">
+    {% for b in balances %}
+    {% with pct=b.usage_percent %}
+    <div class="balance-card" style="--accent: {{ b.leave_type.color }};">
+        <div class="balance-top">
+            <div class="balance-name">{{ b.leave_type.name }}</div>
+            <span class="balance-badge {% if b.leave_type.is_paid %}paid{% else %}unpaid{% endif %}">
+                {% if b.leave_type.is_paid %}{% trans "Paid" %}{% else %}{% trans "Unpaid" %}{% endif %}
+            </span>
+        </div>
+
+        <div class="ring-wrap">
+            {% if b.total_days > 0 %}
+            <div class="ring">
+                <svg viewBox="0 0 80 80">
+                    <circle class="ring-track" cx="40" cy="40" r="34"/>
+                    <circle class="ring-fill" cx="40" cy="40" r="34"
+                            stroke-dasharray="213.6"
+                            stroke-dashoffset="{% widthratio pct 100 213.6 %}"/>
+                </svg>
+                <div class="ring-center">
+                    <div class="ring-center-num">{{ b.remaining_days|floatformat:"-1" }}</div>
+                    <div class="ring-center-label">{% trans "LEFT" %}</div>
+                </div>
+            </div>
+            <div class="balance-stats">
+                <div class="balance-row remaining">
+                    <span class="balance-row-label">{% trans "Remaining" %}</span>
+                    <span class="balance-row-value">{{ b.remaining_days|floatformat:"-1" }}</span>
+                </div>
+                <div class="balance-row">
+                    <span class="balance-row-label">{% trans "Used" %}</span>
+                    <span class="balance-row-value">{{ b.used_days|floatformat:"-1" }}</span>
+                </div>
+                <div class="balance-row">
+                    <span class="balance-row-label">{% trans "Total" %}</span>
+                    <span class="balance-row-value">{{ b.total_days|floatformat:"-1" }}</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="balance-unlimited">
+                <div class="balance-unlimited-icon">∞</div>
+                <div class="balance-unlimited-text">
+                    {% trans "No fixed allowance" %}<br>
+                    {% trans "Subject to approval" %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endwith %}
+    {% empty %}
+    <div class="panel-empty">
+        <div class="icon">📅</div>
+        <p>{% trans "No leave balances set up yet." %}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section-title-row">
+    <h2>{% trans "Pending" %}</h2>
+    <span class="section-meta">{{ pending|length }} {% trans "awaiting decision" %}</span>
+</div>
+
+<div class="panel">
+    {% for r in pending %}
+    <div class="req-row pending-row">
+        <div class="req-row-stripe" style="background: {{ r.leave_type.color }};"></div>
+        <a href="{% url 'leave:detail' pk=r.pk %}" class="req-main req-link">
+            <div class="req-title">{{ r.leave_type.name }}</div>
+            <div class="req-meta">
+                {{ r.start_date|date:"M j, Y" }} → {{ r.end_date|date:"M j, Y" }}
+            </div>
+            {% if r.reason %}
+            <div class="req-reason">"{{ r.reason }}"</div>
+            {% endif %}
+        </a>
+        <div class="req-days">
+            <strong>{{ r.total_days|floatformat:"-1" }}</strong> {% trans "days" %}
+        </div>
+        <span class="badge pending">{% trans "Pending" %}</span>
+        <form method="post" action="{% url 'leave:cancel' pk=r.pk %}"
+              onsubmit="return confirm('{% trans "Are you sure you want to cancel this request?" %}');"
+              style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" class="btn-cancel-req" title="{% trans 'Cancel request' %}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </form>
+    </div>
+    {% empty %}
+    <div class="panel-empty">
+        <div class="icon">✓</div>
+        <p>{% trans "No pending requests." %}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section-title-row">
+    <h2>{% trans "History" %}</h2>
+    <span class="section-meta">{{ history|length }} {% trans "past requests" %}</span>
+</div>
+
+<div class="panel">
+    {% for r in history %}
+    <div class="req-row">
+        <div class="req-row-stripe" style="background: {{ r.leave_type.color }}; opacity: 0.5;"></div>
+        <a href="{% url 'leave:detail' pk=r.pk %}" class="req-main req-link">
+            <div class="req-title">{{ r.leave_type.name }}</div>
+            <div class="req-meta">
+                {{ r.start_date|date:"M j, Y" }} → {{ r.end_date|date:"M j, Y" }}
+                {% if r.approver %} · {% trans "by" %} {{ r.approver.full_name }}{% endif %}
+            </div>
+            {% if r.decision_comment %}
+            <div class="req-reason">"{{ r.decision_comment }}"</div>
+            {% endif %}
+        </a>
+        <div class="req-days">
+            <strong>{{ r.total_days|floatformat:"-1" }}</strong> {% trans "days" %}
+        </div>
+        <span class="badge {{ r.status|lower }}">{{ r.get_status_display }}</span>
+    </div>
+    {% empty %}
+    <div class="panel-empty">
+        <div class="icon">📂</div>
+        <p>{% trans "No past requests yet." %}</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endif %}
+
+{% endblock %}

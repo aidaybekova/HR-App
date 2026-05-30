@@ -1,0 +1,584 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Employee" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Add Employee" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === BACK LINK === */
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+        transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* === PAGE HEADER === */
+    .form-page-header {
+        margin-bottom: 24px;
+    }
+    .form-page-header h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .form-page-header p {
+        color: var(--text-muted); font-size: 14px;
+    }
+
+    /* === ALERTS / NON-FIELD ERRORS === */
+    .alert {
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .alert.error {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #FCA5A5;
+    }
+
+    /* === SECTION === */
+    .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        margin-bottom: 18px;
+    }
+    .section-title {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+    .section-title svg {
+        width: 16px; height: 16px;
+        color: var(--indigo);
+    }
+
+    /* === FIELD GRID === */
+    .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 20px;
+    }
+    .field-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .field-grid.one   { grid-template-columns: 1fr; }
+    @media (max-width: 700px) {
+        .field-grid, .field-grid.three { grid-template-columns: 1fr; }
+    }
+    .field-full { grid-column: 1 / -1; }
+
+    /* === FORM FIELDS === */
+    .form-field { display: flex; flex-direction: column; }
+    .form-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .form-label .required { color: #F87171; margin-left: 3px; }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        width: 100%;
+        transition: all 0.15s;
+    }
+    .form-textarea { resize: vertical; min-height: 60px; }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+    .form-select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 36px;
+    }
+    .form-input.has-error,
+    .form-select.has-error,
+    .form-textarea.has-error {
+        border-color: #EF4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    .form-help {
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-top: 6px;
+    }
+    .form-error {
+        font-size: 12px;
+        color: #F87171;
+        margin-top: 6px;
+        font-weight: 500;
+    }
+
+    /* === ACTIONS === */
+    .form-actions {
+        display: flex; align-items: center; justify-content: flex-end;
+        gap: 10px;
+        padding-top: 22px;
+        margin-top: 8px;
+    }
+    .btn-cancel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 14px; font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .btn-cancel:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .btn-submit {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 11px 24px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 14px; font-weight: 600;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        transition: all 0.15s;
+    }
+    .btn-submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'employees:list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to all employees" %}
+</a>
+
+<div class="form-page-header">
+    <h1>{% trans "Add new employee" %}</h1>
+    <p>{% trans "Create a new user account and employee profile in one step." %}</p>
+</div>
+
+{% if form.non_field_errors %}
+<div class="alert error">
+    {{ form.non_field_errors }}
+</div>
+{% endif %}
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <!-- ===== ACCOUNT ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            {% trans "Account" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field field-full">
+                <label class="form-label" for="{{ form.email.id_for_label }}">
+                    {{ form.email.label }} <span class="required">*</span>
+                </label>
+                <input type="email"
+                       name="{{ form.email.name }}"
+                       id="{{ form.email.id_for_label }}"
+                       value="{{ form.email.value|default:'' }}"
+                       class="form-input {% if form.email.errors %}has-error{% endif %}"
+                       placeholder="firstname.lastname@pdp.uz"
+                       required>
+                {% for err in form.email.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.first_name.id_for_label }}">
+                    {{ form.first_name.label }} <span class="required">*</span>
+                </label>
+                <input type="text"
+                       name="{{ form.first_name.name }}"
+                       id="{{ form.first_name.id_for_label }}"
+                       value="{{ form.first_name.value|default:'' }}"
+                       class="form-input {% if form.first_name.errors %}has-error{% endif %}"
+                       required>
+                {% for err in form.first_name.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.last_name.id_for_label }}">
+                    {{ form.last_name.label }} <span class="required">*</span>
+                </label>
+                <input type="text"
+                       name="{{ form.last_name.name }}"
+                       id="{{ form.last_name.id_for_label }}"
+                       value="{{ form.last_name.value|default:'' }}"
+                       class="form-input {% if form.last_name.errors %}has-error{% endif %}"
+                       required>
+                {% for err in form.last_name.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                <input type="text"
+                       name="{{ form.phone.name }}"
+                       id="{{ form.phone.id_for_label }}"
+                       value="{{ form.phone.value|default:'' }}"
+                       class="form-input {% if form.phone.errors %}has-error{% endif %}"
+                       placeholder="+998 90 123 45 67">
+                {% for err in form.phone.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.role.id_for_label }}">
+                    {{ form.role.label }} <span class="required">*</span>
+                </label>
+                <select name="{{ form.role.name }}"
+                        id="{{ form.role.id_for_label }}"
+                        class="form-select {% if form.role.errors %}has-error{% endif %}">
+                    {% for value, label in form.role.field.choices %}
+                    <option value="{{ value }}" {% if form.role.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for err in form.role.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field field-full">
+                <label class="form-label" for="{{ form.password.id_for_label }}">
+                    {{ form.password.label }} <span class="required">*</span>
+                </label>
+                <input type="password"
+                       name="{{ form.password.name }}"
+                       id="{{ form.password.id_for_label }}"
+                       class="form-input {% if form.password.errors %}has-error{% endif %}"
+                       placeholder="{% trans 'Minimum 8 characters' %}"
+                       required>
+                <div class="form-help">{{ form.password.help_text }}</div>
+                {% for err in form.password.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EMPLOYMENT ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+            {% trans "Employment" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field">
+                <label class="form-label" for="{{ form.employee_id.id_for_label }}">
+                    {{ form.employee_id.label }} <span class="required">*</span>
+                </label>
+                <input type="text"
+                       name="{{ form.employee_id.name }}"
+                       id="{{ form.employee_id.id_for_label }}"
+                       value="{{ form.employee_id.value|default:'' }}"
+                       class="form-input {% if form.employee_id.errors %}has-error{% endif %}"
+                       required>
+                <div class="form-help">{{ form.employee_id.help_text }}</div>
+                {% for err in form.employee_id.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.hire_date.id_for_label }}">
+                    {{ form.hire_date.label }} <span class="required">*</span>
+                </label>
+                <input type="date"
+                       name="{{ form.hire_date.name }}"
+                       id="{{ form.hire_date.id_for_label }}"
+                       value="{{ form.hire_date.value|date:'Y-m-d'|default:'' }}"
+                       class="form-input {% if form.hire_date.errors %}has-error{% endif %}"
+                       required>
+                {% for err in form.hire_date.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.department.id_for_label }}">
+                    {{ form.department.label }} <span class="required">*</span>
+                </label>
+                <select name="{{ form.department.name }}"
+                        id="{{ form.department.id_for_label }}"
+                        class="form-select {% if form.department.errors %}has-error{% endif %}"
+                        required>
+                    <option value="">{% trans "— Select department —" %}</option>
+                    {% for dept in form.department.field.queryset %}
+                    <option value="{{ dept.id }}"
+                            {% if form.department.value|stringformat:"s" == dept.id|stringformat:"s" %}selected{% endif %}>
+                        {{ dept.name }} ({{ dept.code }})
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for err in form.department.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.position.id_for_label }}">
+                    {{ form.position.label }} <span class="required">*</span>
+                </label>
+                <select name="{{ form.position.name }}"
+                        id="{{ form.position.id_for_label }}"
+                        class="form-select {% if form.position.errors %}has-error{% endif %}"
+                        required>
+                    <option value="">{% trans "— Select position —" %}</option>
+                    {% for pos in form.position.field.queryset %}
+                    <option value="{{ pos.id }}"
+                            {% if form.position.value|stringformat:"s" == pos.id|stringformat:"s" %}selected{% endif %}>
+                        {{ pos.title }} — {{ pos.department.code }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for err in form.position.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.manager.id_for_label }}">{{ form.manager.label }}</label>
+                <select name="{{ form.manager.name }}"
+                        id="{{ form.manager.id_for_label }}"
+                        class="form-select {% if form.manager.errors %}has-error{% endif %}">
+                    <option value="">{% trans "— No manager —" %}</option>
+                    {% for mgr in form.manager.field.queryset %}
+                    <option value="{{ mgr.id }}"
+                            {% if form.manager.value|stringformat:"s" == mgr.id|stringformat:"s" %}selected{% endif %}>
+                        {{ mgr.user.full_name }} ({{ mgr.employee_id }})
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for err in form.manager.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.status.id_for_label }}">
+                    {{ form.status.label }} <span class="required">*</span>
+                </label>
+                <select name="{{ form.status.name }}"
+                        id="{{ form.status.id_for_label }}"
+                        class="form-select {% if form.status.errors %}has-error{% endif %}">
+                    {% for value, label in form.status.field.choices %}
+                    <option value="{{ value }}" {% if form.status.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for err in form.status.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PERSONAL ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M2 21v-2a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v2"/>
+            </svg>
+            {% trans "Personal Information" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field">
+                <label class="form-label" for="{{ form.pinfl.id_for_label }}">{{ form.pinfl.label }}</label>
+                <input type="text"
+                       name="{{ form.pinfl.name }}"
+                       id="{{ form.pinfl.id_for_label }}"
+                       value="{{ form.pinfl.value|default:'' }}"
+                       class="form-input {% if form.pinfl.errors %}has-error{% endif %}"
+                       placeholder="{% trans '14 digits' %}"
+                       maxlength="14">
+                {% for err in form.pinfl.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.stir.id_for_label }}">{{ form.stir.label }}</label>
+                <input type="text"
+                       name="{{ form.stir.name }}"
+                       id="{{ form.stir.id_for_label }}"
+                       value="{{ form.stir.value|default:'' }}"
+                       class="form-input {% if form.stir.errors %}has-error{% endif %}">
+                {% for err in form.stir.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.passport_series.id_for_label }}">{{ form.passport_series.label }}</label>
+                <input type="text"
+                       name="{{ form.passport_series.name }}"
+                       id="{{ form.passport_series.id_for_label }}"
+                       value="{{ form.passport_series.value|default:'' }}"
+                       class="form-input {% if form.passport_series.errors %}has-error{% endif %}"
+                       placeholder="AA"
+                       maxlength="2">
+                {% for err in form.passport_series.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.passport_number.id_for_label }}">{{ form.passport_number.label }}</label>
+                <input type="text"
+                       name="{{ form.passport_number.name }}"
+                       id="{{ form.passport_number.id_for_label }}"
+                       value="{{ form.passport_number.value|default:'' }}"
+                       class="form-input {% if form.passport_number.errors %}has-error{% endif %}"
+                       placeholder="1234567"
+                       maxlength="10">
+                {% for err in form.passport_number.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.date_of_birth.id_for_label }}">{{ form.date_of_birth.label }}</label>
+                <input type="date"
+                       name="{{ form.date_of_birth.name }}"
+                       id="{{ form.date_of_birth.id_for_label }}"
+                       value="{{ form.date_of_birth.value|date:'Y-m-d'|default:'' }}"
+                       class="form-input {% if form.date_of_birth.errors %}has-error{% endif %}">
+                {% for err in form.date_of_birth.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.gender.id_for_label }}">{{ form.gender.label }}</label>
+                <select name="{{ form.gender.name }}"
+                        id="{{ form.gender.id_for_label }}"
+                        class="form-select {% if form.gender.errors %}has-error{% endif %}">
+                    {% for value, label in form.gender.field.choices %}
+                    <option value="{{ value }}" {% if form.gender.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for err in form.gender.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADDRESS ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+            {% trans "Address" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field">
+                <label class="form-label" for="{{ form.viloyat.id_for_label }}">{{ form.viloyat.label }}</label>
+                <input type="text"
+                       name="{{ form.viloyat.name }}"
+                       id="{{ form.viloyat.id_for_label }}"
+                       value="{{ form.viloyat.value|default:'' }}"
+                       class="form-input {% if form.viloyat.errors %}has-error{% endif %}"
+                       placeholder="{% trans 'e.g. Toshkent shahri' %}">
+                {% for err in form.viloyat.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.tuman.id_for_label }}">{{ form.tuman.label }}</label>
+                <input type="text"
+                       name="{{ form.tuman.name }}"
+                       id="{{ form.tuman.id_for_label }}"
+                       value="{{ form.tuman.value|default:'' }}"
+                       class="form-input {% if form.tuman.errors %}has-error{% endif %}">
+                {% for err in form.tuman.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field field-full">
+                <label class="form-label" for="{{ form.address.id_for_label }}">{{ form.address.label }}</label>
+                <textarea name="{{ form.address.name }}"
+                          id="{{ form.address.id_for_label }}"
+                          class="form-textarea {% if form.address.errors %}has-error{% endif %}"
+                          rows="2"
+                          placeholder="{% trans 'Street, house, apartment' %}">{{ form.address.value|default:'' }}</textarea>
+                {% for err in form.address.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EMERGENCY CONTACT ===== -->
+    <section class="section">
+        <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            {% trans "Emergency Contact" %}
+        </div>
+
+        <div class="field-grid">
+            <div class="form-field">
+                <label class="form-label" for="{{ form.emergency_name.id_for_label }}">{{ form.emergency_name.label }}</label>
+                <input type="text"
+                       name="{{ form.emergency_name.name }}"
+                       id="{{ form.emergency_name.id_for_label }}"
+                       value="{{ form.emergency_name.value|default:'' }}"
+                       class="form-input {% if form.emergency_name.errors %}has-error{% endif %}">
+                {% for err in form.emergency_name.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="{{ form.emergency_phone.id_for_label }}">{{ form.emergency_phone.label }}</label>
+                <input type="text"
+                       name="{{ form.emergency_phone.name }}"
+                       id="{{ form.emergency_phone.id_for_label }}"
+                       value="{{ form.emergency_phone.value|default:'' }}"
+                       class="form-input {% if form.emergency_phone.errors %}has-error{% endif %}"
+                       placeholder="+998 90 123 45 67">
+                {% for err in form.emergency_phone.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACTIONS ===== -->
+    <div class="form-actions">
+        <a href="{% url 'employees:list' %}" class="btn-cancel">{% trans "Cancel" %}</a>
+        <button type="submit" class="btn-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            {% trans "Create Employee" %}
+        </button>
+    </div>
+</form>
+
+{% endblock %}

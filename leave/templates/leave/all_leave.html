@@ -1,0 +1,442 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "All Leave" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "All Leave" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === PAGE HEADER === */
+    .page-header-row {
+        margin-bottom: 22px;
+    }
+    .page-header-row h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .page-header-row p {
+        color: var(--text-muted); font-size: 14px;
+    }
+
+    /* === STAT CARDS === */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 3px; height: 100%;
+        background: var(--accent);
+    }
+    .stat-card.total    { --accent: linear-gradient(180deg, var(--indigo), var(--violet)); }
+    .stat-card.pending  { --accent: linear-gradient(180deg, #F59E0B, #D97706); }
+    .stat-card.approved { --accent: linear-gradient(180deg, #10B981, #059669); }
+    .stat-card.rejected { --accent: linear-gradient(180deg, #EF4444, #DC2626); }
+
+    .stat-card-label {
+        font-size: 11px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 600; margin-bottom: 6px;
+    }
+    .stat-card-value {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+    }
+
+    /* === FILTER BAR === */
+    .filter-bar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 18px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 10px;
+        align-items: end;
+    }
+    .filter-bar-dates {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    @media (max-width: 1000px) {
+        .filter-bar { grid-template-columns: 1fr 1fr; }
+        .filter-bar-dates { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+        .filter-bar { grid-template-columns: 1fr; }
+    }
+
+    .filter-field {
+        display: flex; flex-direction: column;
+    }
+    .filter-field-label {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+    }
+    .filter-input,
+    .filter-select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        width: 100%;
+    }
+    .filter-input::placeholder { color: var(--text-dim); }
+    .filter-input:focus,
+    .filter-select:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .filter-select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        padding-right: 28px;
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        padding-top: 6px;
+    }
+    .filter-submit {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .filter-reset {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .filter-reset:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .result-count {
+        color: var(--text-muted); font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    /* === TABLE === */
+    .table-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+    .leave-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    .leave-table thead th {
+        background: var(--bg-2);
+        text-align: left;
+        padding: 12px 14px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+    }
+    .leave-table tbody td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+    .leave-table tbody tr:last-child td { border-bottom: none; }
+    .leave-table tbody tr:hover {
+        background: rgba(79, 70, 229, 0.04);
+    }
+
+    .emp-cell {
+        display: flex; align-items: center; gap: 10px;
+        min-width: 160px;
+    }
+    .emp-cell-link {
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.15s;
+    }
+    .emp-cell-link:hover { opacity: 0.7; }
+    .emp-cell-link .emp-cell-name {
+        color: #C4B5FD;
+    }
+    .emp-avatar {
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 10px;
+        flex-shrink: 0;
+    }
+    .emp-cell-info { min-width: 0; }
+    .emp-cell-name {
+        font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        max-width: 140px;
+    }
+    .emp-cell-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 10px;
+        color: var(--text-dim);
+    }
+    .leave-type-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .leave-type-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+    }
+    .dates-cell {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .days-cell {
+        font-weight: 700;
+        font-family: 'SF Mono', Consolas, monospace;
+    }
+    .dept-cell {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+    .approver-cell {
+        color: var(--text-muted);
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    .approver-cell.empty {
+        color: var(--text-dim);
+        font-style: italic;
+    }
+
+    .badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .badge.pending   { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .badge.approved  { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .badge.rejected  { background: rgba(239, 68, 68, 0.15);  color: #F87171; }
+    .badge.cancelled { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+
+    /* === EMPTY STATE === */
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--text-muted);
+    }
+    .empty-state .icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+        opacity: 0.5;
+    }
+    .empty-state h3 {
+        color: var(--text);
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header-row">
+    <h1>{% trans "All Leave Requests" %}</h1>
+    <p>{% trans "Organization-wide view of every leave request, with filters." %}</p>
+</div>
+
+<!-- ===== STATS CARDS ===== -->
+<div class="stats-grid">
+    <div class="stat-card total">
+        <div class="stat-card-label">{% trans "Total" %}</div>
+        <div class="stat-card-value">{{ total_count }}</div>
+    </div>
+    <div class="stat-card pending">
+        <div class="stat-card-label">{% trans "Pending" %}</div>
+        <div class="stat-card-value">{{ pending_count }}</div>
+    </div>
+    <div class="stat-card approved">
+        <div class="stat-card-label">{% trans "Approved" %}</div>
+        <div class="stat-card-value">{{ approved_count }}</div>
+    </div>
+    <div class="stat-card rejected">
+        <div class="stat-card-label">{% trans "Rejected" %}</div>
+        <div class="stat-card-value">{{ rejected_count }}</div>
+    </div>
+</div>
+
+<!-- ===== FILTER BAR ===== -->
+<form method="get" class="filter-bar">
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Search" %}</label>
+        <input type="text" name="q" value="{{ q }}" class="filter-input"
+               placeholder="{% trans 'Name, employee ID, reason...' %}">
+    </div>
+
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Status" %}</label>
+        <select name="status" class="filter-select">
+            <option value="">{% trans "All statuses" %}</option>
+            {% for code, label in status_choices %}
+            <option value="{{ code }}" {% if selected_status == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Leave Type" %}</label>
+        <select name="leave_type" class="filter-select">
+            <option value="">{% trans "All types" %}</option>
+            {% for lt in leave_types %}
+            <option value="{{ lt.id }}" {% if selected_type == lt.id|stringformat:"s" %}selected{% endif %}>{{ lt.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Department" %}</label>
+        <select name="department" class="filter-select">
+            <option value="">{% trans "All departments" %}</option>
+            {% for d in departments %}
+            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filter-bar-dates">
+        <div class="filter-field">
+            <label class="filter-field-label">{% trans "From date" %}</label>
+            <input type="date" name="from" value="{{ date_from }}" class="filter-input">
+        </div>
+        <div class="filter-field">
+            <label class="filter-field-label">{% trans "To date" %}</label>
+            <input type="date" name="to" value="{{ date_to }}" class="filter-input">
+        </div>
+    </div>
+
+    <div class="filter-actions">
+        <a href="{% url 'leave:all' %}" class="filter-reset">{% trans "Reset" %}</a>
+        <button type="submit" class="filter-submit">{% trans "Apply Filters" %}</button>
+    </div>
+</form>
+
+<div class="result-count">
+    {% blocktrans count counter=total_count %}{{ counter }} request found{% plural %}{{ counter }} requests found{% endblocktrans %}
+</div>
+
+<!-- ===== TABLE ===== -->
+<div class="table-wrap">
+{% if requests %}
+<table class="leave-table">
+    <thead>
+        <tr>
+            <th>{% trans "Employee" %}</th>
+            <th>{% trans "Department" %}</th>
+            <th>{% trans "Leave Type" %}</th>
+            <th>{% trans "Dates" %}</th>
+            <th>{% trans "Days" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Decided by" %}</th>
+            <th>{% trans "Submitted" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in requests %}
+        <tr>
+            <td>
+                <a href="{% url 'leave:detail' pk=r.pk %}" class="emp-cell emp-cell-link">
+                    <div class="emp-avatar">
+                        {{ r.employee.user.first_name|slice:":1"|upper }}{{ r.employee.user.last_name|slice:":1"|upper }}
+                    </div>
+                    <div class="emp-cell-info">
+                        <div class="emp-cell-name">{{ r.employee.user.full_name }}</div>
+                        <div class="emp-cell-id">{{ r.employee.employee_id }}</div>
+                    </div>
+                </a>
+            </td>
+            <td class="dept-cell">
+                {% if r.employee.department %}{{ r.employee.department.name }}{% else %}—{% endif %}
+            </td>
+            <td>
+                <span class="leave-type-pill">
+                    <span class="leave-type-dot" style="background: {{ r.leave_type.color }};"></span>
+                    {{ r.leave_type.name }}
+                </span>
+            </td>
+            <td class="dates-cell">
+                {{ r.start_date|date:"M j" }} → {{ r.end_date|date:"M j, Y" }}
+            </td>
+            <td class="days-cell">{{ r.total_days|floatformat:"-1" }}</td>
+            <td><span class="badge {{ r.status|lower }}">{{ r.get_status_display }}</span></td>
+            <td class="approver-cell {% if not r.approver %}empty{% endif %}">
+                {% if r.approver %}{{ r.approver.full_name }}{% else %}—{% endif %}
+            </td>
+            <td class="dates-cell">{{ r.created_at|date:"M j, Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <div class="icon">📋</div>
+    <h3>{% trans "No requests match these filters" %}</h3>
+    <p>{% trans "Try clearing the filters or adjusting the date range." %}</p>
+</div>
+{% endif %}
+</div>
+
+{% endblock %}

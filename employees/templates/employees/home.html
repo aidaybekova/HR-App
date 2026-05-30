@@ -1,0 +1,374 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .welcome {
+        margin-bottom: 28px;
+    }
+    .welcome h1 {
+        font-size: 28px; font-weight: 700;
+        letter-spacing: -0.02em; margin-bottom: 6px;
+    }
+    .welcome p { color: var(--text-muted); font-size: 14px; }
+
+    /* === STAT CARDS === */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 3px; height: 100%;
+        background: linear-gradient(180deg, var(--indigo), var(--violet));
+    }
+    .stat-card.success::before  { background: linear-gradient(180deg, #10B981, #059669); }
+    .stat-card.warning::before  { background: linear-gradient(180deg, #F59E0B, #D97706); }
+    .stat-card.pink::before     { background: linear-gradient(180deg, #EC4899, #DB2777); }
+
+    .stat-card-label {
+        font-size: 12px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 600; margin-bottom: 8px;
+    }
+    .stat-card-value {
+        font-size: 36px; font-weight: 800; letter-spacing: -0.02em;
+        line-height: 1; margin-bottom: 6px;
+    }
+    .stat-card-meta {
+        font-size: 12px; color: var(--text-dim);
+    }
+
+    /* === TWO-COLUMN GRID === */
+    .row-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    @media (max-width: 1100px) {
+        .row-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+    }
+    .panel-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 18px;
+    }
+    .panel-title {
+        font-size: 15px; font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+    .panel-meta {
+        font-size: 12px; color: var(--text-dim);
+    }
+
+    /* === DEPARTMENT BARS === */
+    .dept-row {
+        display: grid;
+        grid-template-columns: 130px 1fr 40px;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+    .dept-name { color: var(--text); font-weight: 500; }
+    .dept-bar-track {
+        background: var(--bg-3);
+        border-radius: 999px;
+        height: 8px;
+        overflow: hidden;
+    }
+    .dept-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--indigo), var(--violet));
+        border-radius: 999px;
+        transition: width 0.5s ease;
+    }
+    .dept-count {
+        text-align: right;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    /* === RECENT HIRES === */
+    .hire-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .hire-row:last-child { border-bottom: none; }
+    .hire-avatar {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+        flex-shrink: 0;
+    }
+    .hire-info { flex: 1; min-width: 0; }
+    .hire-name {
+        font-size: 13px; font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hire-meta {
+        font-size: 12px; color: var(--text-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hire-date {
+        font-size: 12px; color: var(--text-dim);
+        flex-shrink: 0;
+    }
+
+    /* === STATUS PILLS === */
+    .status-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+    }
+    .status-pill {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: flex; align-items: center; justify-content: space-between;
+    }
+    .status-pill-label { font-size: 12px; color: var(--text-muted); }
+    .status-pill-value { font-size: 18px; font-weight: 700; }
+
+    /* === MY EMPLOYEE / DIRECT REPORTS === */
+    .my-card-grid {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 12px;
+    }
+    @media (max-width: 700px) {
+        .my-card-grid { grid-template-columns: 1fr; }
+    }
+    .my-field-label {
+        font-size: 11px; text-transform: uppercase;
+        letter-spacing: 0.08em; color: var(--text-dim);
+        font-weight: 600; margin-bottom: 4px;
+    }
+    .my-field-value {
+        font-size: 14px; color: var(--text);
+        font-weight: 500; margin-bottom: 14px;
+    }
+    .my-field-value:last-child { margin-bottom: 0; }
+
+    .empty-state {
+        text-align: center;
+        padding: 30px 20px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== WELCOME ===== -->
+<section class="welcome">
+    <h1>
+        {% if user.first_name %}
+            {% blocktrans with name=user.first_name %}Welcome back, {{ name }}{% endblocktrans %} 👋
+        {% else %}
+            {% trans "Welcome back" %} 👋
+        {% endif %}
+    </h1>
+    <p>{% trans "Here's what's happening with your team today." %}</p>
+</section>
+
+<!-- ===== STAT CARDS ===== -->
+{% if user.is_hr_admin or user.is_manager %}
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-label">{% trans "Total Employees" %}</div>
+        <div class="stat-card-value">{{ total_employees }}</div>
+        <div class="stat-card-meta">{% trans "Across all departments" %}</div>
+    </div>
+
+    <div class="stat-card success">
+        <div class="stat-card-label">{% trans "Active" %}</div>
+        <div class="stat-card-value">{{ active_employees }}</div>
+        <div class="stat-card-meta">{% trans "Currently employed" %}</div>
+    </div>
+
+    <div class="stat-card warning">
+        <div class="stat-card-label">{% trans "Departments" %}</div>
+        <div class="stat-card-value">{{ total_departments }}</div>
+        <div class="stat-card-meta">{% trans "Active departments" %}</div>
+    </div>
+
+    <div class="stat-card pink">
+        <div class="stat-card-label">{% trans "Recent Hires" %}</div>
+        <div class="stat-card-value">{{ recent_hires_count }}</div>
+        <div class="stat-card-meta">{% trans "In the last 30 days" %}</div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== HR ADMIN VIEW ===== -->
+{% if user.is_hr_admin %}
+<section class="row-grid">
+    <!-- Departments breakdown -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">{% trans "Employees by Department" %}</div>
+            <div class="panel-meta">{% trans "Live data" %}</div>
+        </div>
+        {% for dept in by_department %}
+        <div class="dept-row">
+            <div class="dept-name">{{ dept.name }}</div>
+            <div class="dept-bar-track">
+                <div class="dept-bar-fill"
+                     style="width: {% widthratio dept.emp_count max_dept_count 100 %}%;"></div>
+            </div>
+            <div class="dept-count">{{ dept.emp_count }}</div>
+        </div>
+        {% empty %}
+        <div class="empty-state">{% trans "No departments yet." %}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Recent hires -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">{% trans "Recent Hires" %}</div>
+            <div class="panel-meta">{% trans "Latest 5" %}</div>
+        </div>
+        {% for emp in recent_hires %}
+        <div class="hire-row">
+            <div class="hire-avatar">
+                {{ emp.user.first_name|slice:":1"|upper }}{{ emp.user.last_name|slice:":1"|upper }}
+            </div>
+            <div class="hire-info">
+                <div class="hire-name">{{ emp.user.full_name }}</div>
+                <div class="hire-meta">{{ emp.position.title }} · {{ emp.department.code }}</div>
+            </div>
+            <div class="hire-date">{{ emp.hire_date|date:"M d" }}</div>
+        </div>
+        {% empty %}
+        <div class="empty-state">{% trans "No recent hires." %}</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <div class="panel-title">{% trans "Employee Status Breakdown" %}</div>
+    </div>
+    <div class="status-grid">
+        {% for s in by_status %}
+        <div class="status-pill">
+            <span class="status-pill-label">{{ s.label }}</span>
+            <span class="status-pill-value">{{ s.count }}</span>
+        </div>
+        {% empty %}
+        <div class="empty-state">{% trans "No data yet." %}</div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== MANAGER VIEW ===== -->
+{% if user.is_manager and not user.is_hr_admin %}
+<section class="row-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">{% trans "My Team" %}</div>
+            <div class="panel-meta">{{ direct_reports|length }} {% trans "people" %}</div>
+        </div>
+        {% for emp in direct_reports %}
+        <div class="hire-row">
+            <div class="hire-avatar">
+                {{ emp.user.first_name|slice:":1"|upper }}{{ emp.user.last_name|slice:":1"|upper }}
+            </div>
+            <div class="hire-info">
+                <div class="hire-name">{{ emp.user.full_name }}</div>
+                <div class="hire-meta">{{ emp.position.title }}</div>
+            </div>
+            <div class="hire-date">{{ emp.get_status_display }}</div>
+        </div>
+        {% empty %}
+        <div class="empty-state">{% trans "You don't have any direct reports yet." %}</div>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">{% trans "Department Overview" %}</div>
+        </div>
+        {% if my_employee %}
+        <div class="my-field-label">{% trans "Department" %}</div>
+        <div class="my-field-value">{{ my_employee.department.name }}</div>
+        <div class="my-field-label">{% trans "Position" %}</div>
+        <div class="my-field-value">{{ my_employee.position.title }}</div>
+        <div class="my-field-label">{% trans "Hire Date" %}</div>
+        <div class="my-field-value">{{ my_employee.hire_date|date:"F j, Y" }}</div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== REGULAR EMPLOYEE VIEW ===== -->
+{% if user.is_employee and my_employee %}
+<section class="panel">
+    <div class="panel-header">
+        <div class="panel-title">{% trans "My Profile" %}</div>
+    </div>
+    <div class="my-card-grid">
+        <div>
+            <div class="my-field-label">{% trans "Employee ID" %}</div>
+            <div class="my-field-value">{{ my_employee.employee_id }}</div>
+
+            <div class="my-field-label">{% trans "Department" %}</div>
+            <div class="my-field-value">{{ my_employee.department.name }}</div>
+
+            <div class="my-field-label">{% trans "Position" %}</div>
+            <div class="my-field-value">{{ my_employee.position.title }}</div>
+        </div>
+        <div>
+            <div class="my-field-label">{% trans "Status" %}</div>
+            <div class="my-field-value">{{ my_employee.get_status_display }}</div>
+
+            <div class="my-field-label">{% trans "Hire Date" %}</div>
+            <div class="my-field-value">{{ my_employee.hire_date|date:"F j, Y" }}</div>
+
+            {% if my_employee.manager %}
+            <div class="my-field-label">{% trans "Manager" %}</div>
+            <div class="my-field-value">{{ my_employee.manager.user.full_name }}</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if user.is_employee and not my_employee %}
+<section class="panel">
+    <div class="empty-state">
+        {% trans "Your employee profile hasn't been set up yet. Please contact HR." %}
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

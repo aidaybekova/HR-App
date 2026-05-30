@@ -1,0 +1,78 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My Payslips" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "My Payslips" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .page-head { margin-bottom: 22px; }
+    .page-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .page-head p { color: var(--text-muted); font-size: 14px; }
+
+    .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .pay-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .pay-table thead th {
+        text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+        color: var(--text-dim); font-weight: 600; padding: 12px 20px; border-bottom: 1px solid var(--border);
+    }
+    .pay-table thead th.num, .pay-table tbody td.num { text-align: right; font-family: 'SF Mono', Consolas, monospace; }
+    .pay-table tbody td { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .pay-table tbody tr:last-child td { border-bottom: none; }
+    .pay-table tbody tr:hover { background: var(--bg-2); cursor: pointer; }
+    .period-name { font-weight: 600; }
+    .period-month { font-size: 11px; color: var(--text-dim); }
+    .net-value { font-weight: 700; color: #34D399; }
+
+    .empty-state {
+        text-align: center; padding: 60px 20px; background: var(--surface);
+        border: 1px dashed var(--border); border-radius: 14px;
+    }
+    .empty-state-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.6; }
+    .empty-state-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .empty-state-sub { color: var(--text-muted); font-size: 13px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <h1>{% trans "My Payslips" %}</h1>
+    <p>{% trans "Your payslip history. Only paid periods appear here." %}</p>
+</div>
+
+{% if payslips %}
+<div class="table-card">
+    <table class="pay-table">
+        <thead>
+        <tr>
+            <th>{% trans "Period" %}</th>
+            <th class="num">{% trans "Gross" %}</th>
+            <th class="num">{% trans "Tax" %}</th>
+            <th class="num">{% trans "Net" %}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for slip in payslips %}
+        <tr onclick="window.location='{% url 'payroll:payslip_detail' pk=slip.pk %}'">
+            <td>
+                <div class="period-name">{{ slip.period.name }}</div>
+                <div class="period-month">{{ slip.period.month|date:"F Y" }}</div>
+            </td>
+            <td class="num">{{ slip.gross_pay|floatformat:0 }} {{ slip.currency }}</td>
+            <td class="num">{{ slip.total_deductions|floatformat:0 }} {{ slip.currency }}</td>
+            <td class="num net-value">{{ slip.net_pay|floatformat:0 }} {{ slip.currency }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-state-icon">📄</div>
+    <div class="empty-state-title">{% trans "No payslips yet" %}</div>
+    <div class="empty-state-sub">{% trans "Your payslips will appear here once payroll is processed and marked as paid." %}</div>
+</div>
+{% endif %}
+
+{% endblock %}

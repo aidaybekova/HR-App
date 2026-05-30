@@ -1,0 +1,682 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Leave Request" %} #{{ leave_request.pk }} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Leave Request" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === BACK LINK === */
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+        transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* === LAYOUT === */
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+    }
+    @media (max-width: 1000px) {
+        .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    /* === HERO === */
+    .hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 280px; height: 280px;
+        background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+        border-radius: 50%;
+        transform: translate(40%, -40%);
+        pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-top {
+        display: flex; align-items: center; gap: 14px;
+        margin-bottom: 18px;
+    }
+    .hero-avatar {
+        width: 56px; height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 18px;
+        flex-shrink: 0;
+    }
+    .hero-emp-info { flex: 1; min-width: 0; }
+    .hero-emp-name {
+        font-size: 18px; font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+    .hero-emp-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 3px;
+    }
+    .hero-emp-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+    }
+
+    .hero-title {
+        display: flex; align-items: center; gap: 12px;
+        margin-bottom: 8px;
+    }
+    .hero-title h1 {
+        font-size: 24px; font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+    .hero-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 12px;
+        color: var(--text-dim);
+        background: var(--bg-3);
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+
+    /* === STATUS BADGE === */
+    .status-badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .status-badge.pending   { background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .status-badge.approved  { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .status-badge.rejected  { background: rgba(239, 68, 68, 0.15);  color: #F87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .status-badge.cancelled { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .status-dot {
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* === DATE RANGE CARD === */
+    .date-card {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 14px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        align-items: center;
+    }
+    .date-col {
+        display: flex; flex-direction: column;
+    }
+    .date-col-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+    .date-col-value {
+        font-size: 16px;
+        font-weight: 700;
+        font-family: 'SF Mono', Consolas, monospace;
+        color: var(--text);
+    }
+    .date-col.right { text-align: right; }
+    .date-arrow {
+        color: var(--text-dim);
+        font-size: 18px;
+    }
+    .date-card-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .date-card-days {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-weight: 700;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    /* === PANELS === */
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+    .panel-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+    }
+    .reason-text {
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+    .reason-text.empty {
+        color: var(--text-dim);
+        font-style: italic;
+    }
+
+    /* === TIMELINE === */
+    .timeline {
+        position: relative;
+        padding-left: 32px;
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 13px; top: 12px; bottom: 12px;
+        width: 2px;
+        background: var(--border);
+    }
+    .timeline-item {
+        position: relative;
+        padding-bottom: 22px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+        position: absolute;
+        left: -32px;
+        top: 4px;
+        width: 28px; height: 28px;
+        border-radius: 50%;
+        background: var(--bg-3);
+        color: var(--text-muted);
+        display: flex; align-items: center; justify-content: center;
+        border: 3px solid var(--surface);
+    }
+    .timeline-dot.submitted { background: rgba(79, 70, 229, 0.18); color: #C4B5FD; }
+    .timeline-dot.pending   { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .timeline-dot.approved  { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+    .timeline-dot.rejected  { background: rgba(239, 68, 68, 0.18);  color: #F87171; }
+    .timeline-dot.cancelled { background: rgba(148, 163, 184, 0.2); color: #CBD5E1; }
+    .timeline-dot svg { width: 14px; height: 14px; }
+    .timeline-pulse {
+        position: absolute;
+        left: -32px;
+        top: 4px;
+        width: 28px; height: 28px;
+        border-radius: 50%;
+        background: rgba(245, 158, 11, 0.25);
+        animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse {
+        0%   { transform: scale(1);   opacity: 0.8; }
+        100% { transform: scale(2.2); opacity: 0;   }
+    }
+
+    .timeline-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .timeline-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+    .timeline-comment {
+        margin-top: 8px;
+        padding: 10px 14px;
+        background: var(--bg-2);
+        border-left: 3px solid var(--text-dim);
+        border-radius: 6px;
+        font-size: 13px;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    /* === DECISION PANEL (approve/reject) === */
+    .decision-wrap {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(124, 58, 237, 0.08));
+        border: 1px solid rgba(79, 70, 229, 0.3);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+    .decision-wrap-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #C4B5FD;
+        margin-bottom: 4px;
+    }
+    .decision-wrap-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+    }
+    .req-actions {
+        display: flex; gap: 10px;
+    }
+    .btn-approve, .btn-reject {
+        flex: 1;
+        padding: 11px 16px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--bg-2);
+        color: var(--text);
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: all 0.15s;
+    }
+    .btn-approve:hover {
+        background: rgba(16, 185, 129, 0.15);
+        border-color: rgba(16, 185, 129, 0.5);
+        color: #34D399;
+    }
+    .btn-reject:hover {
+        background: rgba(239, 68, 68, 0.15);
+        border-color: rgba(239, 68, 68, 0.5);
+        color: #F87171;
+    }
+
+    .decision-panel {
+        margin-top: 14px;
+        padding: 16px;
+        background: var(--bg-2);
+        border-radius: 10px;
+        display: none;
+    }
+    .decision-panel.open { display: block; }
+    .decision-panel.approve { border: 1px solid rgba(16, 185, 129, 0.35); }
+    .decision-panel.reject  { border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .decision-panel-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 10px;
+    }
+    .decision-panel.approve .decision-panel-title { color: #34D399; }
+    .decision-panel.reject  .decision-panel-title { color: #F87171; }
+
+    .decision-comment {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        resize: vertical;
+        min-height: 60px;
+        margin-bottom: 10px;
+    }
+    .decision-comment:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .decision-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+    .btn-decision-cancel {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    .btn-decision-confirm {
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        color: white;
+    }
+    .decision-panel.approve .btn-decision-confirm {
+        background: linear-gradient(135deg, #10B981, #059669);
+    }
+    .decision-panel.reject .btn-decision-confirm {
+        background: linear-gradient(135deg, #EF4444, #DC2626);
+    }
+
+    /* === SIDE PANEL === */
+    .side-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+    .side-card-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+    }
+    .side-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+    .side-row:last-child { border-bottom: none; }
+    .side-row-label { color: var(--text-muted); }
+    .side-row-value {
+        color: var(--text);
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .leave-type-pill-big {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--bg-2);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 14px;
+    }
+    .leave-type-pill-big-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% if is_self %}{% url 'leave:my_leave' %}{% elif is_manager %}{% url 'leave:inbox' %}{% else %}{% url 'leave:all' %}{% endif %}"
+   class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back" %}
+</a>
+
+<!-- ===== HERO ===== -->
+<section class="hero" style="--accent-glow: {{ leave_request.leave_type.color }}40;">
+    <div class="hero-top">
+        <div class="hero-avatar">
+            {{ leave_request.employee.user.first_name|slice:":1"|upper }}{{ leave_request.employee.user.last_name|slice:":1"|upper }}
+        </div>
+        <div class="hero-emp-info">
+            <div class="hero-emp-name">{{ leave_request.employee.user.full_name }}</div>
+            <div class="hero-emp-meta">
+                <span class="hero-emp-id">{{ leave_request.employee.employee_id }}</span>
+                {% if leave_request.employee.department %} · {{ leave_request.employee.department.name }}{% endif %}
+                {% if leave_request.employee.position %} · {{ leave_request.employee.position.title }}{% endif %}
+            </div>
+        </div>
+        <span class="status-badge {{ leave_request.status|lower }}">
+            <span class="status-dot"></span>
+            {{ leave_request.get_status_display }}
+        </span>
+    </div>
+
+    <span class="leave-type-pill-big">
+        <span class="leave-type-pill-big-dot" style="background: {{ leave_request.leave_type.color }};"></span>
+        {{ leave_request.leave_type.name }}
+    </span>
+
+    <div class="date-card">
+        <div class="date-col">
+            <span class="date-col-label">{% trans "Start" %}</span>
+            <span class="date-col-value">{{ leave_request.start_date|date:"M j, Y" }}</span>
+        </div>
+        <span class="date-arrow">→</span>
+        <div class="date-col right">
+            <span class="date-col-label">{% trans "End" %}</span>
+            <span class="date-col-value">{{ leave_request.end_date|date:"M j, Y" }}</span>
+        </div>
+    </div>
+    <div class="date-card-footer" style="margin-top: 14px; padding-top: 0; border-top: none;">
+        <span>{% trans "Working days" %}</span>
+        <span class="date-card-days">{{ leave_request.total_days|floatformat:"-1" }} {% trans "days" %}</span>
+    </div>
+</section>
+
+{% if can_decide %}
+<!-- ===== DECISION PANEL (only for managers/HR with a pending request) ===== -->
+<section class="decision-wrap">
+    <div class="decision-wrap-title">{% trans "Decision required" %}</div>
+    <div class="decision-wrap-sub">{% trans "This request is waiting for your approval or rejection." %}</div>
+
+    <div class="req-actions">
+        <button type="button" class="btn-approve" onclick="openDecisionPanel('approve')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            {% trans "Approve" %}
+        </button>
+        <button type="button" class="btn-reject" onclick="openDecisionPanel('reject')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            {% trans "Reject" %}
+        </button>
+    </div>
+
+    <!-- Approve panel -->
+    <form method="post" action="{% url 'leave:approve' pk=leave_request.pk %}" class="decision-panel approve" id="panel-approve">
+        {% csrf_token %}
+        <div class="decision-panel-title">{% trans "Approve this request" %}</div>
+        <textarea name="decision_comment" class="decision-comment"
+                  placeholder="{% trans 'Optional comment for the employee...' %}"></textarea>
+        <div class="decision-actions">
+            <button type="button" class="btn-decision-cancel" onclick="closeDecisionPanel()">{% trans "Cancel" %}</button>
+            <button type="submit" class="btn-decision-confirm">{% trans "Confirm Approve" %}</button>
+        </div>
+    </form>
+
+    <!-- Reject panel -->
+    <form method="post" action="{% url 'leave:reject' pk=leave_request.pk %}" class="decision-panel reject" id="panel-reject">
+        {% csrf_token %}
+        <div class="decision-panel-title">{% trans "Reject this request" %}</div>
+        <textarea name="decision_comment" class="decision-comment"
+                  placeholder="{% trans 'Tell the employee why (recommended)...' %}"></textarea>
+        <div class="decision-actions">
+            <button type="button" class="btn-decision-cancel" onclick="closeDecisionPanel()">{% trans "Cancel" %}</button>
+            <button type="submit" class="btn-decision-confirm">{% trans "Confirm Reject" %}</button>
+        </div>
+    </form>
+</section>
+{% endif %}
+
+<div class="detail-grid">
+    <div>
+        <!-- ===== REASON ===== -->
+        <section class="panel">
+            <div class="panel-title">{% trans "Reason" %}</div>
+            <div class="reason-text {% if not leave_request.reason %}empty{% endif %}">
+                {{ leave_request.reason|default:_("No reason provided.") }}
+            </div>
+        </section>
+
+        <!-- ===== TIMELINE ===== -->
+        <section class="panel">
+            <div class="panel-title">{% trans "Timeline" %}</div>
+
+            <div class="timeline">
+                <!-- Submitted event -->
+                <div class="timeline-item">
+                    <div class="timeline-dot submitted">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </div>
+                    <div class="timeline-title">{% trans "Request submitted" %}</div>
+                    <div class="timeline-meta">
+                        {{ leave_request.created_at|date:"M j, Y · g:i A" }}
+                        · {% trans "by" %} {{ leave_request.employee.user.full_name }}
+                    </div>
+                </div>
+
+                {% if leave_request.is_pending %}
+                <!-- Awaiting decision -->
+                <div class="timeline-item">
+                    <div class="timeline-pulse"></div>
+                    <div class="timeline-dot pending">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="timeline-title">{% trans "Awaiting decision" %}</div>
+                    <div class="timeline-meta">
+                        {% if leave_request.employee.manager %}
+                            {% trans "From manager" %} {{ leave_request.employee.manager.user.full_name }}
+                        {% else %}
+                            {% trans "From HR" %}
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <!-- Decision event (Approved / Rejected / Cancelled) -->
+                <div class="timeline-item">
+                    <div class="timeline-dot {{ leave_request.status|lower }}">
+                        {% if leave_request.is_approved %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        {% elif leave_request.is_rejected %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <div class="timeline-title">
+                        {% if leave_request.is_approved %}{% trans "Approved" %}
+                        {% elif leave_request.is_rejected %}{% trans "Rejected" %}
+                        {% else %}{% trans "Cancelled" %}
+                        {% endif %}
+                    </div>
+                    <div class="timeline-meta">
+                        {% if leave_request.decided_at %}{{ leave_request.decided_at|date:"M j, Y · g:i A" }}{% endif %}
+                        {% if leave_request.approver %}· {% trans "by" %} {{ leave_request.approver.full_name }}{% endif %}
+                    </div>
+                    {% if leave_request.decision_comment %}
+                    <div class="timeline-comment">"{{ leave_request.decision_comment }}"</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== SIDE PANEL ===== -->
+    <aside>
+        <div class="side-card">
+            <div class="side-card-title">{% trans "Quick Facts" %}</div>
+
+            <div class="side-row">
+                <span class="side-row-label">{% trans "Request ID" %}</span>
+                <span class="side-row-value">#{{ leave_request.pk }}</span>
+            </div>
+            <div class="side-row">
+                <span class="side-row-label">{% trans "Type" %}</span>
+                <span class="side-row-value">{{ leave_request.leave_type.name }}</span>
+            </div>
+            <div class="side-row">
+                <span class="side-row-label">{% trans "Paid?" %}</span>
+                <span class="side-row-value">
+                    {% if leave_request.leave_type.is_paid %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}
+                </span>
+            </div>
+            <div class="side-row">
+                <span class="side-row-label">{% trans "Days" %}</span>
+                <span class="side-row-value">{{ leave_request.total_days|floatformat:"-1" }}</span>
+            </div>
+            <div class="side-row">
+                <span class="side-row-label">{% trans "Submitted" %}</span>
+                <span class="side-row-value">{{ leave_request.created_at|date:"M j, Y" }}</span>
+            </div>
+            {% if leave_request.decided_at %}
+            <div class="side-row">
+                <span class="side-row-label">{% trans "Decided" %}</span>
+                <span class="side-row-value">{{ leave_request.decided_at|date:"M j, Y" }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if leave_request.employee.manager %}
+        <div class="side-card">
+            <div class="side-card-title">{% trans "Direct Manager" %}</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="hero-avatar" style="width: 36px; height: 36px; font-size: 12px;">
+                    {{ leave_request.employee.manager.user.first_name|slice:":1"|upper }}{{ leave_request.employee.manager.user.last_name|slice:":1"|upper }}
+                </div>
+                <div>
+                    <div style="font-size: 13px; font-weight: 600;">{{ leave_request.employee.manager.user.full_name }}</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">{{ leave_request.employee.manager.position.title|default:'' }}</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </aside>
+</div>
+
+{% if can_decide %}
+<script>
+function openDecisionPanel(kind) {
+    // Close any other open panel first
+    document.querySelectorAll('.decision-panel.open').forEach(p => p.classList.remove('open'));
+    // Open the requested one
+    const panel = document.getElementById('panel-' + kind);
+    if (panel) panel.classList.add('open');
+}
+function closeDecisionPanel() {
+    document.querySelectorAll('.decision-panel.open').forEach(p => p.classList.remove('open'));
+}
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,547 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ employee.user.full_name }} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Employee Profile" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === BACK LINK === */
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+        transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* === PROFILE HEADER === */
+    .profile-header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 22px;
+        display: flex; align-items: center;
+        gap: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+    .profile-header::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 280px; height: 280px;
+        background: radial-gradient(circle, rgba(79, 70, 229, 0.18), transparent 70%);
+        border-radius: 50%;
+        transform: translate(40%, -40%);
+        pointer-events: none;
+    }
+
+    .profile-avatar {
+        width: 96px; height: 96px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 32px;
+        flex-shrink: 0;
+        box-shadow: 0 12px 30px rgba(124, 58, 237, 0.35);
+    }
+
+    .profile-info { flex: 1; min-width: 0; position: relative; z-index: 1; }
+    .profile-name {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .profile-meta {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    .profile-meta strong { color: var(--text); font-weight: 600; }
+
+    .profile-id-row {
+        display: flex; align-items: center; gap: 10px;
+        flex-wrap: wrap;
+    }
+    .profile-emp-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 12px; color: var(--text-dim);
+        background: var(--bg-2);
+        padding: 4px 10px;
+        border-radius: 8px;
+        letter-spacing: 0.05em;
+    }
+
+    .profile-actions {
+        display: flex; gap: 10px;
+        position: relative; z-index: 1;
+    }
+    .btn-secondary, .btn-primary-sm {
+        padding: 9px 16px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: all 0.15s;
+        border: none;
+    }
+    .btn-secondary {
+        background: var(--bg-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--indigo); }
+    .btn-primary-sm {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .btn-primary-sm:hover { transform: translateY(-1px); }
+
+    /* === STATUS BADGE (larger version) === */
+    .badge {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        color: var(--text-muted);
+    }
+    .badge.active     { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .badge.probation  { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .badge.on_leave   { background: rgba(59, 130, 246, 0.15); color: #60A5FA; }
+    .badge.terminated { background: rgba(239, 68, 68, 0.15); color: #F87171; }
+
+    /* === DETAIL SECTIONS === */
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 1100px) {
+        .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+    .section-title {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+    .section-title svg {
+        width: 16px; height: 16px;
+        color: var(--indigo);
+    }
+
+    /* === FIELD GRID === */
+    .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 24px;
+    }
+    @media (max-width: 700px) {
+        .field-grid { grid-template-columns: 1fr; }
+    }
+    .field-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        color: var(--text-dim);
+        margin-bottom: 5px;
+    }
+    .field-value {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 500;
+        word-break: break-word;
+    }
+    .field-value.empty {
+        color: var(--text-dim);
+        font-style: italic;
+        font-weight: 400;
+    }
+    .field-value.mono {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 13px;
+    }
+
+    /* === LOCKED MESSAGE === */
+    .locked-section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 30px 22px;
+        text-align: center;
+    }
+    .locked-section .icon {
+        font-size: 28px; margin-bottom: 8px;
+    }
+    .locked-section .title {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+    .locked-section .text {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    /* === REPORTS LIST === */
+    .report-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.15s;
+    }
+    .report-row:hover { opacity: 0.75; }
+    .report-row:last-child { border-bottom: none; }
+    .report-avatar {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+        flex-shrink: 0;
+    }
+    .report-info { flex: 1; min-width: 0; }
+    .report-name {
+        font-size: 13px; font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .report-meta {
+        font-size: 12px; color: var(--text-muted);
+    }
+
+    .quick-stat {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .quick-stat:last-child { border-bottom: none; }
+    .quick-stat-label {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+    .quick-stat-value {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'employees:list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to all employees" %}
+</a>
+
+<!-- ===== HEADER ===== -->
+<section class="profile-header">
+    <div class="profile-avatar">
+        {{ employee.user.first_name|slice:":1"|upper }}{{ employee.user.last_name|slice:":1"|upper }}
+    </div>
+
+    <div class="profile-info">
+        <h1 class="profile-name">{{ employee.user.full_name }}</h1>
+        <div class="profile-meta">
+            <strong>{{ employee.position.title }}</strong> · {{ employee.department.name }}
+        </div>
+        <div class="profile-id-row">
+            <span class="profile-emp-id">{{ employee.employee_id }}</span>
+            <span class="badge {{ employee.status|lower }}">{{ employee.get_status_display }}</span>
+            <span style="color: var(--text-dim); font-size: 13px;">
+                · {{ employee.user.get_role_display }}
+            </span>
+        </div>
+    </div>
+
+    {% if user.is_hr_admin or is_self %}
+    <div class="profile-actions">
+        {% if user.is_hr_admin %}
+        <a href="{% url 'employees:edit' employee_id=employee.employee_id %}" class="btn-primary-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            {% trans "Edit" %}
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+
+<!-- ===== MAIN GRID ===== -->
+<div class="detail-grid">
+
+    <!-- LEFT COLUMN: detail sections -->
+    <div>
+
+        <!-- Personal info -->
+        {% if can_view_sensitive %}
+        <section class="section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                {% trans "Personal Information" %}
+            </div>
+
+            <div class="field-grid">
+                <div>
+                    <div class="field-label">{% trans "Email" %}</div>
+                    <div class="field-value">{{ employee.user.email }}</div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Phone" %}</div>
+                    <div class="field-value {% if not employee.user.phone %}empty{% endif %}">
+                        {{ employee.user.phone|default:_("Not provided") }}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="field-label">{% trans "Date of birth" %}</div>
+                    <div class="field-value {% if not employee.date_of_birth %}empty{% endif %}">
+                        {{ employee.date_of_birth|date:"F j, Y"|default:_("Not provided") }}
+                    </div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Gender" %}</div>
+                    <div class="field-value {% if not employee.gender %}empty{% endif %}">
+                        {{ employee.get_gender_display|default:_("Not provided") }}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="field-label">{% trans "PINFL (JSHSHIR)" %}</div>
+                    <div class="field-value mono {% if not employee.pinfl %}empty{% endif %}">
+                        {{ employee.pinfl|default:_("Not provided") }}
+                    </div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Passport" %}</div>
+                    <div class="field-value mono {% if not employee.passport_series %}empty{% endif %}">
+                        {% if employee.passport_series %}{{ employee.passport_series }} {{ employee.passport_number }}{% else %}{% trans "Not provided" %}{% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="field-label">{% trans "Tax ID (STIR)" %}</div>
+                    <div class="field-value mono {% if not employee.stir %}empty{% endif %}">
+                        {{ employee.stir|default:_("Not provided") }}
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% else %}
+        <section class="locked-section">
+            <div class="icon">🔒</div>
+            <div class="title">{% trans "Personal information is private" %}</div>
+            <div class="text">{% trans "Only HR Admins, Managers, and the employee themselves can view this." %}</div>
+        </section>
+        {% endif %}
+
+        <!-- Employment -->
+        <section class="section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+                {% trans "Employment" %}
+            </div>
+
+            <div class="field-grid">
+                <div>
+                    <div class="field-label">{% trans "Department" %}</div>
+                    <div class="field-value">{{ employee.department.name }}</div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Position" %}</div>
+                    <div class="field-value">{{ employee.position.title }}</div>
+                </div>
+
+                <div>
+                    <div class="field-label">{% trans "Manager" %}</div>
+                    <div class="field-value {% if not employee.manager %}empty{% endif %}">
+                        {% if employee.manager %}
+                            <a href="{% url 'employees:detail' employee_id=employee.manager.employee_id %}"
+                               style="color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--text-dim);">
+                                {{ employee.manager.user.full_name }}
+                            </a>
+                        {% else %}
+                            {% trans "No manager assigned" %}
+                        {% endif %}
+                    </div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Role" %}</div>
+                    <div class="field-value">{{ employee.user.get_role_display }}</div>
+                </div>
+
+                <div>
+                    <div class="field-label">{% trans "Hire date" %}</div>
+                    <div class="field-value">{{ employee.hire_date|date:"F j, Y" }}</div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Status" %}</div>
+                    <div class="field-value">{{ employee.get_status_display }}</div>
+                </div>
+
+                {% if employee.termination_date %}
+                <div>
+                    <div class="field-label">{% trans "Termination date" %}</div>
+                    <div class="field-value">{{ employee.termination_date|date:"F j, Y" }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Address -->
+        {% if can_view_sensitive %}
+        <section class="section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                {% trans "Address" %}
+            </div>
+
+            <div class="field-grid">
+                <div>
+                    <div class="field-label">{% trans "Region (viloyat)" %}</div>
+                    <div class="field-value {% if not employee.viloyat %}empty{% endif %}">
+                        {{ employee.viloyat|default:_("Not provided") }}
+                    </div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "District (tuman)" %}</div>
+                    <div class="field-value {% if not employee.tuman %}empty{% endif %}">
+                        {{ employee.tuman|default:_("Not provided") }}
+                    </div>
+                </div>
+
+                <div style="grid-column: 1 / -1;">
+                    <div class="field-label">{% trans "Street address" %}</div>
+                    <div class="field-value {% if not employee.address %}empty{% endif %}">
+                        {{ employee.address|default:_("Not provided") }}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contact -->
+        <section class="section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                {% trans "Emergency Contact" %}
+            </div>
+
+            <div class="field-grid">
+                <div>
+                    <div class="field-label">{% trans "Name" %}</div>
+                    <div class="field-value {% if not employee.emergency_name %}empty{% endif %}">
+                        {{ employee.emergency_name|default:_("Not provided") }}
+                    </div>
+                </div>
+                <div>
+                    <div class="field-label">{% trans "Phone" %}</div>
+                    <div class="field-value {% if not employee.emergency_phone %}empty{% endif %}">
+                        {{ employee.emergency_phone|default:_("Not provided") }}
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT COLUMN: side panel -->
+    <div>
+        <section class="section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="20" x2="12" y2="10"/>
+                    <line x1="18" y1="20" x2="18" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="16"/>
+                </svg>
+                {% trans "Quick Facts" %}
+            </div>
+
+            <div class="quick-stat">
+                <span class="quick-stat-label">{% trans "Employee ID" %}</span>
+                <span class="quick-stat-value">{{ employee.employee_id }}</span>
+            </div>
+            <div class="quick-stat">
+                <span class="quick-stat-label">{% trans "Department" %}</span>
+                <span class="quick-stat-value">{{ employee.department.code }}</span>
+            </div>
+            <div class="quick-stat">
+                <span class="quick-stat-label">{% trans "Joined" %}</span>
+                <span class="quick-stat-value">{{ employee.hire_date|date:"M Y" }}</span>
+            </div>
+            <div class="quick-stat">
+                <span class="quick-stat-label">{% trans "Direct reports" %}</span>
+                <span class="quick-stat-value">{{ direct_reports|length }}</span>
+            </div>
+        </section>
+
+        {% if direct_reports %}
+        <section class="section">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                {% trans "Direct Reports" %} ({{ direct_reports|length }})
+            </div>
+
+            {% for emp in direct_reports %}
+            <a href="{% url 'employees:detail' employee_id=emp.employee_id %}" class="report-row">
+                <div class="report-avatar">
+                    {{ emp.user.first_name|slice:":1"|upper }}{{ emp.user.last_name|slice:":1"|upper }}
+                </div>
+                <div class="report-info">
+                    <div class="report-name">{{ emp.user.full_name }}</div>
+                    <div class="report-meta">{{ emp.position.title }}</div>
+                </div>
+            </a>
+            {% endfor %}
+        </section>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

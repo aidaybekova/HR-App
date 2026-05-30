@@ -1,0 +1,285 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ period.name }} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Payroll" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted); text-decoration: none; font-size: 13px; margin-bottom: 18px;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .period-hero {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(124, 58, 237, 0.15));
+        border: 1px solid rgba(79, 70, 229, 0.3); border-radius: 18px; padding: 28px; margin-bottom: 22px;
+    }
+    .period-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .period-hero h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .period-hero-month { font-size: 13px; color: var(--text-muted); font-family: 'SF Mono', Consolas, monospace; }
+    .status-pill {
+        display: inline-flex; padding: 4px 11px; border-radius: 999px;
+        font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .status-pill.draft     { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+    .status-pill.processed { background: rgba(79, 70, 229, 0.25); color: #C4B5FD; }
+    .status-pill.paid      { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+    .period-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+        background: linear-gradient(135deg, var(--indigo), var(--violet)); color: white; border: none;
+        padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .btn-success {
+        background: linear-gradient(135deg, #10B981, #059669); color: white; border: none;
+        padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .btn-primary svg, .btn-success svg { width: 14px; height: 14px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: relative; overflow: hidden; }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+    .stat-card.indigo { --accent: linear-gradient(180deg, var(--indigo), var(--violet)); }
+    .stat-card.green  { --accent: linear-gradient(180deg, #10B981, #059669); }
+    .stat-card.amber  { --accent: linear-gradient(180deg, #F59E0B, #D97706); }
+    .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 6px; }
+    .stat-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-family: 'SF Mono', Consolas, monospace; }
+    .stat-card.green .stat-value { color: #34D399; }
+    .stat-card.amber .stat-value { color: #FBBF24; }
+    .stat-unit { font-size: 12px; color: var(--text-dim); font-weight: 600; margin-left: 4px; }
+
+    .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .table-head {
+        padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 13px;
+        text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; background: var(--bg-2);
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .export-actions { display: inline-flex; gap: 8px; }
+    .btn-export {
+        padding: 7px 14px; border-radius: 8px; font-size: 11px; font-weight: 700;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        text-transform: none; letter-spacing: 0; color: white;
+    }
+    .btn-export.pdf   { background: linear-gradient(135deg, var(--indigo), var(--violet)); }
+    .btn-export.excel { background: linear-gradient(135deg, #10B981, #059669); }
+    .btn-export:hover { opacity: 0.92; }
+    .btn-export svg { width: 13px; height: 13px; }
+
+    .pay-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .pay-table thead th {
+        text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+        color: var(--text-dim); font-weight: 600; padding: 10px 22px; border-bottom: 1px solid var(--border);
+    }
+    .pay-table thead th.num, .pay-table tbody td.num { text-align: right; font-family: 'SF Mono', Consolas, monospace; }
+    .pay-table tbody td { padding: 12px 22px; border-bottom: 1px solid var(--border); }
+    .pay-table tbody tr:last-child td { border-bottom: none; }
+    .pay-table tbody tr:hover { background: var(--bg-2); }
+
+    .emp-cell { display: flex; align-items: center; gap: 10px; }
+    .emp-avatar {
+        width: 32px; height: 32px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+    }
+    .emp-name { font-weight: 600; }
+    .emp-meta { font-size: 11px; color: var(--text-dim); }
+    .type-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .type-pill.fixed  { background: rgba(79, 70, 229, 0.18); color: #C4B5FD; }
+    .type-pill.hourly { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .net-value { font-weight: 700; color: #34D399; }
+
+    .row-actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+    .btn-view {
+        background: var(--bg-2); border: 1px solid var(--border); color: var(--text);
+        padding: 5px 11px; border-radius: 7px; font-size: 11px; font-weight: 600;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-view:hover { border-color: var(--indigo); }
+    .btn-pdf {
+        background: linear-gradient(135deg, var(--indigo), var(--violet)); color: white;
+        padding: 5px 11px; border-radius: 7px; font-size: 11px; font-weight: 600;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-pdf svg, .btn-view svg { width: 12px; height: 12px; }
+
+    .empty-state { padding: 60px 20px; text-align: center; color: var(--text-dim); }
+    .empty-state-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.6; }
+
+    .message-strip { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 13px; font-weight: 500; }
+    .message-strip.success { background: rgba(16, 185, 129, 0.12); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .message-strip.error   { background: rgba(239, 68, 68, 0.12);  color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .message-strip.warning { background: rgba(245, 158, 11, 0.12); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .notes-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 22px; font-size: 13px; color: var(--text-muted); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'payroll:period_list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to payroll runs" %}
+</a>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="message-strip {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<section class="period-hero">
+    <div class="period-hero-top">
+        <div>
+            <h1>{{ period.name }}</h1>
+            <div class="period-hero-month">{{ period.month|date:"F Y" }}</div>
+        </div>
+        <span class="status-pill {{ period.status|lower }}">{{ period.get_status_display }}</span>
+    </div>
+
+    <div class="period-actions">
+        {% if period.status == 'DRAFT' %}
+        <form method="post" action="{% url 'payroll:process_period' pk=period.pk %}" style="margin:0;"
+              onsubmit="return confirm('{% trans "Generate payslips for all employees with a salary profile?" %}');">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                {% trans "Process Payslips" %}
+            </button>
+        </form>
+        {% elif period.status == 'PROCESSED' %}
+        <form method="post" action="{% url 'payroll:process_period' pk=period.pk %}" style="margin:0;"
+              onsubmit="return confirm('{% trans "Re-process? This regenerates all payslips for this period." %}');">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                {% trans "Re-process" %}
+            </button>
+        </form>
+        <form method="post" action="{% url 'payroll:mark_paid' pk=period.pk %}" style="margin:0;"
+              onsubmit="return confirm('{% trans "Mark as paid and notify all employees?" %}');">
+            {% csrf_token %}
+            <button type="submit" class="btn-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {% trans "Mark as Paid" %}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+
+{% if period.notes %}
+<div class="notes-box">{{ period.notes }}</div>
+{% endif %}
+
+<div class="stats-grid">
+    <div class="stat-card indigo">
+        <div class="stat-label">{% trans "Payslips" %}</div>
+        <div class="stat-value">{{ period.payslip_count }}</div>
+    </div>
+    <div class="stat-card indigo">
+        <div class="stat-label">{% trans "Total Gross" %}</div>
+        <div class="stat-value">{{ period.total_gross|floatformat:0 }}<span class="stat-unit">{{ currency }}</span></div>
+    </div>
+    <div class="stat-card amber">
+        <div class="stat-label">{% trans "Total Tax" %}</div>
+        <div class="stat-value">{{ period.total_tax|floatformat:0 }}<span class="stat-unit">{{ currency }}</span></div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-label">{% trans "Total Net" %}</div>
+        <div class="stat-value">{{ period.total_net|floatformat:0 }}<span class="stat-unit">{{ currency }}</span></div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-head">
+        <span>{% trans "Payslips" %} ({{ period.payslip_count }})</span>
+        {% if period.payslip_count > 0 %}
+        <span class="export-actions">
+            <a href="{% url 'payroll:period_pdf' pk=period.pk %}" class="btn-export pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                {% trans "All PDFs" %}
+            </a>
+            <a href="{% url 'payroll:period_xlsx' pk=period.pk %}" class="btn-export excel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/>
+                </svg>
+                {% trans "Export Excel" %}
+            </a>
+        </span>
+        {% endif %}
+    </div>
+    {% if payslips %}
+    <table class="pay-table">
+        <thead>
+        <tr>
+            <th>{% trans "Employee" %}</th>
+            <th>{% trans "Type" %}</th>
+            <th class="num">{% trans "Gross" %}</th>
+            <th class="num">{% trans "Tax" %}</th>
+            <th class="num">{% trans "Net" %}</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for slip in payslips %}
+        <tr>
+            <td>
+                <div class="emp-cell">
+                    <div class="emp-avatar">{{ slip.employee.user.first_name|slice:":1"|upper }}{{ slip.employee.user.last_name|slice:":1"|upper }}</div>
+                    <div>
+                        <div class="emp-name">{{ slip.employee.user.full_name }}</div>
+                        <div class="emp-meta">{{ slip.employee.department.name|default:"—" }}</div>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <span class="type-pill {{ slip.pay_type|lower }}">{{ slip.pay_type }}</span>
+                {% if slip.pay_type == 'HOURLY' %}<div class="emp-meta">{{ slip.hours_worked }} {% trans "hrs" %}</div>{% endif %}
+            </td>
+            <td class="num">{{ slip.gross_pay|floatformat:0 }}</td>
+            <td class="num">{{ slip.total_deductions|floatformat:0 }}</td>
+            <td class="num net-value">{{ slip.net_pay|floatformat:0 }}</td>
+            <td>
+                <div class="row-actions">
+                    <a href="{% url 'payroll:payslip_detail' pk=slip.pk %}" class="btn-view">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        {% trans "View" %}
+                    </a>
+                    <a href="{% url 'payroll:payslip_pdf' pk=slip.pk %}" class="btn-pdf">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        PDF
+                    </a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📄</div>
+        <div>{% trans "No payslips yet." %}</div>
+        <div style="font-size: 12px; margin-top: 6px;">{% trans "Click 'Process Payslips' above to generate them." %}</div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,703 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Dashboard" %} | {% trans "HR App" %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --indigo: #4F46E5;
+            --indigo-dark: #4338CA;
+            --violet: #7C3AED;
+            --pink: #EC4899;
+            --bg: #0F172A;
+            --bg-2: #1E293B;
+            --bg-3: #334155;
+            --surface: #1A2236;
+            --surface-2: #232D45;
+            --border: rgba(255,255,255,0.08);
+            --text: #F1F5F9;
+            --text-muted: #94A3B8;
+            --text-dim: #64748B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+        }
+
+        /* ====== SIDEBAR ====== */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0 8px 24px 8px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sidebar-brand-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--indigo), var(--violet));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: white; font-size: 16px;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+        }
+        .sidebar-brand-text {
+            font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+        }
+
+        .sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .nav-section-label {
+            font-size: 11px; font-weight: 600;
+            color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 16px 12px 8px;
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px; font-weight: 500;
+            transition: all 0.15s;
+        }
+        .nav-link:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(124, 58, 237, 0.15));
+            color: var(--text);
+            box-shadow: inset 3px 0 0 var(--indigo);
+        }
+        .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .nav-badge {
+            margin-left: auto;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            min-width: 18px;
+            text-align: center;
+            line-height: 1.4;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+        }
+
+        .sidebar-user {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .sidebar-user-avatar {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--violet), var(--pink));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: white; font-size: 13px;
+            flex-shrink: 0;
+        }
+        .sidebar-user-info { flex: 1; min-width: 0; }
+        .sidebar-user-name {
+            font-size: 13px; font-weight: 600; color: var(--text);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .sidebar-user-role {
+            font-size: 11px; color: var(--text-muted);
+        }
+
+        /* ====== MAIN ====== */
+        .main-wrapper {
+            flex: 1;
+            display: flex; flex-direction: column;
+            min-width: 0;
+        }
+
+        .top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px 32px;
+            background: var(--bg-2);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 10;
+        }
+        .top-bar-title {
+            font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+        }
+        .top-bar-actions { display: flex; align-items: center; gap: 12px; }
+
+        .lang-select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 32px 8px 12px;
+            border-radius: 10px;
+            font-family: inherit; font-size: 13px; font-weight: 500;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+        .lang-select:hover { border-color: var(--indigo); }
+
+        /* ====== NOTIFICATIONS BELL ====== */
+        .bell-wrap {
+            position: relative;
+        }
+        .bell-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            position: relative;
+            transition: all 0.15s;
+        }
+        .bell-btn:hover {
+            color: var(--text);
+            border-color: var(--indigo);
+        }
+        .bell-badge {
+            position: absolute;
+            top: -5px; right: -5px;
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 5px;
+            border: 2px solid var(--bg-2);
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+        }
+
+        .bell-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 360px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+        .bell-dropdown.open { display: block; }
+
+        .bell-dropdown-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-2);
+        }
+        .bell-dropdown-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text);
+        }
+        .bell-mark-all {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .bell-mark-all:hover { color: var(--indigo); }
+
+        .bell-dropdown-body {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-row {
+            display: grid;
+            grid-template-columns: 8px 1fr;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.15s;
+        }
+        .notif-row:last-child { border-bottom: none; }
+        .notif-row:hover { background: var(--bg-2); }
+
+        .notif-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--text-dim);
+            margin-top: 6px;
+        }
+        .notif-row.notif-unread .notif-dot      { background: var(--indigo); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+        .notif-row.notif-kind-success .notif-dot { background: var(--success); }
+        .notif-row.notif-kind-warning .notif-dot { background: var(--warning); }
+        .notif-row.notif-kind-error .notif-dot   { background: var(--danger); }
+
+        .notif-content { min-width: 0; }
+        .notif-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .notif-row.notif-unread .notif-title { font-weight: 700; }
+        .notif-message {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+        .notif-time {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .bell-empty {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .bell-empty-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+        .bell-empty-text {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .bell-dropdown-footer {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: var(--bg-2);
+            color: var(--indigo);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            border-top: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+        .bell-dropdown-footer:hover {
+            background: var(--surface-2);
+        }
+
+        .btn-logout {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: inherit; font-size: 13px; font-weight: 500;
+            cursor: pointer; text-decoration: none;
+            transition: all 0.15s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-logout:hover { color: var(--danger); border-color: var(--danger); }
+
+        .content { padding: 32px; flex: 1; }
+
+        /* ====== UTILITIES ====== */
+        .page-header { margin-bottom: 28px; }
+        .page-title {
+            font-size: 28px; font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+        .page-subtitle { color: var(--text-muted); font-size: 14px; }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .content { padding: 20px; }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">HR</div>
+        <div class="sidebar-brand-text">HR App</div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-section-label">{% trans "Main" %}</div>
+        <a href="{% url 'employees:home' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9"/>
+                <rect x="14" y="3" width="7" height="5"/>
+                <rect x="14" y="12" width="7" height="9"/>
+                <rect x="3" y="16" width="7" height="5"/>
+            </svg>
+            <span>{% trans "Dashboard" %}</span>
+        </a>
+
+        {% if user.is_hr_admin or user.is_manager %}
+        <a href="{% url 'employees:list' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'list' or request.resolver_match.url_name == 'detail' or request.resolver_match.url_name == 'create' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>{% trans "Employees" %}</span>
+        </a>
+
+        <a href="{% url 'employees:dept_list' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'dept_list' or request.resolver_match.url_name == 'dept_detail' or request.resolver_match.url_name == 'dept_create' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+            </svg>
+            <span>{% trans "Departments" %}</span>
+        </a>
+
+        <a href="{% url 'employees:pos_list' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'pos_list' or request.resolver_match.url_name == 'pos_detail' or request.resolver_match.url_name == 'pos_create' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+            <span>{% trans "Positions" %}</span>
+        </a>
+        {% endif %}
+
+        <!-- ===== TIME & ATTENDANCE ===== -->
+        <div class="nav-section-label">{% trans "Time & Attendance" %}</div>
+
+        {% if has_employee %}
+        <a href="{% url 'attendance:my_attendance' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'attendance' and request.resolver_match.url_name == 'my_attendance' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>{% trans "My Attendance" %}</span>
+        </a>
+        {% endif %}
+
+        {% if user.is_manager or user.is_hr_admin %}
+        <a href="{% url 'attendance:team' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'attendance' and request.resolver_match.url_name == 'team' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            </svg>
+            <span>{% trans "Team Attendance" %}</span>
+        </a>
+        {% endif %}
+
+        {% if user.is_hr_admin %}
+        <a href="{% url 'attendance:all' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'attendance' and request.resolver_match.url_name == 'all' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <path d="M3 10h18"/>
+                <path d="M8 2v4M16 2v4"/>
+            </svg>
+            <span>{% trans "All Attendance" %}</span>
+        </a>
+        {% endif %}
+
+        {% if has_employee %}
+        <a href="{% url 'leave:my_leave' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'leave' and request.resolver_match.url_name == 'my_leave' %}active{% endif %}{% if request.resolver_match.namespace == 'leave' and request.resolver_match.url_name == 'request' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>{% trans "My Leave" %}</span>
+        </a>
+        {% endif %}
+
+        {% if user.is_manager %}
+        <a href="{% url 'leave:inbox' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'leave' and request.resolver_match.url_name == 'inbox' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>{% trans "Approvals" %}</span>
+            {% if pending_leave_count > 0 %}
+            <span class="nav-badge">{{ pending_leave_count }}</span>
+            {% endif %}
+        </a>
+        {% endif %}
+
+        {% if user.is_hr_admin %}
+        <a href="{% url 'leave:all' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'leave' and request.resolver_match.url_name == 'all' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3h18v18H3z"/>
+                <path d="M3 9h18M9 21V9"/>
+            </svg>
+            <span>{% trans "All Leave" %}</span>
+            {% if pending_leave_count > 0 %}
+            <span class="nav-badge">{{ pending_leave_count }}</span>
+            {% endif %}
+        </a>
+        {% endif %}
+
+        <!-- ===== PERFORMANCE ===== -->
+        <div class="nav-section-label">{% trans "Performance" %}</div>
+
+        {% if has_employee %}
+        <a href="{% url 'performance:my_reviews' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'performance' and request.resolver_match.url_name == 'my_reviews' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span>{% trans "My Reviews" %}</span>
+        </a>
+        {% endif %}
+
+        {% if user.is_manager or user.is_hr_admin %}
+        <a href="{% url 'performance:team_reviews' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'performance' and request.resolver_match.url_name == 'team_reviews' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>{% trans "Team Reviews" %}</span>
+        </a>
+        {% endif %}
+
+        {% if user.is_hr_admin %}
+        <a href="{% url 'performance:cycle_list' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'performance' and request.resolver_match.url_name == 'cycle_list' or request.resolver_match.url_name == 'cycle_create' or request.resolver_match.url_name == 'cycle_detail' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>{% trans "Review Cycles" %}</span>
+        </a>
+        {% endif %}
+
+        <!-- ===== PAYROLL ===== -->
+        <div class="nav-section-label">{% trans "Payroll" %}</div>
+
+        {% if has_employee %}
+        <a href="{% url 'payroll:my_payslips' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'payroll' and request.resolver_match.url_name == 'my_payslips' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            <span>{% trans "My Payslips" %}</span>
+        </a>
+        {% endif %}
+
+        {% if user.is_hr_admin %}
+        <a href="{% url 'payroll:period_list' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'payroll' and request.resolver_match.url_name != 'my_payslips' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <span>{% trans "Payroll" %}</span>
+        </a>
+        {% endif %}
+
+        <!-- ===== INSIGHTS (HR Admin only) ===== -->
+        {% if user.is_hr_admin %}
+        <div class="nav-section-label">{% trans "Insights" %}</div>
+        <a href="{% url 'reports:dashboard' %}"
+           class="nav-link {% if request.resolver_match.namespace == 'reports' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/>
+                <path d="M7 14l4-4 4 4 6-6"/>
+            </svg>
+            <span>{% trans "Reports" %}</span>
+        </a>
+        {% endif %}
+
+        <div class="nav-section-label">{% trans "Account" %}</div>
+        <a href="{% url 'accounts:profile' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>{% trans "My Profile" %}</span>
+        </a>
+
+        {% if user.is_staff %}
+        <a href="/admin/" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1l9 4v6c0 5-3.5 9-9 11-5.5-2-9-6-9-11V5l9-4z"/>
+            </svg>
+            <span>{% trans "Admin Panel" %}</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <!-- User card at bottom -->
+    <div class="sidebar-user">
+        <div class="sidebar-user-avatar">
+            {{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+        </div>
+        <div class="sidebar-user-info">
+            <div class="sidebar-user-name">{{ user.full_name }}</div>
+            <div class="sidebar-user-role">{{ user.get_role_display }}</div>
+        </div>
+    </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="main-wrapper">
+    <header class="top-bar">
+        <div class="top-bar-title">{% block top_title %}{% trans "Dashboard" %}{% endblock %}</div>
+        <div class="top-bar-actions">
+
+            <!-- ===== NOTIFICATIONS BELL ===== -->
+            {% if user.is_authenticated %}
+            <div class="bell-wrap">
+                <button type="button" class="bell-btn" onclick="toggleBellDropdown(event)" title="{% trans 'Notifications' %}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="bell-badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </button>
+
+                <div class="bell-dropdown" id="bellDropdown">
+                    <div class="bell-dropdown-header">
+                        <span class="bell-dropdown-title">{% trans "Notifications" %}</span>
+                        {% if unread_notifications_count > 0 %}
+                        <form method="post" action="{% url 'notifications:mark_all_read' %}" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="bell-mark-all">{% trans "Mark all read" %}</button>
+                        </form>
+                        {% endif %}
+                    </div>
+
+                    <div class="bell-dropdown-body">
+                        {% for n in recent_notifications %}
+                        <a href="{% url 'notifications:open' pk=n.pk %}"
+                           class="notif-row {% if n.is_unread %}notif-unread{% endif %} notif-kind-{{ n.kind|lower }}">
+                            <span class="notif-dot"></span>
+                            <div class="notif-content">
+                                <div class="notif-title">{{ n.title }}</div>
+                                {% if n.message %}
+                                <div class="notif-message">{{ n.message|truncatechars:80 }}</div>
+                                {% endif %}
+                                <div class="notif-time">{{ n.created_at|timesince }} {% trans "ago" %}</div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="bell-empty">
+                            <div class="bell-empty-icon">🔔</div>
+                            <div class="bell-empty-text">{% trans "No notifications yet" %}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <a href="{% url 'notifications:list' %}" class="bell-dropdown-footer">
+                        {% trans "View all notifications" %} →
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <form action="{% url 'set_language' %}" method="post" style="display:inline">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.path }}">
+                {% get_current_language as CURRENT_LANGUAGE %}
+                {% get_available_languages as LANGUAGES %}
+                <select name="language" class="lang-select" onchange="this.form.submit()">
+                    {% for code, name in LANGUAGES %}
+                        <option value="{{ code }}" {% if code == CURRENT_LANGUAGE %}selected{% endif %}>
+                            {{ name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+            <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    {% trans "Logout" %}
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<script>
+function toggleBellDropdown(event) {
+    event.stopPropagation();
+    const dd = document.getElementById('bellDropdown');
+    if (dd) dd.classList.toggle('open');
+}
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+    const dd = document.getElementById('bellDropdown');
+    if (dd && !dd.parentElement.contains(e.target)) {
+        dd.classList.remove('open');
+    }
+});
+</script>
+
+</body>
+</html>

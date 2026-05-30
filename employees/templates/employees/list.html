@@ -1,0 +1,365 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Employees" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Employees" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === PAGE HEADER === */
+    .list-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .list-header-text h1 {
+        font-size: 24px; font-weight: 700;
+        letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .list-header-text p {
+        color: var(--text-muted); font-size: 14px;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 14px; font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    /* === FILTER BAR === */
+    .filter-bar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+        gap: 12px;
+        align-items: center;
+    }
+    @media (max-width: 1200px) {
+        .filter-bar { grid-template-columns: 1fr 1fr; }
+    }
+    .filter-input,
+    .filter-select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px;
+        width: 100%;
+    }
+    .filter-input::placeholder { color: var(--text-dim); }
+    .filter-input:focus,
+    .filter-select:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .filter-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 32px;
+        cursor: pointer;
+    }
+    .filter-submit {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px; font-weight: 500;
+        cursor: pointer;
+    }
+    .filter-submit:hover { border-color: var(--indigo); }
+
+    .result-count {
+        color: var(--text-muted); font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    /* === EMPLOYEE CARDS === */
+    .emp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .emp-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: all 0.2s ease;
+    }
+    .emp-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--indigo);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.15);
+    }
+
+    .emp-card-top {
+        display: flex; align-items: center; gap: 12px;
+    }
+    .emp-avatar {
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 16px;
+        flex-shrink: 0;
+    }
+    .emp-name {
+        font-size: 15px; font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 2px;
+    }
+    .emp-email {
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        max-width: 180px;
+    }
+
+    .emp-card-body {
+        font-size: 13px;
+        color: var(--text-muted);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 12px;
+    }
+    .emp-card-body .label { color: var(--text-dim); }
+    .emp-card-body .value { color: var(--text); font-weight: 500; }
+
+    .emp-card-footer {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+    }
+    .emp-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 11px; color: var(--text-dim);
+        letter-spacing: 0.05em;
+    }
+
+    .badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        color: var(--text-muted);
+    }
+    .badge.active     { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .badge.probation  { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .badge.on_leave   { background: rgba(59, 130, 246, 0.15); color: #60A5FA; }
+    .badge.terminated { background: rgba(239, 68, 68, 0.15); color: #F87171; }
+
+    /* === EMPTY STATE === */
+    .empty-state-large {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--text-muted);
+    }
+    .empty-state-large .icon {
+        font-size: 40px; margin-bottom: 12px;
+    }
+    .empty-state-large h3 {
+        color: var(--text);
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    /* === PAGINATION === */
+    .pagination {
+        display: flex; align-items: center; justify-content: center;
+        gap: 6px;
+        margin-top: 20px;
+    }
+    .page-link {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 8px 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px; font-weight: 500;
+        transition: all 0.15s;
+    }
+    .page-link:hover {
+        border-color: var(--indigo);
+        color: var(--text);
+    }
+    .page-link.current {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border-color: transparent;
+    }
+    .page-link.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== HEADER ===== -->
+<div class="list-header">
+    <div class="list-header-text">
+        <h1>{% trans "Employees" %}</h1>
+        <p>{% trans "Browse, search and manage your team." %}</p>
+    </div>
+    {% if user.is_hr_admin %}
+    <a href="{% url 'employees:create' %}" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        {% trans "Add Employee" %}
+    </a>
+    {% endif %}
+</div>
+
+<!-- ===== FILTER BAR ===== -->
+<form method="get" class="filter-bar">
+    <input type="text" name="q" value="{{ q }}" class="filter-input"
+           placeholder="{% trans 'Search by name, email, ID, PINFL...' %}">
+
+    <select name="department" class="filter-select">
+        <option value="">{% trans "All departments" %}</option>
+        {% for d in departments %}
+        <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>
+            {{ d.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="status" class="filter-select">
+        <option value="">{% trans "All statuses" %}</option>
+        {% for code, label in status_choices %}
+        <option value="{{ code }}" {% if selected_status == code %}selected{% endif %}>
+            {{ label }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="gender" class="filter-select">
+        <option value="">{% trans "All genders" %}</option>
+        {% for code, label in gender_choices %}
+        <option value="{{ code }}" {% if selected_gender == code %}selected{% endif %}>
+            {{ label }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="sort" class="filter-select">
+        <option value="employee_id"  {% if selected_sort == 'employee_id' %}selected{% endif %}>{% trans "ID (A→Z)" %}</option>
+        <option value="-employee_id" {% if selected_sort == '-employee_id' %}selected{% endif %}>{% trans "ID (Z→A)" %}</option>
+        <option value="name"         {% if selected_sort == 'name' %}selected{% endif %}>{% trans "Name (A→Z)" %}</option>
+        <option value="-name"        {% if selected_sort == '-name' %}selected{% endif %}>{% trans "Name (Z→A)" %}</option>
+        <option value="hire_date"    {% if selected_sort == 'hire_date' %}selected{% endif %}>{% trans "Oldest first" %}</option>
+        <option value="-hire_date"   {% if selected_sort == '-hire_date' %}selected{% endif %}>{% trans "Newest first" %}</option>
+        <option value="department"   {% if selected_sort == 'department' %}selected{% endif %}>{% trans "Department" %}</option>
+    </select>
+
+    <button type="submit" class="filter-submit">{% trans "Apply" %}</button>
+</form>
+
+<div class="result-count">
+    {% blocktrans count counter=total_count %}{{ counter }} employee found{% plural %}{{ counter }} employees found{% endblocktrans %}
+</div>
+
+<!-- ===== GRID ===== -->
+{% if employees %}
+<div class="emp-grid">
+    {% for emp in employees %}
+    <a href="{% url 'employees:detail' employee_id=emp.employee_id %}" class="emp-card">
+        <div class="emp-card-top">
+            <div class="emp-avatar">
+                {{ emp.user.first_name|slice:":1"|upper }}{{ emp.user.last_name|slice:":1"|upper }}
+            </div>
+            <div style="min-width: 0;">
+                <div class="emp-name">{{ emp.user.full_name }}</div>
+                <div class="emp-email">{{ emp.user.email }}</div>
+            </div>
+        </div>
+
+        <div class="emp-card-body">
+            <span class="label">{% trans "Position" %}</span>
+            <span class="value">{{ emp.position.title }}</span>
+            <span class="label">{% trans "Department" %}</span>
+            <span class="value">{{ emp.department.name }}</span>
+            <span class="label">{% trans "Hired" %}</span>
+            <span class="value">{{ emp.hire_date|date:"M Y" }}</span>
+        </div>
+
+        <div class="emp-card-footer">
+            <span class="emp-id">{{ emp.employee_id }}</span>
+            <span class="badge {{ emp.status|lower }}">{{ emp.get_status_display }}</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<!-- ===== PAGINATION ===== -->
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" class="page-link">‹ {% trans "Previous" %}</a>
+    {% else %}
+        <span class="page-link disabled">‹ {% trans "Previous" %}</span>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if num == page_obj.number %}
+            <span class="page-link current">{{ num }}</span>
+        {% else %}
+            <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ num }}" class="page-link">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" class="page-link">{% trans "Next" %} ›</a>
+    {% else %}
+        <span class="page-link disabled">{% trans "Next" %} ›</span>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state-large">
+    <div class="icon">🔎</div>
+    <h3>{% trans "No employees found" %}</h3>
+    <p>{% trans "Try adjusting your filters or search query." %}</p>
+</div>
+{% endif %}
+
+{% endblock %}

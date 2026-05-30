@@ -1,0 +1,302 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ position.title }} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Position" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* === BACK LINK === */
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 18px;
+        transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* === HERO ===  */
+    .pos-hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+    }
+    .pos-hero::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 280px; height: 280px;
+        background: radial-gradient(circle, rgba(79, 70, 229, 0.18), transparent 70%);
+        border-radius: 50%;
+        transform: translate(40%, -40%);
+        pointer-events: none;
+    }
+    .pos-hero > * { position: relative; z-index: 1; }
+
+    .pos-hero-dept {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--bg-2);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--text-muted);
+        text-decoration: none;
+        margin-bottom: 12px;
+        transition: all 0.15s;
+    }
+    .pos-hero-dept:hover {
+        background: var(--surface-2);
+        color: var(--text);
+    }
+    .pos-hero-dept-code {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .pos-hero-title {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+    }
+    .pos-hero-desc {
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        max-width: 640px;
+    }
+    .pos-hero-desc.empty {
+        color: var(--text-dim); font-style: italic;
+    }
+
+    .salary-card {
+        display: inline-flex; align-items: center; gap: 14px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 20px;
+    }
+    .salary-card-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+    .salary-card-value {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+        font-family: 'SF Mono', Consolas, monospace;
+        letter-spacing: -0.02em;
+    }
+    .salary-card-currency {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-left: 4px;
+        font-weight: 500;
+    }
+
+    /* === STAT CARDS === */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 3px; height: 100%;
+        background: linear-gradient(180deg, var(--indigo), var(--violet));
+    }
+    .stat-card.success::before { background: linear-gradient(180deg, #10B981, #059669); }
+    .stat-card.warning::before { background: linear-gradient(180deg, #F59E0B, #D97706); }
+
+    .stat-card-label {
+        font-size: 11px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 600; margin-bottom: 6px;
+    }
+    .stat-card-value {
+        font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+        line-height: 1;
+    }
+
+    /* === EMPLOYEE PANEL === */
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+    }
+    .panel-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 18px;
+    }
+    .panel-title {
+        font-size: 13px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-muted);
+    }
+    .panel-meta {
+        font-size: 12px; color: var(--text-dim);
+    }
+
+    .emp-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.15s;
+    }
+    .emp-row:hover { opacity: 0.75; }
+    .emp-row:last-child { border-bottom: none; }
+    .emp-row-avatar {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+        flex-shrink: 0;
+    }
+    .emp-row-info { flex: 1; min-width: 0; }
+    .emp-row-name {
+        font-size: 13px; font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .emp-row-meta {
+        font-size: 12px; color: var(--text-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .emp-row-id {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 11px; color: var(--text-dim);
+        flex-shrink: 0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 30px 16px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+    .empty-state .icon {
+        font-size: 32px; margin-bottom: 10px;
+    }
+
+    /* === STATUS BADGE ===  */
+    .badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--bg-3);
+        color: var(--text-muted);
+    }
+    .badge.active     { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .badge.probation  { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .badge.on_leave   { background: rgba(59, 130, 246, 0.15); color: #60A5FA; }
+    .badge.terminated { background: rgba(239, 68, 68, 0.15); color: #F87171; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'employees:pos_list' %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back to positions" %}
+</a>
+
+<!-- ===== HERO ===== -->
+<section class="pos-hero">
+    <a href="{% url 'employees:dept_detail' code=position.department.code %}" class="pos-hero-dept">
+        <span>{% trans "Department" %}:</span>
+        <span>{{ position.department.name }}</span>
+        <span class="pos-hero-dept-code">{{ position.department.code }}</span>
+    </a>
+
+    <h1 class="pos-hero-title">{{ position.title }}</h1>
+
+    <p class="pos-hero-desc {% if not position.description %}empty{% endif %}">
+        {{ position.description|default:_("No description provided.") }}
+    </p>
+
+    <div class="salary-card">
+        <div>
+            <div class="salary-card-label">{% trans "Base salary" %}</div>
+            <div class="salary-card-value">
+                {{ position.base_salary|floatformat:0 }}<span class="salary-card-currency">UZS</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-label">{% trans "Total Employees" %}</div>
+        <div class="stat-card-value">{{ total_count }}</div>
+    </div>
+    <div class="stat-card success">
+        <div class="stat-card-label">{% trans "Active" %}</div>
+        <div class="stat-card-value">{{ active_count }}</div>
+    </div>
+    <div class="stat-card warning">
+        <div class="stat-card-label">{% trans "Status" %}</div>
+        <div class="stat-card-value" style="font-size: 16px; padding-top: 6px;">
+            {% if position.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- ===== EMPLOYEES IN THIS POSITION ===== -->
+<section class="panel">
+    <div class="panel-header">
+        <div class="panel-title">{% trans "People in this Position" %}</div>
+        <div class="panel-meta">{{ total_count }} {% trans "people" %}</div>
+    </div>
+
+    {% for emp in employees %}
+    <a href="{% url 'employees:detail' employee_id=emp.employee_id %}" class="emp-row">
+        <div class="emp-row-avatar">
+            {{ emp.user.first_name|slice:":1"|upper }}{{ emp.user.last_name|slice:":1"|upper }}
+        </div>
+        <div class="emp-row-info">
+            <div class="emp-row-name">{{ emp.user.full_name }}</div>
+            <div class="emp-row-meta">{{ emp.user.email }}</div>
+        </div>
+        <span class="badge {{ emp.status|lower }}">{{ emp.get_status_display }}</span>
+        <div class="emp-row-id">{{ emp.employee_id }}</div>
+    </a>
+    {% empty %}
+    <div class="empty-state">
+        <div class="icon">👥</div>
+        <p>{% trans "No employees in this position yet." %}</p>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}

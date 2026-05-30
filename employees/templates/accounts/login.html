@@ -1,0 +1,50 @@
+{% extends "accounts/auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Login" %} | {% trans "HR App" %}{% endblock %}
+
+{% block auth_content %}
+<h2 class="auth-title">{% trans "Welcome back" %}</h2>
+<p class="auth-subtitle">{% trans "Sign in to your account to continue" %}</p>
+
+{% if form.non_field_errors %}
+    <div class="auth-alert">{{ form.non_field_errors }}</div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="auth-field">
+        <label for="{{ form.username.id_for_label }}" class="auth-label">{% trans "Email" %}</label>
+        <input type="email"
+               name="{{ form.username.name }}"
+               id="{{ form.username.id_for_label }}"
+               class="auth-input"
+               placeholder="you@example.com"
+               value="{{ form.username.value|default:'' }}"
+               autofocus required>
+        {% if form.username.errors %}
+            <div class="auth-error">{{ form.username.errors|join:", " }}</div>
+        {% endif %}
+    </div>
+
+    <div class="auth-field">
+        <label for="{{ form.password.id_for_label }}" class="auth-label">{% trans "Password" %}</label>
+        <input type="password"
+               name="{{ form.password.name }}"
+               id="{{ form.password.id_for_label }}"
+               class="auth-input"
+               placeholder="••••••••"
+               required>
+        {% if form.password.errors %}
+            <div class="auth-error">{{ form.password.errors|join:", " }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="auth-button">{% trans "Sign in" %}</button>
+</form>
+
+<p class="auth-footer">
+    {% trans "Access is provided by your HR department." %}
+</p>
+{% endblock %}

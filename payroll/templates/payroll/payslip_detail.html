@@ -1,0 +1,159 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Payslip" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Payslip" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .back-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--text-muted); text-decoration: none; font-size: 13px; margin-bottom: 18px;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .payslip {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 16px; overflow: hidden; max-width: 720px;
+    }
+    .payslip-head {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(124, 58, 237, 0.18));
+        padding: 28px; border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .payslip-emp { display: flex; align-items: center; gap: 14px; }
+    .payslip-avatar {
+        width: 52px; height: 52px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 18px;
+    }
+    .payslip-emp h1 { font-size: 20px; font-weight: 700; }
+    .payslip-emp p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .payslip-period { text-align: right; }
+    .payslip-period-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); font-weight: 600; }
+    .payslip-period-name { font-size: 16px; font-weight: 700; margin-top: 3px; }
+
+    .payslip-body { padding: 28px; }
+    .section-title {
+        font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-muted); font-weight: 700; margin-bottom: 12px; margin-top: 22px;
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    .line-item {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+    }
+    .line-item:last-child { border-bottom: none; }
+    .line-label { color: var(--text); }
+    .line-amount { font-family: 'SF Mono', Consolas, monospace; font-weight: 600; }
+    .line-amount.earning   { color: #34D399; }
+    .line-amount.deduction { color: #F87171; }
+
+    .totals { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--border); }
+    .total-row {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 6px 0; font-size: 14px;
+    }
+    .total-row.net {
+        margin-top: 10px; padding: 16px 18px;
+        background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 12px;
+    }
+    .total-label { color: var(--text-muted); }
+    .total-row.net .total-label { color: var(--text); font-weight: 700; font-size: 15px; }
+    .total-value { font-family: 'SF Mono', Consolas, monospace; font-weight: 700; }
+    .total-row.net .total-value { font-size: 24px; color: #34D399; }
+
+    .meta-row { display: flex; gap: 24px; margin-top: 18px; flex-wrap: wrap; }
+    .meta-item { font-size: 12px; }
+    .meta-item-label { color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; }
+    .meta-item-value { color: var(--text); font-weight: 600; margin-top: 2px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% if is_self %}{% url 'payroll:my_payslips' %}{% else %}{% url 'payroll:period_detail' pk=payslip.period.pk %}{% endif %}" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    {% trans "Back" %}
+</a>
+
+<div class="payslip">
+    <div class="payslip-head">
+        <div class="payslip-emp">
+            <div class="payslip-avatar">{{ payslip.employee.user.first_name|slice:":1"|upper }}{{ payslip.employee.user.last_name|slice:":1"|upper }}</div>
+            <div>
+                <h1>{{ payslip.employee.user.full_name }}</h1>
+                <p>{{ payslip.employee.employee_id }}{% if payslip.employee.position %} · {{ payslip.employee.position.title }}{% endif %}</p>
+            </div>
+        </div>
+        <div class="payslip-period">
+            <div class="payslip-period-label">{% trans "Pay Period" %}</div>
+            <div class="payslip-period-name">{{ payslip.period.name }}</div>
+        </div>
+    </div>
+
+    <div class="payslip-body">
+        <div class="section-title">{% trans "Earnings" %}</div>
+        {% for item in earnings %}
+        <div class="line-item">
+            <span class="line-label">{{ item.label }}</span>
+            <span class="line-amount earning">+{{ item.amount|floatformat:0 }} {{ payslip.currency }}</span>
+        </div>
+        {% empty %}
+        <div class="line-item"><span class="line-label" style="color: var(--text-dim);">{% trans "No earnings" %}</span></div>
+        {% endfor %}
+
+        <div class="section-title">{% trans "Deductions" %}</div>
+        {% for item in deductions %}
+        <div class="line-item">
+            <span class="line-label">{{ item.label }}</span>
+            <span class="line-amount deduction">−{{ item.amount|floatformat:0 }} {{ payslip.currency }}</span>
+        </div>
+        {% empty %}
+        <div class="line-item"><span class="line-label" style="color: var(--text-dim);">{% trans "No deductions" %}</span></div>
+        {% endfor %}
+
+        <div class="totals">
+            <div class="total-row">
+                <span class="total-label">{% trans "Gross pay" %}</span>
+                <span class="total-value">{{ payslip.gross_pay|floatformat:0 }} {{ payslip.currency }}</span>
+            </div>
+            <div class="total-row">
+                <span class="total-label">{% trans "Total deductions" %}</span>
+                <span class="total-value" style="color: #F87171;">−{{ payslip.total_deductions|floatformat:0 }} {{ payslip.currency }}</span>
+            </div>
+            <div class="total-row net">
+                <span class="total-label">{% trans "Net pay" %}</span>
+                <span class="total-value">{{ payslip.net_pay|floatformat:0 }} {{ payslip.currency }}</span>
+            </div>
+        </div>
+
+        <div class="meta-row">
+            <div class="meta-item">
+                <div class="meta-item-label">{% trans "Pay type" %}</div>
+                <div class="meta-item-value">{{ payslip.get_pay_type_display|default:payslip.pay_type }}</div>
+            </div>
+            {% if payslip.pay_type == 'HOURLY' %}
+            <div class="meta-item">
+                <div class="meta-item-label">{% trans "Hours worked" %}</div>
+                <div class="meta-item-value">{{ payslip.hours_worked }}</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-item-label">{% trans "Hourly rate" %}</div>
+                <div class="meta-item-value">{{ payslip.base_rate|floatformat:0 }} {{ payslip.currency }}</div>
+            </div>
+            {% endif %}
+            <div class="meta-item">
+                <div class="meta-item-label">{% trans "Status" %}</div>
+                <div class="meta-item-value">{{ payslip.period.get_status_display }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

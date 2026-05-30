@@ -1,0 +1,253 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "HR App" %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            min-height: 100vh;
+            background: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .auth-wrapper { display: flex; min-height: 100vh; }
+
+        /* LEFT - BRAND PANEL */
+        .auth-brand {
+            flex: 1;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-brand::before, .auth-brand::after {
+            content: ''; position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+        }
+        .auth-brand::before { top: -50%; right: -20%; width: 600px; height: 600px; }
+        .auth-brand::after  { bottom: -30%; left: -20%; width: 500px; height: 500px; }
+        .auth-brand > * { position: relative; z-index: 1; }
+
+        .auth-logo {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
+        }
+        .auth-logo-icon {
+            width: 44px; height: 44px;
+            background: white; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: #4F46E5; font-size: 18px; font-weight: 800;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .auth-tagline {
+            font-size: 44px; font-weight: 700; line-height: 1.15;
+            letter-spacing: -0.03em; margin-bottom: 20px;
+        }
+        .auth-description {
+            font-size: 17px; opacity: 0.92; line-height: 1.6;
+            max-width: 460px; font-weight: 400;
+        }
+
+        .auth-features {
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .auth-feature {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 15px; opacity: 0.95;
+        }
+        .auth-feature-icon {
+            width: 24px; height: 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; flex-shrink: 0;
+        }
+
+        /* RIGHT - FORM PANEL */
+        .auth-form-side {
+            flex: 1;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px;
+            position: relative;
+            background: white;
+        }
+
+        .auth-language {
+            position: absolute; top: 24px; right: 24px;
+        }
+        .auth-language select {
+            border: 1.5px solid #e2e8f0; background: white;
+            padding: 8px 36px 8px 14px;
+            border-radius: 10px;
+            font-family: inherit; font-size: 14px; font-weight: 500;
+            color: #475569; cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            transition: border-color 0.2s;
+        }
+        .auth-language select:hover { border-color: #cbd5e1; }
+
+        .auth-form-container { width: 100%; max-width: 420px; }
+
+        .auth-title {
+            font-size: 32px; font-weight: 700;
+            color: #0f172a; letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        .auth-subtitle {
+            color: #64748b; font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .auth-field { margin-bottom: 18px; }
+        .auth-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+        }
+
+        .auth-label {
+            display: block;
+            font-size: 14px; font-weight: 500;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit; font-size: 15px;
+            color: #0f172a; background: white;
+            transition: all 0.2s ease;
+        }
+        .auth-input:focus {
+            outline: none;
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+        .auth-input::placeholder { color: #94a3b8; }
+
+        .auth-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white; border: none;
+            border-radius: 10px;
+            font-family: inherit; font-size: 15px; font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+        }
+        .auth-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+        }
+        .auth-button:active { transform: translateY(0); }
+
+        .auth-error {
+            color: #dc2626; font-size: 13px;
+            margin-top: 6px; font-weight: 500;
+        }
+        .auth-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px; font-weight: 500;
+        }
+        .auth-help {
+            font-size: 12px; color: #94a3b8;
+            margin-top: 6px; line-height: 1.4;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px; color: #64748b;
+        }
+        .auth-footer a {
+            color: #4F46E5; font-weight: 600;
+            text-decoration: none;
+        }
+        .auth-footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .auth-brand { display: none; }
+            .auth-form-side { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+    <div class="auth-brand">
+        <div>
+            <div class="auth-logo">
+                <div class="auth-logo-icon">HR</div>
+                <span>HR App</span>
+            </div>
+        </div>
+
+        <div>
+            <h1 class="auth-tagline">{% trans "Manage your team with confidence." %}</h1>
+            <p class="auth-description">{% trans "A modern multilingual employee management system designed for the modern workplace in Uzbekistan." %}</p>
+        </div>
+
+        <div class="auth-features">
+            <div class="auth-feature">
+                <div class="auth-feature-icon">✓</div>
+                <span>{% trans "Multilingual — Uzbek, Russian, English" %}</span>
+            </div>
+            <div class="auth-feature">
+                <div class="auth-feature-icon">✓</div>
+                <span>{% trans "Comprehensive employee tracking" %}</span>
+            </div>
+            <div class="auth-feature">
+                <div class="auth-feature-icon">✓</div>
+                <span>{% trans "Secure and reliable" %}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-language">
+            <form action="{% url 'set_language' %}" method="post">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.path }}">
+                {% get_current_language as CURRENT_LANGUAGE %}
+                {% get_available_languages as LANGUAGES %}
+                <select name="language" onchange="this.form.submit()">
+                    {% for code, name in LANGUAGES %}
+                        <option value="{{ code }}" {% if code == CURRENT_LANGUAGE %}selected{% endif %}>
+                            {{ name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <div class="auth-form-container">
+            {% block auth_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Notifications" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Notifications" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .page-head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .page-head-text h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .page-head-text p {
+        color: var(--text-muted); font-size: 14px;
+    }
+
+    .section-label-row {
+        display: flex; align-items: baseline; gap: 12px;
+        margin: 4px 0 14px 0;
+    }
+    .section-label-row h2 {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+    }
+    .section-label-row .section-meta {
+        font-size: 12px; color: var(--text-dim);
+    }
+
+    .notif-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+    .notif-item {
+        display: grid;
+        grid-template-columns: 10px 36px 1fr auto;
+        gap: 14px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.15s;
+        align-items: center;
+    }
+    .notif-item:last-child { border-bottom: none; }
+    .notif-item:hover { background: var(--bg-2); }
+
+    .notif-stripe {
+        width: 4px;
+        height: 36px;
+        border-radius: 4px;
+        background: var(--text-dim);
+    }
+    .notif-item.k-info    .notif-stripe { background: var(--indigo); }
+    .notif-item.k-success .notif-stripe { background: var(--success); }
+    .notif-item.k-warning .notif-stripe { background: var(--warning); }
+    .notif-item.k-error   .notif-stripe { background: var(--danger); }
+
+    .notif-icon {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: var(--bg-3);
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        color: var(--text-muted);
+    }
+    .notif-item.k-info    .notif-icon { background: rgba(79, 70, 229, 0.18); color: #C4B5FD; }
+    .notif-item.k-success .notif-icon { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+    .notif-item.k-warning .notif-icon { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .notif-item.k-error   .notif-icon { background: rgba(239, 68, 68, 0.18); color: #F87171; }
+    .notif-icon svg { width: 16px; height: 16px; }
+
+    .notif-main { min-width: 0; }
+    .notif-row-title {
+        font-size: 14px; font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+    }
+    .notif-row-message {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+    .notif-row-time {
+        font-size: 12px;
+        color: var(--text-dim);
+        white-space: nowrap;
+        text-align: right;
+    }
+    .notif-row-time strong {
+        display: block;
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+
+    .empty-state-large {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 70px 20px;
+        text-align: center;
+    }
+    .empty-state-large .icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+        opacity: 0.6;
+    }
+    .empty-state-large h3 {
+        color: var(--text);
+        font-size: 18px;
+        margin-bottom: 6px;
+        font-weight: 700;
+    }
+    .empty-state-large p {
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <div class="page-head-text">
+        <h1>{% trans "Notifications" %}</h1>
+        <p>{% trans "Updates about your leave, your team, and the organization." %}</p>
+    </div>
+</div>
+
+{% if total_count == 0 %}
+<div class="empty-state-large">
+    <div class="icon">🔔</div>
+    <h3>{% trans "All caught up!" %}</h3>
+    <p>{% trans "You have no notifications yet." %}</p>
+</div>
+{% else %}
+
+{% if unread %}
+<div class="section-label-row">
+    <h2>{% trans "Just read" %}</h2>
+    <span class="section-meta">{{ unread|length }} {% trans "notifications" %}</span>
+</div>
+<div class="notif-panel">
+    {% for n in unread %}
+    <a href="{% if n.link %}{{ n.link }}{% else %}#{% endif %}" class="notif-item k-{{ n.kind|lower }}">
+        <span class="notif-stripe"></span>
+        <span class="notif-icon">
+            {% if n.kind == 'SUCCESS' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            {% elif n.kind == 'WARNING' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            {% elif n.kind == 'ERROR' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            {% endif %}
+        </span>
+        <div class="notif-main">
+            <div class="notif-row-title">{{ n.title }}</div>
+            {% if n.message %}<div class="notif-row-message">{{ n.message }}</div>{% endif %}
+        </div>
+        <div class="notif-row-time">
+            <strong>{{ n.created_at|timesince }} {% trans "ago" %}</strong>
+            {{ n.created_at|date:"M j · g:i A" }}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if read %}
+<div class="section-label-row">
+    <h2>{% trans "Earlier" %}</h2>
+    <span class="section-meta">{{ read|length }} {% trans "notifications" %}</span>
+</div>
+<div class="notif-panel">
+    {% for n in read %}
+    <a href="{% if n.link %}{{ n.link }}{% else %}#{% endif %}" class="notif-item k-{{ n.kind|lower }}" style="opacity: 0.7;">
+        <span class="notif-stripe"></span>
+        <span class="notif-icon">
+            {% if n.kind == 'SUCCESS' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            {% elif n.kind == 'WARNING' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            {% elif n.kind == 'ERROR' %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            {% endif %}
+        </span>
+        <div class="notif-main">
+            <div class="notif-row-title">{{ n.title }}</div>
+            {% if n.message %}<div class="notif-row-message">{{ n.message }}</div>{% endif %}
+        </div>
+        <div class="notif-row-time">
+            <strong>{{ n.created_at|timesince }} {% trans "ago" %}</strong>
+            {{ n.created_at|date:"M j · g:i A" }}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

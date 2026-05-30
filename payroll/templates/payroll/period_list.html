@@ -1,0 +1,128 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Payroll Runs" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Payroll" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .page-head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 22px; gap: 16px; flex-wrap: wrap;
+    }
+    .page-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .page-head p { color: var(--text-muted); font-size: 14px; }
+    .btn-new {
+        background: linear-gradient(135deg, var(--indigo), var(--violet)); color: white; border: none;
+        padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .tab-bar { display: flex; gap: 6px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+    .tab {
+        padding: 10px 16px; color: var(--text-muted); text-decoration: none;
+        font-size: 13px; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--indigo); border-bottom-color: var(--indigo); }
+
+    .period-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .period-card {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+        padding: 22px; text-decoration: none; color: inherit; transition: all 0.15s;
+        position: relative; overflow: hidden;
+    }
+    .period-card:hover { border-color: var(--indigo); transform: translateY(-2px); }
+    .period-card::before {
+        content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent);
+    }
+    .period-card.status-draft     { --accent: linear-gradient(180deg, #94A3B8, #64748B); }
+    .period-card.status-processed { --accent: linear-gradient(180deg, var(--indigo), var(--violet)); }
+    .period-card.status-paid      { --accent: linear-gradient(180deg, #10B981, #059669); }
+
+    .status-pill {
+        display: inline-flex; padding: 3px 10px; border-radius: 999px;
+        font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    .status-pill.draft     { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+    .status-pill.processed { background: rgba(79, 70, 229, 0.18); color: #C4B5FD; }
+    .status-pill.paid      { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+
+    .period-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .period-month { font-size: 12px; color: var(--text-muted); font-family: 'SF Mono', Consolas, monospace; margin-bottom: 16px; }
+
+    .period-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .period-stat-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+    .period-stat-value { font-size: 15px; font-weight: 700; margin-top: 2px; font-family: 'SF Mono', Consolas, monospace; }
+
+    .empty-state {
+        text-align: center; padding: 60px 20px; background: var(--surface);
+        border: 1px dashed var(--border); border-radius: 14px;
+    }
+    .empty-state-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.6; }
+    .empty-state-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .empty-state-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+
+    .message-strip { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 13px; font-weight: 500; }
+    .message-strip.success { background: rgba(16, 185, 129, 0.12); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .message-strip.error   { background: rgba(239, 68, 68, 0.12);  color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <h1>{% trans "Payroll" %}</h1>
+        <p>{% trans "Set up salary profiles and run monthly payroll." %}</p>
+    </div>
+    <a href="{% url 'payroll:period_create' %}" class="btn-new">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        {% trans "New Payroll Run" %}
+    </a>
+</div>
+
+<div class="tab-bar">
+    <a href="{% url 'payroll:period_list' %}" class="tab active">{% trans "Payroll Runs" %}</a>
+    <a href="{% url 'payroll:salary_list' %}" class="tab">{% trans "Salary Profiles" %}</a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="message-strip {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+{% if periods %}
+<div class="period-grid">
+    {% for p in periods %}
+    <a href="{% url 'payroll:period_detail' pk=p.pk %}" class="period-card status-{{ p.status|lower }}">
+        <span class="status-pill {{ p.status|lower }}">{{ p.get_status_display }}</span>
+        <div class="period-name">{{ p.name }}</div>
+        <div class="period-month">{{ p.month|date:"F Y" }}</div>
+        <div class="period-stats">
+            <div>
+                <div class="period-stat-label">{% trans "Payslips" %}</div>
+                <div class="period-stat-value">{{ p.payslip_count }}</div>
+            </div>
+            <div>
+                <div class="period-stat-label">{% trans "Total Net" %}</div>
+                <div class="period-stat-value" style="color: #34D399;">{{ p.total_net|floatformat:0 }}</div>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-state-icon">💰</div>
+    <div class="empty-state-title">{% trans "No payroll runs yet" %}</div>
+    <div class="empty-state-sub">{% trans "Create your first monthly payroll run to generate payslips." %}</div>
+    <a href="{% url 'payroll:period_create' %}" class="btn-new" style="display:inline-flex;">{% trans "Create First Run" %}</a>
+</div>
+{% endif %}
+
+{% endblock %}

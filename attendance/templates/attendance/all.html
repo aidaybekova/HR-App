@@ -1,0 +1,401 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "All Attendance" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "All Attendance" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* ====== PAGE HEAD ====== */
+    .page-head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 22px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .page-head h1 {
+        font-size: 24px; font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+    .page-head p {
+        color: var(--text-muted); font-size: 13px;
+    }
+    .btn-export {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 16px;
+        border-radius: 10px;
+        font-family: inherit; font-size: 13px; font-weight: 500;
+        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 8px;
+        transition: all 0.15s;
+    }
+    .btn-export:hover {
+        border-color: var(--indigo);
+        color: var(--indigo);
+    }
+
+    /* ====== STATS ====== */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 3px; height: 100%;
+        background: var(--accent);
+    }
+    .stat-card.blue   { --accent: linear-gradient(180deg, #3B82F6, #1D4ED8); }
+    .stat-card.green  { --accent: linear-gradient(180deg, #10B981, #059669); }
+    .stat-card.amber  { --accent: linear-gradient(180deg, #F59E0B, #D97706); }
+    .stat-card.red    { --accent: linear-gradient(180deg, #EF4444, #DC2626); }
+    .stat-label {
+        font-size: 11px; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        font-weight: 600; margin-bottom: 6px;
+    }
+    .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+    .stat-sub { font-size: 11px; color: var(--text-dim); }
+    .stat-card.green .stat-value { color: #34D399; }
+    .stat-card.amber .stat-value { color: #FBBF24; }
+    .stat-card.red   .stat-value { color: #F87171; }
+    .stat-card.blue  .stat-value { color: #60A5FA; }
+
+    /* ====== FILTER BAR ====== */
+    .filter-bar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 18px;
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+    }
+    .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .filter-field-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        font-weight: 600;
+    }
+    .filter-input, .filter-select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px;
+        min-width: 140px;
+    }
+    .filter-input:focus, .filter-select:focus {
+        outline: none;
+        border-color: var(--indigo);
+    }
+    .filter-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        padding-right: 30px;
+        cursor: pointer;
+    }
+    .filter-apply {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        cursor: pointer;
+    }
+    .filter-clear {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-family: inherit; font-size: 13px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    /* ====== TABLE ====== */
+    .log-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+    .log-card-head {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+    .log-card-head-title {
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .log-card-head-count {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-size: 12px;
+        color: var(--text-dim);
+    }
+    .log-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    .log-table thead th {
+        text-align: left;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        font-weight: 600;
+        padding: 10px 22px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-2);
+    }
+    .log-table tbody td {
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+    }
+    .log-table tbody tr:last-child td { border-bottom: none; }
+    .log-table tbody tr:hover { background: var(--bg-2); }
+
+    .emp-cell { display: flex; align-items: center; gap: 10px; }
+    .emp-avatar {
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 11px;
+    }
+    .emp-name { font-weight: 600; font-size: 13px; }
+    .emp-meta { font-size: 11px; color: var(--text-dim); }
+    .mono { font-family: 'SF Mono', Consolas, monospace; font-size: 12px; }
+    .mono-late { color: #FBBF24; font-weight: 700; }
+    .mono-dim { color: var(--text-dim); }
+
+    .status-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .status-pill.present  { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+    .status-pill.late     { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .status-pill.absent   { background: rgba(239, 68, 68, 0.18);  color: #F87171; }
+    .status-pill.half_day { background: rgba(124, 58, 237, 0.18); color: #C4B5FD; }
+    .status-pill.on_leave { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+    .status-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .empty-row {
+        padding: 50px 22px;
+        text-align: center;
+        color: var(--text-dim);
+        font-size: 13px;
+    }
+    .empty-row-icon {
+        font-size: 36px;
+        margin-bottom: 10px;
+        opacity: 0.6;
+    }
+
+    .note-strip {
+        background: rgba(79, 70, 229, 0.1);
+        border: 1px solid rgba(79, 70, 229, 0.3);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: #C4B5FD;
+        margin-top: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <h1>{% trans "All Attendance" %}</h1>
+        <p>{% trans "Organization-wide attendance log with filters." %}</p>
+    </div>
+    <a href="{% url 'attendance:export' %}?department={{ selected_dept }}&status={{ selected_status }}&from={{ date_from }}&to={{ date_to }}"
+       class="btn-export">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        {% trans "Export CSV" %}
+    </a>
+</div>
+
+<!-- ===== TODAY'S STATS ===== -->
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-label">{% trans "Today's Records" %}</div>
+        <div class="stat-value">{{ stats.total_today }}</div>
+        <div class="stat-sub">{% trans "Total entries today" %}</div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-label">{% trans "Present Today" %}</div>
+        <div class="stat-value">{{ stats.present_today }}</div>
+        <div class="stat-sub">{% trans "Showed up" %}</div>
+    </div>
+    <div class="stat-card amber">
+        <div class="stat-label">{% trans "Late Today" %}</div>
+        <div class="stat-value">{{ stats.late_today }}</div>
+        <div class="stat-sub">{% trans "After grace" %}</div>
+    </div>
+    <div class="stat-card red">
+        <div class="stat-label">{% trans "Absent Today" %}</div>
+        <div class="stat-value">{{ stats.absent_today }}</div>
+        <div class="stat-sub">{% trans "No clock-in" %}</div>
+    </div>
+</div>
+
+<!-- ===== FILTERS ===== -->
+<form method="get" class="filter-bar">
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Search" %}</label>
+        <input type="text" name="q" value="{{ q }}" class="filter-input" placeholder="{% trans 'Name or ID...' %}">
+    </div>
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Department" %}</label>
+        <select name="department" class="filter-select">
+            <option value="">{% trans "All" %}</option>
+            {% for d in departments %}
+            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "Status" %}</label>
+        <select name="status" class="filter-select">
+            <option value="">{% trans "All" %}</option>
+            {% for code, label in status_choices %}
+            <option value="{{ code }}" {% if selected_status == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "From" %}</label>
+        <input type="date" name="from" value="{{ date_from }}" class="filter-input">
+    </div>
+    <div class="filter-field">
+        <label class="filter-field-label">{% trans "To" %}</label>
+        <input type="date" name="to" value="{{ date_to }}" class="filter-input">
+    </div>
+    <button type="submit" class="filter-apply">{% trans "Apply" %}</button>
+    <a href="{% url 'attendance:all' %}" class="filter-clear">{% trans "Clear" %}</a>
+</form>
+
+<!-- ===== LOG TABLE ===== -->
+<div class="log-card">
+    <div class="log-card-head">
+        <span class="log-card-head-title">{% trans "Attendance Log" %}</span>
+        <span class="log-card-head-count">
+            {% blocktrans with shown=records|length total=total_count %}Showing {{ shown }} of {{ total }}{% endblocktrans %}
+        </span>
+    </div>
+    <table class="log-table">
+        <thead>
+        <tr>
+            <th>{% trans "Date" %}</th>
+            <th>{% trans "Employee" %}</th>
+            <th>{% trans "Department" %}</th>
+            <th>{% trans "Clock In" %}</th>
+            <th>{% trans "Clock Out" %}</th>
+            <th>{% trans "Hours" %}</th>
+            <th>{% trans "Late" %}</th>
+            <th>{% trans "Status" %}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in records %}
+        <tr>
+            <td class="mono">{{ r.work_date|date:"M j, Y" }}</td>
+            <td>
+                <div class="emp-cell">
+                    <div class="emp-avatar">
+                        {{ r.employee.user.first_name|slice:":1"|upper }}{{ r.employee.user.last_name|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <div class="emp-name">{{ r.employee.user.full_name }}</div>
+                        <div class="emp-meta">{{ r.employee.employee_id }}</div>
+                    </div>
+                </div>
+            </td>
+            <td>{{ r.employee.department.name|default:"—" }}</td>
+            <td class="mono">
+                {% if r.clock_in %}{{ r.clock_in|date:"H:i" }}{% else %}<span class="mono-dim">—</span>{% endif %}
+            </td>
+            <td class="mono">
+                {% if r.clock_out %}{{ r.clock_out|date:"H:i" }}{% else %}<span class="mono-dim">—</span>{% endif %}
+            </td>
+            <td class="mono">
+                {% if r.hours_worked > 0 %}{{ r.hours_worked|floatformat:"-1" }}{% else %}<span class="mono-dim">—</span>{% endif %}
+            </td>
+            <td class="mono">
+                {% if r.late_minutes > 0 %}<span class="mono-late">+{{ r.late_minutes }}m</span>{% else %}<span class="mono-dim">—</span>{% endif %}
+            </td>
+            <td>
+                <span class="status-pill {{ r.status|lower }}">
+                    <span class="status-dot"></span>
+                    {{ r.get_status_display }}
+                </span>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="empty-row">
+                <div class="empty-row-icon">📅</div>
+                <div>{% trans "No attendance records found." %}</div>
+                <div style="margin-top: 4px; font-size: 11px;">{% trans "Try adjusting the filters above." %}</div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if total_count > 200 %}
+<div class="note-strip">
+    💡 {% trans "Showing the most recent 200 records. Use filters (date range, department, status) to narrow your search, or export to CSV for the full dataset." %}
+</div>
+{% endif %}
+
+{% endblock %}

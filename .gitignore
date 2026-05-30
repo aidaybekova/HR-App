@@ -1,0 +1,38 @@
+# ---- Secrets & local config ----
+.env
+.env.*
+!.env.example
+
+# ---- Database ----
+*.sqlite3
+db.sqlite3
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+
+# ---- Django ----
+/media/
+/staticfiles/
+*.log
+
+# ---- IDE ----
+.idea/
+.vscode/
+
+# ---- OS / scratch files ----
+.DS_Store
+Thumbs.db
+Get-ChildItem
+current_my_leave.txt
+test_bulk.pdf

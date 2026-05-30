@@ -1,0 +1,152 @@
+{% extends "dashboard_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Team Reviews" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "Performance" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .page-head { margin-bottom: 22px; }
+    .page-head h1 {
+        font-size: 26px; font-weight: 700;
+        letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .page-head p { color: var(--text-muted); font-size: 14px; }
+
+    .review-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+    .review-card-head {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        font-weight: 700;
+        background: var(--bg-2);
+    }
+    .review-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    .review-table thead th {
+        text-align: left;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        font-weight: 600;
+        padding: 10px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+    .review-table tbody td {
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+    .review-table tbody tr:last-child td { border-bottom: none; }
+    .review-table tbody tr:hover { background: var(--bg-2); cursor: pointer; }
+
+    .emp-cell { display: flex; align-items: center; gap: 10px; }
+    .emp-avatar {
+        width: 32px; height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: white; font-size: 12px;
+    }
+    .emp-name { font-weight: 600; }
+    .emp-meta { font-size: 11px; color: var(--text-dim); }
+
+    .status-pill {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .status-pill.draft          { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+    .status-pill.self_review    { background: rgba(59, 130, 246, 0.18); color: #60A5FA; }
+    .status-pill.manager_review { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .status-pill.completed      { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+
+    .score-cell {
+        font-family: 'SF Mono', Consolas, monospace;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--text-dim);
+    }
+    .empty-state-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.6; }
+    .empty-state-text { font-size: 14px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <h1>{% trans "Team Reviews" %}</h1>
+    <p>{% trans "Reviews awaiting your input. Completed reviews are hidden." %}</p>
+</div>
+
+{% if reviews %}
+<div class="review-card">
+    <div class="review-card-head">{% trans "Open reviews" %} ({{ total_count }})</div>
+    <table class="review-table">
+        <thead>
+        <tr>
+            <th>{% trans "Employee" %}</th>
+            <th>{% trans "Cycle" %}</th>
+            <th>{% trans "Department" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Score" %}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in reviews %}
+        <tr onclick="window.location='{% url 'performance:review_detail' pk=r.pk %}'">
+            <td>
+                <div class="emp-cell">
+                    <div class="emp-avatar">
+                        {{ r.employee.user.first_name|slice:":1"|upper }}{{ r.employee.user.last_name|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <div class="emp-name">{{ r.employee.user.full_name }}</div>
+                        <div class="emp-meta">{{ r.employee.employee_id }}</div>
+                    </div>
+                </div>
+            </td>
+            <td>{{ r.cycle.name }}</td>
+            <td>{{ r.employee.department.name|default:"—" }}</td>
+            <td><span class="status-pill {{ r.status|lower }}">{{ r.get_status_display }}</span></td>
+            <td class="score-cell">
+                {% if r.overall_score > 0 %}
+                    {{ r.overall_score }}/10
+                {% else %}
+                    <span style="color: var(--text-dim);">—</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="review-card">
+    <div class="empty-state">
+        <div class="empty-state-icon">✅</div>
+        <div class="empty-state-text">{% trans "No open reviews. You're all caught up." %}</div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
