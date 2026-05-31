@@ -1,0 +1,14 @@
+# Normalize all text files to LF in the repository.
+* text=auto eol=lf
+
+# Explicitly treat known binary types as binary (never normalize/diff).
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.xlsx  binary
+*.sqlite3 binary
+*.woff  binary
+*.woff2 binary
