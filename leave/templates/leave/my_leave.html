@@ -317,7 +317,7 @@
     {% with pct=b.usage_percent %}
     <div class="balance-card" style="--accent: {{ b.leave_type.color }};">
         <div class="balance-top">
-            <div class="balance-name">{{ b.leave_type.name }}</div>
+            <div class="balance-name">{{ b.leave_type.display_name }}</div>
             <span class="balance-badge {% if b.leave_type.is_paid %}paid{% else %}unpaid{% endif %}">
                 {% if b.leave_type.is_paid %}{% trans "Paid" %}{% else %}{% trans "Unpaid" %}{% endif %}
             </span>
@@ -381,9 +381,9 @@
     <div class="req-row pending-row">
         <div class="req-row-stripe" style="background: {{ r.leave_type.color }};"></div>
         <a href="{% url 'leave:detail' pk=r.pk %}" class="req-main req-link">
-            <div class="req-title">{{ r.leave_type.name }}</div>
+            <div class="req-title">{{ r.leave_type.display_name }}</div>
             <div class="req-meta">
-                {{ r.start_date|date:"M j, Y" }} → {{ r.end_date|date:"M j, Y" }}
+                {{ r.start_date|date:"j N Y" }} → {{ r.end_date|date:"j N Y" }}
             </div>
             {% if r.reason %}
             <div class="req-reason">"{{ r.reason }}"</div>
@@ -423,9 +423,9 @@
     <div class="req-row">
         <div class="req-row-stripe" style="background: {{ r.leave_type.color }}; opacity: 0.5;"></div>
         <a href="{% url 'leave:detail' pk=r.pk %}" class="req-main req-link">
-            <div class="req-title">{{ r.leave_type.name }}</div>
+            <div class="req-title">{{ r.leave_type.display_name }}</div>
             <div class="req-meta">
-                {{ r.start_date|date:"M j, Y" }} → {{ r.end_date|date:"M j, Y" }}
+                {{ r.start_date|date:"j N Y" }} → {{ r.end_date|date:"j N Y" }}
                 {% if r.approver %} · {% trans "by" %} {{ r.approver.full_name }}{% endif %}
             </div>
             {% if r.decision_comment %}

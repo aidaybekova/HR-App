@@ -363,7 +363,7 @@
         <div>
             <div class="clock-hero-greeting">{% trans "Today" %}</div>
             <div class="clock-hero-title">{{ today|date:"l" }}</div>
-            <div class="clock-hero-date">{{ today|date:"F j, Y" }}</div>
+            <div class="clock-hero-date">{{ today|date:"j E Y" }}</div>
         </div>
         <div class="live-clock">
             <div class="live-clock-label">{% trans "Local time" %}</div>
@@ -518,7 +518,7 @@
         <tbody>
         {% for r in history %}
         <tr>
-            <td>{{ r.work_date|date:"D, M j" }}</td>
+            <td>{{ r.work_date|date:"D, j M" }}</td>
             <td class="history-mono">{% if r.clock_in %}{{ r.clock_in|date:"H:i" }}{% else %}<span class="history-zero">—</span>{% endif %}</td>
             <td class="history-mono">{% if r.clock_out %}{{ r.clock_out|date:"H:i" }}{% else %}<span class="history-zero">—</span>{% endif %}</td>
             <td class="history-mono">{% if r.hours_worked > 0 %}{{ r.hours_worked|floatformat:"-1" }}{% else %}<span class="history-zero">—</span>{% endif %}</td>

@@ -110,7 +110,7 @@
                 <div class="cycle-name">{{ r.cycle.name }}</div>
                 <div class="cycle-meta">{{ r.cycle.get_status_display }}</div>
             </td>
-            <td>{{ r.cycle.start_date|date:"M j, Y" }} → {{ r.cycle.end_date|date:"M j, Y" }}</td>
+            <td>{{ r.cycle.start_date|date:"j N Y" }} → {{ r.cycle.end_date|date:"j N Y" }}</td>
             <td><span class="status-pill {{ r.status|lower }}">{{ r.get_status_display }}</span></td>
             <td class="score-cell">
                 {% if r.overall_score > 0 %}

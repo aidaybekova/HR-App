@@ -167,7 +167,7 @@
     <a href="{% url 'performance:cycle_detail' pk=cycle.pk %}" class="cycle-card status-{{ cycle.status|lower }}">
         <span class="cycle-status-pill {{ cycle.status|lower }}">{{ cycle.get_status_display }}</span>
         <div class="cycle-name">{{ cycle.name }}</div>
-        <div class="cycle-dates">{{ cycle.start_date|date:"M j, Y" }} → {{ cycle.end_date|date:"M j, Y" }}</div>
+        <div class="cycle-dates">{{ cycle.start_date|date:"j N Y" }} → {{ cycle.end_date|date:"j N Y" }}</div>
 
         {% if cycle.n_reviews > 0 %}
         <div class="cycle-progress">

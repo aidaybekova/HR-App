@@ -234,7 +234,7 @@
 <section class="pos-hero">
     <a href="{% url 'employees:dept_detail' code=position.department.code %}" class="pos-hero-dept">
         <span>{% trans "Department" %}:</span>
-        <span>{{ position.department.name }}</span>
+        <span>{{ position.department.translated_name }}</span>
         <span class="pos-hero-dept-code">{{ position.department.code }}</span>
     </a>
 

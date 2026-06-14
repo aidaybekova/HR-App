@@ -125,7 +125,7 @@
                     </div>
                 </div>
             </td>
-            <td>{{ emp.department.name|default:"—" }}</td>
+            <td>{{ emp.department.translated_name|default:"—" }}</td>
             <td>
                 {% if emp.salary_profile %}
                     <span class="type-pill {{ emp.salary_profile.pay_type|lower }}">{{ emp.salary_profile.get_pay_type_display }}</span>

@@ -298,7 +298,7 @@
         <select name="department" class="filter-select">
             <option value="">{% trans "All" %}</option>
             {% for d in departments %}
-            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.translated_name }}</option>
             {% endfor %}
         </select>
     </div>
@@ -347,7 +347,7 @@
         <tbody>
         {% for r in records %}
         <tr>
-            <td class="mono">{{ r.work_date|date:"M j, Y" }}</td>
+            <td class="mono">{{ r.work_date|date:"j N Y" }}</td>
             <td>
                 <div class="emp-cell">
                     <div class="emp-avatar">
@@ -359,7 +359,7 @@
                     </div>
                 </div>
             </td>
-            <td>{{ r.employee.department.name|default:"—" }}</td>
+            <td>{{ r.employee.department.translated_name|default:"—" }}</td>
             <td class="mono">
                 {% if r.clock_in %}{{ r.clock_in|date:"H:i" }}{% else %}<span class="mono-dim">—</span>{% endif %}
             </td>

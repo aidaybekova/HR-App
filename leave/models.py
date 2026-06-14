@@ -29,6 +29,17 @@ class LeaveType(models.Model):
     an employee is hired or a new year starts. Use 0 for unlimited / unpaid.
     """
 
+    # The seeded leave types are a fixed lookup keyed by `code`. The stored
+    # `name` is canonical English; map each known code to a translatable label
+    # so the UI can show it in the active language (custom codes fall back to
+    # the stored name). These literals are what makemessages extracts.
+    CODE_LABELS = {
+        'ANNUAL':    _('Annual Leave'),
+        'SICK':      _('Sick Leave'),
+        'UNPAID':    _('Unpaid Leave'),
+        'MATERNITY': _('Maternity Leave'),
+    }
+
     name = models.CharField(
         _('name'),
         max_length=50,
@@ -68,6 +79,12 @@ class LeaveType(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def display_name(self):
+        """Locale-aware label for templates. Falls back to the stored English
+        name for any custom code not in CODE_LABELS."""
+        return self.CODE_LABELS.get(self.code, self.name)
 
 
 # ===========================================================================

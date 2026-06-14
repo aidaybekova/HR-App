@@ -241,7 +241,7 @@
         <option value="">{% trans "All departments" %}</option>
         {% for d in departments %}
         <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>
-            {{ d.name }}
+            {{ d.translated_name }}
         </option>
         {% endfor %}
     </select>
@@ -258,7 +258,7 @@
     {% for dept, dept_positions in grouped.items %}
     <section class="dept-group">
         <div class="dept-group-header">
-            <span class="dept-group-name">{{ dept.name }}</span>
+            <span class="dept-group-name">{{ dept.translated_name }}</span>
             <span class="dept-group-code">{{ dept.code }}</span>
             <span class="dept-group-count">
                 {% blocktrans count counter=dept_positions|length %}{{ counter }} position{% plural %}{{ counter }} positions{% endblocktrans %}

@@ -257,7 +257,7 @@
         <option value="">{% trans "All departments" %}</option>
         {% for d in departments %}
         <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>
-            {{ d.name }}
+            {{ d.translated_name }}
         </option>
         {% endfor %}
     </select>
@@ -316,7 +316,7 @@
             <span class="label">{% trans "Position" %}</span>
             <span class="value">{{ emp.position.title }}</span>
             <span class="label">{% trans "Department" %}</span>
-            <span class="value">{{ emp.department.name }}</span>
+            <span class="value">{{ emp.department.translated_name }}</span>
             <span class="label">{% trans "Hired" %}</span>
             <span class="value">{{ emp.hire_date|date:"M Y" }}</span>
         </div>

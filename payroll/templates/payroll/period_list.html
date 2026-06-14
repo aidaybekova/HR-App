@@ -102,7 +102,7 @@
     <a href="{% url 'payroll:period_detail' pk=p.pk %}" class="period-card status-{{ p.status|lower }}">
         <span class="status-pill {{ p.status|lower }}">{{ p.get_status_display }}</span>
         <div class="period-name">{{ p.name }}</div>
-        <div class="period-month">{{ p.month|date:"F Y" }}</div>
+        <div class="period-month">{{ p.month|date:"E Y" }}</div>
         <div class="period-stats">
             <div>
                 <div class="period-stat-label">{% trans "Payslips" %}</div>

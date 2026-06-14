@@ -1,0 +1,5064 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-10 11:09+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: accounts/admin.py:34
+msgid "Personal info"
+msgstr ""
+
+#: accounts/admin.py:35
+msgid "HR"
+msgstr ""
+
+#: accounts/admin.py:36
+msgid "Permissions"
+msgstr ""
+
+#: accounts/admin.py:38
+msgid "Important dates"
+msgstr ""
+
+#: accounts/forms.py:8 accounts/forms.py:43 employees/forms.py:35
+#: employees/forms.py:261 employees/templates/accounts/login.html:18
+#: employees/templates/accounts/profile.html:96
+#: employees/templates/accounts/register.html:46
+#: employees/templates/employees/detail.html:319
+#: employees/templates/employees/emp_edit.html:266
+msgid "Email"
+msgstr "Электронная почта"
+
+#: accounts/forms.py:9 employees/forms.py:39 employees/forms.py:41
+#: employees/forms.py:265 employees/forms.py:267
+#: employees/templates/accounts/profile.html:88
+#: employees/templates/accounts/register.html:19
+#: employees/templates/employees/emp_edit.html:273
+msgid "First name"
+msgstr "Имя"
+
+#: accounts/forms.py:10 employees/forms.py:44 employees/forms.py:46
+#: employees/forms.py:270 employees/forms.py:272
+#: employees/templates/accounts/profile.html:92
+#: employees/templates/accounts/register.html:32
+#: employees/templates/employees/emp_edit.html:280
+msgid "Last name"
+msgstr "Фамилия"
+
+#: accounts/forms.py:20 accounts/forms.py:44 employees/forms.py:60
+#: employees/templates/accounts/login.html:32
+#: employees/templates/accounts/register.html:60
+msgid "Password"
+msgstr "Пароль"
+
+#: accounts/forms.py:21 employees/templates/accounts/register.html:74
+msgid "Confirm password"
+msgstr "Подтвердите пароль"
+
+#: accounts/models.py:7
+msgid "HR Admin"
+msgstr "HR Администратор"
+
+#: accounts/models.py:8 employees/forms.py:80 employees/forms.py:299
+#: employees/templates/employees/detail.html:392
+#: employees/templates/employees/emp_edit.html:345
+#: employees/templates/employees/home.html:358
+msgid "Manager"
+msgstr "Менеджер"
+
+#: accounts/models.py:9 attendance/models.py:100
+#: attendance/templates/attendance/all.html:338
+#: attendance/templates/attendance/team.html:233
+#: employees/templates/accounts/profile.html:74
+#: leave/templates/leave/all_leave.html:387 payroll/models.py:45
+#: payroll/models.py:185 payroll/templates/payroll/period_detail.html:229
+#: payroll/templates/payroll/salary_list.html:109 performance/models.py:115
+#: performance/templates/performance/cycle_detail.html:323
+#: performance/templates/performance/team_reviews.html:107
+msgid "Employee"
+msgstr "Сотрудник"
+
+#: accounts/models.py:17
+msgid "The Email field must be set"
+msgstr ""
+
+#: accounts/models.py:34
+msgid "Superuser must have is_staff=True."
+msgstr ""
+
+#: accounts/models.py:36
+msgid "Superuser must have is_superuser=True."
+msgstr ""
+
+#: accounts/models.py:42
+msgid "email address"
+msgstr "адрес электронной почты"
+
+#: accounts/models.py:43
+msgid "first name"
+msgstr "имя"
+
+#: accounts/models.py:44
+msgid "last name"
+msgstr "фамилия"
+
+#: accounts/models.py:45
+msgid "role"
+msgstr "роль"
+
+#: accounts/models.py:46
+msgid "phone"
+msgstr "телефон"
+
+#: accounts/models.py:47 employees/models.py:108
+msgid "date of birth"
+msgstr "дата рождения"
+
+#: accounts/models.py:48 employees/models.py:37 employees/models.py:53
+#: employees/models.py:126
+msgid "department"
+msgstr "отдел"
+
+#: accounts/models.py:49 employees/models.py:68 employees/models.py:132
+msgid "position"
+msgstr "должность"
+
+#: accounts/models.py:50 employees/models.py:119
+msgid "address"
+msgstr "адрес"
+
+#: accounts/models.py:51
+msgid "bio"
+msgstr "о себе"
+
+#: accounts/models.py:52
+msgid "university"
+msgstr "университет"
+
+#: accounts/models.py:53
+msgid "avatar"
+msgstr "аватар"
+
+#: accounts/models.py:60
+msgid "user"
+msgstr "пользователь"
+
+#: accounts/models.py:61
+msgid "users"
+msgstr "пользователи"
+
+#: accounts/views.py:21
+#, python-format
+msgid "Account created for %(email)s."
+msgstr ""
+
+#: accounts/views.py:34
+msgid "Logged in successfully."
+msgstr "Вход выполнен успешно."
+
+#: accounts/views.py:40
+msgid "You have been logged out."
+msgstr "Вы вышли из системы."
+
+#: accounts/views.py:49
+msgid "Profile updated successfully."
+msgstr "Профиль успешно обновлён."
+
+#: attendance/models.py:31 employees/forms.py:492
+#: employees/templates/employees/detail.html:472 payroll/models.py:113
+#: payroll/templates/payroll/period_create.html:68 performance/models.py:41
+msgid "Name"
+msgstr "Имя"
+
+#: attendance/models.py:35
+msgid "Start time"
+msgstr ""
+
+#: attendance/models.py:36
+msgid "When the work day officially starts."
+msgstr ""
+
+#: attendance/models.py:40
+msgid "End time"
+msgstr ""
+
+#: attendance/models.py:41
+msgid "When the work day officially ends."
+msgstr ""
+
+#: attendance/models.py:45
+msgid "Lunch break (minutes)"
+msgstr ""
+
+#: attendance/models.py:49
+msgid "Late grace period (minutes)"
+msgstr ""
+
+#: attendance/models.py:50
+msgid "Clock-in within this many minutes after start is still on time."
+msgstr ""
+
+#: attendance/models.py:54 employees/forms.py:525 employees/forms.py:603
+#: employees/models.py:85 employees/templates/employees/dept_detail.html:322
+#: employees/templates/employees/dept_form.html:342
+#: employees/templates/employees/home.html:211
+#: employees/templates/employees/pos_detail.html:264
+#: employees/templates/employees/pos_detail.html:270
+#: employees/templates/employees/pos_form.html:318 performance/models.py:35
+#: performance/models.py:321 reports/templates/reports/index.html:339
+msgid "Active"
+msgstr "Активный"
+
+#: attendance/models.py:60
+msgid "Work Schedule"
+msgstr ""
+
+#: attendance/models.py:61
+msgid "Work Schedules"
+msgstr ""
+
+#: attendance/models.py:90 attendance/templates/attendance/team.html:206
+#: attendance/templates/attendance/team.html:286
+msgid "Present"
+msgstr "Присутствует"
+
+#: attendance/models.py:91 attendance/templates/attendance/all.html:343
+#: attendance/templates/attendance/my_attendance.html:514
+#: attendance/templates/attendance/team.html:211
+#: attendance/templates/attendance/team.html:287
+msgid "Late"
+msgstr "Опоздание"
+
+#: attendance/models.py:92 attendance/templates/attendance/team.html:290
+msgid "Absent"
+msgstr "Отсутствует"
+
+#: attendance/models.py:93
+msgid "Half day"
+msgstr "Неполный день"
+
+#: attendance/models.py:94
+msgid "On leave"
+msgstr "В отпуске"
+
+#: attendance/models.py:103
+msgid "Work date"
+msgstr ""
+
+#: attendance/models.py:104
+msgid "The calendar day this record is for."
+msgstr ""
+
+#: attendance/models.py:108
+msgid "Clock in"
+msgstr "Приход"
+
+#: attendance/models.py:112
+msgid "Clock out"
+msgstr "Уход"
+
+#: attendance/models.py:117 payroll/models.py:193
+#: payroll/templates/payroll/payslip_detail.html:143
+msgid "Hours worked"
+msgstr "Отработано часов"
+
+#: attendance/models.py:121
+msgid "Minutes late"
+msgstr ""
+
+#: attendance/models.py:127 attendance/templates/attendance/all.html:306
+#: attendance/templates/attendance/all.html:344
+#: attendance/templates/attendance/my_attendance.html:419
+#: attendance/templates/attendance/my_attendance.html:515
+#: attendance/templates/attendance/team.html:237 employees/forms.py:86
+#: employees/forms.py:305 employees/templates/employees/detail.html:414
+#: employees/templates/employees/emp_edit.html:351
+#: employees/templates/employees/home.html:351
+#: employees/templates/employees/pos_detail.html:268
+#: leave/templates/leave/all_leave.html:331
+#: leave/templates/leave/all_leave.html:392 payroll/models.py:126
+#: payroll/templates/payroll/payslip_detail.html:152 performance/models.py:51
+#: performance/models.py:122
+#: performance/templates/performance/cycle_detail.html:326
+#: performance/templates/performance/my_reviews.html:101
+#: performance/templates/performance/team_reviews.html:110
+msgid "Status"
+msgstr "Статус"
+
+#: attendance/models.py:131 payroll/models.py:129
+#: payroll/templates/payroll/period_create.html:79 performance/models.py:266
+#: performance/templates/performance/review_detail.html:473
+msgid "Notes"
+msgstr ""
+
+#: attendance/models.py:148
+msgid "Attendance record"
+msgstr ""
+
+#: attendance/models.py:149
+msgid "Attendance records"
+msgstr ""
+
+#: attendance/templates/attendance/all.html:4
+#: attendance/templates/attendance/all.html:5
+#: attendance/templates/attendance/all.html:252
+#: templates/dashboard_base.html:447
+msgid "All Attendance"
+msgstr "Все посещения"
+
+#: attendance/templates/attendance/all.html:4
+#: attendance/templates/attendance/my_attendance.html:4
+#: attendance/templates/attendance/team.html:4
+#: employees/templates/accounts/auth_base.html:7
+#: employees/templates/accounts/login.html:4
+#: employees/templates/accounts/profile.html:4
+#: employees/templates/accounts/register.html:4
+#: employees/templates/employees/dept_detail.html:4
+#: employees/templates/employees/dept_form.html:4
+#: employees/templates/employees/dept_list.html:4
+#: employees/templates/employees/detail.html:4
+#: employees/templates/employees/emp_edit.html:4
+#: employees/templates/employees/form.html:4
+#: employees/templates/employees/home.html:4
+#: employees/templates/employees/list.html:4
+#: employees/templates/employees/pos_detail.html:4
+#: employees/templates/employees/pos_form.html:4
+#: employees/templates/employees/pos_list.html:4
+#: leave/templates/leave/all_leave.html:4 leave/templates/leave/inbox.html:4
+#: leave/templates/leave/leave_detail.html:4
+#: leave/templates/leave/my_leave.html:4
+#: leave/templates/leave/request_leave.html:4
+#: notifications/templates/notifications/list.html:4
+#: payroll/templates/payroll/my_payslips.html:4
+#: payroll/templates/payroll/payslip_detail.html:4
+#: payroll/templates/payroll/period_create.html:4
+#: payroll/templates/payroll/period_detail.html:4
+#: payroll/templates/payroll/period_list.html:4
+#: payroll/templates/payroll/salary_edit.html:4
+#: payroll/templates/payroll/salary_list.html:4
+#: performance/templates/performance/cycle_create.html:4
+#: performance/templates/performance/cycle_detail.html:4
+#: performance/templates/performance/cycle_list.html:4
+#: performance/templates/performance/my_reviews.html:4
+#: performance/templates/performance/review_detail.html:4
+#: performance/templates/performance/team_reviews.html:4
+#: reports/templates/reports/index.html:4 templates/base.html:7
+#: templates/base.html:14 templates/dashboard_base.html:7
+msgid "HR App"
+msgstr "HR Приложение"
+
+#: attendance/templates/attendance/all.html:253
+msgid "Organization-wide attendance log with filters."
+msgstr "Журнал посещаемости всей организации с фильтрами."
+
+#: attendance/templates/attendance/all.html:262
+msgid "Export CSV"
+msgstr "Экспорт CSV"
+
+#: attendance/templates/attendance/all.html:269
+msgid "Today's Records"
+msgstr "Записи сегодня"
+
+#: attendance/templates/attendance/all.html:271
+msgid "Total entries today"
+msgstr "Всего записей сегодня"
+
+#: attendance/templates/attendance/all.html:274
+msgid "Present Today"
+msgstr "Присутствуют сегодня"
+
+#: attendance/templates/attendance/all.html:276
+#: attendance/templates/attendance/my_attendance.html:488
+msgid "Showed up"
+msgstr "Пришли"
+
+#: attendance/templates/attendance/all.html:279
+msgid "Late Today"
+msgstr "Опоздали сегодня"
+
+#: attendance/templates/attendance/all.html:281
+msgid "After grace"
+msgstr "После допустимого времени"
+
+#: attendance/templates/attendance/all.html:284
+msgid "Absent Today"
+msgstr "Отсутствуют сегодня"
+
+#: attendance/templates/attendance/all.html:286
+msgid "No clock-in"
+msgstr "Нет отметки прихода"
+
+#: attendance/templates/attendance/all.html:293
+#: leave/templates/leave/all_leave.html:325
+msgid "Search"
+msgstr "Поиск"
+
+#: attendance/templates/attendance/all.html:294
+msgid "Name or ID..."
+msgstr ""
+
+#: attendance/templates/attendance/all.html:297
+#: attendance/templates/attendance/all.html:339 employees/forms.py:72
+#: employees/forms.py:291 employees/forms.py:582
+#: employees/templates/accounts/profile.html:79
+#: employees/templates/accounts/profile.html:116
+#: employees/templates/employees/dept_detail.html:5
+#: employees/templates/employees/detail.html:383
+#: employees/templates/employees/detail.html:505
+#: employees/templates/employees/emp_edit.html:332
+#: employees/templates/employees/home.html:322
+#: employees/templates/employees/home.html:344
+#: employees/templates/employees/list.html:290
+#: employees/templates/employees/list.html:318
+#: employees/templates/employees/pos_detail.html:236
+#: leave/templates/leave/all_leave.html:351
+#: leave/templates/leave/all_leave.html:388
+#: payroll/templates/payroll/salary_list.html:110
+#: performance/templates/performance/cycle_detail.html:324
+#: performance/templates/performance/team_reviews.html:109
+#: reports/templates/reports/index.html:289
+msgid "Department"
+msgstr "Отдел"
+
+#: attendance/templates/attendance/all.html:299
+#: attendance/templates/attendance/all.html:308
+msgid "All"
+msgstr "Все"
+
+#: attendance/templates/attendance/all.html:315
+msgid "From"
+msgstr "С"
+
+#: attendance/templates/attendance/all.html:319
+msgid "To"
+msgstr "По"
+
+#: attendance/templates/attendance/all.html:322
+#: employees/templates/employees/dept_list.html:266
+#: employees/templates/employees/list.html:293
+#: employees/templates/employees/pos_list.html:249
+#: reports/templates/reports/index.html:297
+msgid "Apply"
+msgstr "Применить"
+
+#: attendance/templates/attendance/all.html:323
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:528
+msgid "Clear"
+msgstr "Очистить"
+
+#: attendance/templates/attendance/all.html:329
+msgid "Attendance Log"
+msgstr "Журнал посещаемости"
+
+#: attendance/templates/attendance/all.html:331
+#, python-format
+msgid "Showing %(shown)s of %(total)s"
+msgstr "Показано %(shown)s из %(total)s"
+
+#: attendance/templates/attendance/all.html:337
+#: attendance/templates/attendance/my_attendance.html:510
+msgid "Date"
+msgstr "Дата"
+
+#: attendance/templates/attendance/all.html:340
+#: attendance/templates/attendance/my_attendance.html:411
+#: attendance/templates/attendance/my_attendance.html:511
+#: attendance/templates/attendance/team.html:234
+msgid "Clock In"
+msgstr "Приход"
+
+#: attendance/templates/attendance/all.html:341
+#: attendance/templates/attendance/my_attendance.html:393
+#: attendance/templates/attendance/my_attendance.html:512
+#: attendance/templates/attendance/team.html:235
+msgid "Clock Out"
+msgstr "Уход"
+
+#: attendance/templates/attendance/all.html:342
+#: attendance/templates/attendance/my_attendance.html:513
+#: attendance/templates/attendance/team.html:236
+msgid "Hours"
+msgstr "Часы"
+
+#: attendance/templates/attendance/all.html:386
+msgid "No attendance records found."
+msgstr "Записи посещаемости не найдены."
+
+#: attendance/templates/attendance/all.html:387
+msgid "Try adjusting the filters above."
+msgstr "Попробуйте изменить фильтры выше."
+
+#: attendance/templates/attendance/all.html:397
+msgid ""
+"Showing the most recent 200 records. Use filters (date range, department, "
+"status) to narrow your search, or export to CSV for the full dataset."
+msgstr ""
+
+#: attendance/templates/attendance/my_attendance.html:4
+#: attendance/templates/attendance/my_attendance.html:5
+#: templates/dashboard_base.html:423
+msgid "My Attendance"
+msgstr "Моя посещаемость"
+
+#: attendance/templates/attendance/my_attendance.html:364
+msgid "Today"
+msgstr "Сегодня"
+
+#: attendance/templates/attendance/my_attendance.html:369
+msgid "Local time"
+msgstr "Местное время"
+
+#: attendance/templates/attendance/my_attendance.html:382
+#: reports/templates/reports/index.html:344
+msgid "On Leave Today"
+msgstr "В отпуске сегодня"
+
+#: attendance/templates/attendance/my_attendance.html:401
+msgid "Day Complete"
+msgstr "День завершён"
+
+#: attendance/templates/attendance/my_attendance.html:421
+#: attendance/templates/attendance/team.html:216
+#: attendance/templates/attendance/team.html:291 employees/models.py:87
+msgid "On Leave"
+msgstr "В отпуске"
+
+#: attendance/templates/attendance/my_attendance.html:423
+msgid "Enjoy your time off!"
+msgstr "Приятного отдыха!"
+
+#: attendance/templates/attendance/my_attendance.html:425
+msgid "Clocked In At"
+msgstr "Пришёл в"
+
+#: attendance/templates/attendance/my_attendance.html:427
+msgid "Currently working"
+msgstr "Сейчас работает"
+
+#: attendance/templates/attendance/my_attendance.html:429
+msgid "Total Today"
+msgstr "Итого сегодня"
+
+#: attendance/templates/attendance/my_attendance.html:430
+msgid "hours"
+msgstr "часов"
+
+#: attendance/templates/attendance/my_attendance.html:433
+msgid "Schedule"
+msgstr "График"
+
+#: attendance/templates/attendance/my_attendance.html:435
+msgid "Not clocked in yet"
+msgstr "Ещё не отметился"
+
+#: attendance/templates/attendance/my_attendance.html:447
+msgid "This Week"
+msgstr "На этой неделе"
+
+#: attendance/templates/attendance/my_attendance.html:456
+#: reports/templates/reports/index.html:316
+msgid "Leave"
+msgstr "Отпуск"
+
+#: attendance/templates/attendance/my_attendance.html:478
+msgid "Last 30 Days"
+msgstr "Последние 30 дней"
+
+#: attendance/templates/attendance/my_attendance.html:481
+msgid "Hours Worked"
+msgstr "Отработано часов"
+
+#: attendance/templates/attendance/my_attendance.html:483
+#: employees/templates/employees/dept_detail.html:318
+#: leave/templates/leave/all_leave.html:305
+#: leave/templates/leave/my_leave.html:350
+#: performance/templates/performance/cycle_list.html:187
+msgid "Total"
+msgstr "Итого"
+
+#: attendance/templates/attendance/my_attendance.html:486
+msgid "Days Present"
+msgstr "Дней присутствия"
+
+#: attendance/templates/attendance/my_attendance.html:491
+msgid "Days Absent"
+msgstr "Дней отсутствия"
+
+#: attendance/templates/attendance/my_attendance.html:493
+msgid "No record"
+msgstr "Нет записи"
+
+#: attendance/templates/attendance/my_attendance.html:496
+msgid "Late (min)"
+msgstr "Опоздание (мин)"
+
+#: attendance/templates/attendance/my_attendance.html:498
+msgid "Cumulative"
+msgstr "Накопительно"
+
+#: attendance/templates/attendance/my_attendance.html:506
+msgid "History (Last 30 Days)"
+msgstr "История (последние 30 дней)"
+
+#: attendance/templates/attendance/my_attendance.html:537
+msgid "No attendance history yet — clock in to get started!"
+msgstr "История посещаемости пуста — отметьтесь для начала!"
+
+#: attendance/templates/attendance/team.html:4
+#: attendance/templates/attendance/team.html:5
+#: attendance/templates/attendance/team.html:197
+#: templates/dashboard_base.html:435
+msgid "Team Attendance"
+msgstr "Посещаемость команды"
+
+#: attendance/templates/attendance/team.html:198
+msgid "Live snapshot of your team today."
+msgstr "Текущее состояние команды на сегодня."
+
+#: attendance/templates/attendance/team.html:208
+msgid "Clocked in today"
+msgstr "Отметились сегодня"
+
+#: attendance/templates/attendance/team.html:213
+msgid "After grace period"
+msgstr "После льготного периода"
+
+#: attendance/templates/attendance/team.html:218
+msgid "Approved leave today"
+msgstr "Одобренный отпуск сегодня"
+
+#: attendance/templates/attendance/team.html:221
+msgid "Not In Yet"
+msgstr "Ещё не пришёл"
+
+#: attendance/templates/attendance/team.html:223
+msgid "No clock-in record"
+msgstr "Нет записи о приходе"
+
+#: attendance/templates/attendance/team.html:229
+msgid "Team Members"
+msgstr "Члены команды"
+
+#: attendance/templates/attendance/team.html:271
+msgid "working…"
+msgstr "работает…"
+
+#: attendance/templates/attendance/team.html:288
+msgid "Half Day"
+msgstr "Неполный день"
+
+#: attendance/templates/attendance/team.html:289
+msgid "Not in"
+msgstr "Не пришёл"
+
+#: attendance/templates/attendance/team.html:300
+msgid "No team members yet."
+msgstr "Пока нет членов команды."
+
+#: attendance/views.py:79 leave/views.py:99 payroll/views.py:336
+#: performance/views.py:194
+msgid "Your account is not linked to an Employee profile. Please contact HR."
+msgstr "Ваш аккаунт не привязан к профилю сотрудника. Обратитесь в HR."
+
+#: attendance/views.py:159 attendance/views.py:191
+msgid "No Employee profile found."
+msgstr "Профиль сотрудника не найден."
+
+#: attendance/views.py:165
+msgid "You're on approved leave today; you can't clock in."
+msgstr "У вас одобренный отпуск сегодня; вы не можете отметиться."
+
+#: attendance/views.py:171
+msgid "You already clocked in today."
+msgstr "Вы уже отметили приход сегодня."
+
+#: attendance/views.py:180
+#, python-format
+msgid "Clocked in at %(t)s."
+msgstr "Приход отмечен в %(t)s."
+
+#: attendance/views.py:200
+msgid "You haven't clocked in yet."
+msgstr "Вы ещё не отметили приход."
+
+#: attendance/views.py:204
+msgid "You already clocked out today."
+msgstr "Вы уже отметили уход сегодня."
+
+#: attendance/views.py:213
+#, python-format
+msgid "Clocked out. Total: %(h)s hours."
+msgstr "Уход отмечен. Итого: %(h)s часов."
+
+#: config/settings.py:140
+msgid "Uzbek"
+msgstr "Узбекский"
+
+#: config/settings.py:141
+msgid "Russian"
+msgstr "Русский"
+
+#: config/settings.py:142
+msgid "English"
+msgstr "Английский"
+
+#: employees/admin.py:34 employees/templates/employees/emp_edit.html:370
+msgid "Personal"
+msgstr "Личные данные"
+
+#: employees/admin.py:36 employees/templates/accounts/profile.html:108
+#: employees/templates/employees/detail.html:435
+#: employees/templates/employees/emp_edit.html:419
+#: employees/templates/employees/form.html:502
+msgid "Address"
+msgstr "Адрес"
+
+#: employees/admin.py:37 employees/templates/employees/detail.html:378
+#: employees/templates/employees/emp_edit.html:310
+#: employees/templates/employees/form.html:309
+msgid "Employment"
+msgstr "Занятость"
+
+#: employees/admin.py:39
+msgid "Emergency contact"
+msgstr "Экстренный контакт"
+
+#: employees/forms.py:49 employees/forms.py:275
+#: employees/templates/accounts/profile.html:100
+#: employees/templates/employees/detail.html:323
+#: employees/templates/employees/detail.html:478
+#: employees/templates/employees/emp_edit.html:286
+msgid "Phone"
+msgstr "Телефон"
+
+#: employees/forms.py:55 employees/forms.py:281
+#: employees/templates/employees/detail.html:405
+#: employees/templates/employees/emp_edit.html:292
+msgid "Role"
+msgstr "Роль"
+
+#: employees/forms.py:61 employees/templates/employees/form.html:294
+msgid "Minimum 8 characters"
+msgstr "Минимум 8 символов"
+
+#: employees/forms.py:62
+msgid "Initial password. The employee can change it later."
+msgstr "Начальный пароль. Сотрудник может изменить его позже."
+
+#: employees/forms.py:67 employees/forms.py:287
+#: employees/templates/employees/detail.html:501
+#: employees/templates/employees/emp_edit.html:318
+#: employees/templates/employees/home.html:341
+msgid "Employee ID"
+msgstr ""
+
+#: employees/forms.py:69
+msgid "Auto-suggested; you can change it."
+msgstr "Предложено автоматически; можно изменить."
+
+#: employees/forms.py:76 employees/forms.py:295
+#: employees/templates/accounts/profile.html:80
+#: employees/templates/employees/detail.html:387
+#: employees/templates/employees/emp_edit.html:339
+#: employees/templates/employees/home.html:324
+#: employees/templates/employees/home.html:347
+#: employees/templates/employees/list.html:316
+#: employees/templates/employees/pos_detail.html:5
+#: performance/templates/performance/cycle_detail.html:325
+msgid "Position"
+msgstr "Должность"
+
+#: employees/forms.py:83 employees/forms.py:302
+#: employees/templates/employees/form.html:383
+msgid "— No manager —"
+msgstr "— Нет менеджера —"
+
+#: employees/forms.py:91 employees/forms.py:309
+#: employees/templates/employees/detail.html:410
+#: employees/templates/employees/emp_edit.html:325
+msgid "Hire date"
+msgstr "Дата найма"
+
+#: employees/forms.py:97 employees/forms.py:315 employees/models.py:100
+#: employees/templates/employees/detail.html:343
+#: employees/templates/employees/emp_edit.html:377
+msgid "PINFL (JSHSHIR)"
+msgstr "ПИНФЛ (ЖШШШИР)"
+
+#: employees/forms.py:100 employees/forms.py:318
+#: employees/templates/employees/form.html:430
+msgid "14 digits"
+msgstr "14 цифр"
+
+#: employees/forms.py:103 employees/forms.py:321
+#: employees/templates/employees/emp_edit.html:387
+msgid "Passport series"
+msgstr "Серия паспорта"
+
+#: employees/forms.py:109 employees/forms.py:327
+#: employees/templates/employees/emp_edit.html:392
+msgid "Passport number"
+msgstr "Номер паспорта"
+
+#: employees/forms.py:115 employees/forms.py:333
+#: employees/templates/employees/detail.html:356
+#: employees/templates/employees/emp_edit.html:382
+msgid "Tax ID (STIR)"
+msgstr "ИНН (СТИР)"
+
+#: employees/forms.py:120 employees/forms.py:338
+#: employees/templates/accounts/profile.html:104
+#: employees/templates/employees/detail.html:330
+#: employees/templates/employees/emp_edit.html:397
+msgid "Date of birth"
+msgstr "Дата рождения"
+
+#: employees/forms.py:125 employees/forms.py:343
+#: employees/templates/employees/detail.html:336
+#: employees/templates/employees/emp_edit.html:402
+msgid "Gender"
+msgstr "Пол"
+
+#: employees/forms.py:126 employees/forms.py:344
+msgid "—"
+msgstr "—"
+
+#: employees/forms.py:132 employees/forms.py:350
+#: employees/templates/employees/detail.html:440
+#: employees/templates/employees/emp_edit.html:426
+msgid "Region (viloyat)"
+msgstr "Регион (вилоят)"
+
+#: employees/forms.py:135 employees/forms.py:353
+#: employees/templates/employees/form.html:513
+msgid "e.g. Toshkent shahri"
+msgstr "напр. Ташкент"
+
+#: employees/forms.py:138 employees/forms.py:356
+#: employees/templates/employees/detail.html:446
+#: employees/templates/employees/emp_edit.html:431
+msgid "District (tuman)"
+msgstr "Район (туман)"
+
+#: employees/forms.py:143 employees/forms.py:361
+#: employees/templates/employees/detail.html:453
+#: employees/templates/employees/emp_edit.html:436
+msgid "Street address"
+msgstr "Улица"
+
+#: employees/forms.py:145 employees/forms.py:363
+#: employees/templates/employees/form.html:533
+msgid "Street, house, apartment"
+msgstr "Улица, дом, квартира"
+
+#: employees/forms.py:150 employees/forms.py:368
+msgid "Emergency contact name"
+msgstr "Имя экстренного контакта"
+
+#: employees/forms.py:155 employees/forms.py:373
+msgid "Emergency contact phone"
+msgstr "Телефон экстренного контакта"
+
+#: employees/forms.py:168
+msgid "A user with this email already exists."
+msgstr "Пользователь с таким email уже существует."
+
+#: employees/forms.py:174 employees/forms.py:415
+msgid "This Employee ID is already taken."
+msgstr "Этот ID сотрудника уже занят."
+
+#: employees/forms.py:181 employees/forms.py:422
+msgid "PINFL must be exactly 14 digits."
+msgstr "ПИНФЛ должен содержать ровно 14 цифр."
+
+#: employees/forms.py:183 employees/forms.py:427
+msgid "This PINFL is already registered."
+msgstr "Этот ПИНФЛ уже зарегистрирован."
+
+#: employees/forms.py:199 employees/forms.py:438
+msgid "This position does not belong to the selected department."
+msgstr "Эта должность не принадлежит выбранному отделу."
+
+#: employees/forms.py:406
+msgid "Another user with this email already exists."
+msgstr "Другой пользователь с таким email уже существует."
+
+#: employees/forms.py:494 employees/templates/employees/dept_form.html:255
+msgid "e.g. Information Technology"
+msgstr "напр. Информационные технологии"
+
+#: employees/forms.py:497
+msgid "Code"
+msgstr "Код"
+
+#: employees/forms.py:499
+msgid "Short uppercase code, e.g. IT, HR, FIN."
+msgstr "Короткий код, напр. IT, HR, FIN."
+
+#: employees/forms.py:503 employees/forms.py:587 performance/models.py:55
+#: performance/models.py:228 performance/models.py:294
+#: performance/templates/performance/cycle_create.html:163
+msgid "Description"
+msgstr "Описание"
+
+#: employees/forms.py:507 employees/templates/employees/dept_form.html:283
+msgid "What does this department do?"
+msgstr "Чем занимается этот отдел?"
+
+#: employees/forms.py:511
+msgid "Parent department"
+msgstr "Родительский отдел"
+
+#: employees/forms.py:514 employees/templates/employees/dept_form.html:307
+msgid "— None (top-level) —"
+msgstr "— Нет (верхний уровень) —"
+
+#: employees/forms.py:515
+msgid "Optional. Used for org hierarchy."
+msgstr "Необязательно. Используется для иерархии."
+
+#: employees/forms.py:518 employees/templates/employees/dept_detail.html:288
+#: employees/templates/employees/dept_detail.html:298
+#: employees/templates/employees/dept_detail.html:308
+msgid "Department head"
+msgstr "Руководитель отдела"
+
+#: employees/forms.py:521 employees/templates/employees/dept_form.html:324
+msgid "— Not assigned —"
+msgstr "— Не назначен —"
+
+#: employees/forms.py:522
+msgid "You can assign a head later."
+msgstr "Руководителя можно назначить позже."
+
+#: employees/forms.py:544
+msgid "Code is required."
+msgstr "Код обязателен."
+
+#: employees/forms.py:546
+msgid "Code can only contain letters, digits, and underscores."
+msgstr "Код может содержать только буквы, цифры и подчёркивания."
+
+#: employees/forms.py:548
+msgid "A department with this code already exists."
+msgstr "Отдел с таким кодом уже существует."
+
+#: employees/forms.py:554
+msgid "A department with this name already exists."
+msgstr "Отдел с таким названием уже существует."
+
+#: employees/forms.py:577 notifications/models.py:44 performance/models.py:293
+msgid "Title"
+msgstr "Название"
+
+#: employees/forms.py:579 employees/templates/employees/pos_form.html:258
+msgid "e.g. Senior Software Engineer"
+msgstr "напр. Старший разработчик"
+
+#: employees/forms.py:584 employees/templates/employees/form.html:348
+#: employees/templates/employees/pos_form.html:271
+msgid "— Select department —"
+msgstr "— Выберите отдел —"
+
+#: employees/forms.py:591 employees/templates/employees/pos_form.html:288
+msgid "Key responsibilities, requirements, etc."
+msgstr "Ключевые обязанности, требования и т.д."
+
+#: employees/forms.py:595
+msgid "Base salary (UZS)"
+msgstr "Базовая зарплата (UZS)"
+
+#: employees/forms.py:599
+msgid "Monthly base salary in Uzbek soum."
+msgstr "Ежемесячная базовая зарплата в узбекских сумах."
+
+#: employees/forms.py:619
+msgid "A position with this title already exists in this department."
+msgstr "Должность с таким названием уже существует в этом отделе."
+
+#: employees/models.py:9 leave/models.py:33
+msgid "name"
+msgstr "название"
+
+#: employees/models.py:11 leave/models.py:38
+msgid "code"
+msgstr "код"
+
+#: employees/models.py:14
+msgid "Short code, e.g. IT, HR, FIN"
+msgstr "Короткий код, напр. IT, HR, FIN"
+
+#: employees/models.py:16 employees/models.py:55 leave/models.py:43
+msgid "description"
+msgstr "описание"
+
+#: employees/models.py:22
+msgid "parent department"
+msgstr "родительский отдел"
+
+#: employees/models.py:29
+msgid "department head"
+msgstr "руководитель отдела"
+
+#: employees/models.py:32 employees/models.py:63
+msgid "active"
+msgstr "активный"
+
+#: employees/models.py:33 employees/models.py:64 employees/models.py:165
+msgid "created at"
+msgstr "создано"
+
+#: employees/models.py:34 employees/models.py:65 employees/models.py:166
+msgid "updated at"
+msgstr "обновлено"
+
+#: employees/models.py:38
+msgid "departments"
+msgstr "отделы"
+
+#: employees/models.py:48
+msgid "title"
+msgstr "название"
+
+#: employees/models.py:57
+msgid "base salary"
+msgstr "базовая зарплата"
+
+#: employees/models.py:60
+msgid "Monthly base salary in UZS"
+msgstr "Ежемесячная базовая зарплата в UZS"
+
+#: employees/models.py:69
+msgid "positions"
+msgstr "должности"
+
+#: employees/models.py:81 employees/templates/employees/dept_detail.html:326
+msgid "Male"
+msgstr "Мужской"
+
+#: employees/models.py:82 employees/templates/employees/dept_detail.html:330
+msgid "Female"
+msgstr "Женский"
+
+#: employees/models.py:86
+msgid "Probation"
+msgstr "Испытательный срок"
+
+#: employees/models.py:88
+msgid "Terminated"
+msgstr "Уволен"
+
+#: employees/models.py:94
+msgid "user account"
+msgstr "аккаунт пользователя"
+
+#: employees/models.py:96
+msgid "employee ID"
+msgstr "ID сотрудника"
+
+#: employees/models.py:105
+msgid "passport series"
+msgstr "серия паспорта"
+
+#: employees/models.py:106
+msgid "passport number"
+msgstr "номер паспорта"
+
+#: employees/models.py:107
+msgid "tax ID (STIR)"
+msgstr "ИНН (СТИР)"
+
+#: employees/models.py:110
+msgid "gender"
+msgstr "пол"
+
+#: employees/models.py:117
+msgid "region (viloyat)"
+msgstr "регион (вилоят)"
+
+#: employees/models.py:118
+msgid "district (tuman)"
+msgstr "район (туман)"
+
+#: employees/models.py:139
+msgid "manager"
+msgstr "менеджер"
+
+#: employees/models.py:142 leave/models.py:180
+msgid "status"
+msgstr "статус"
+
+#: employees/models.py:147
+msgid "hire date"
+msgstr "дата найма"
+
+#: employees/models.py:149
+msgid "termination date"
+msgstr "дата увольнения"
+
+#: employees/models.py:155
+msgid "emergency contact name"
+msgstr "имя экстренного контакта"
+
+#: employees/models.py:160
+msgid "emergency contact phone"
+msgstr "телефон экстренного контакта"
+
+#: employees/models.py:169 employees/templates/employees/dept_list.html:312
+#: leave/models.py:90 leave/models.py:154
+msgid "employee"
+msgid_plural "employees"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/models.py:170 reports/templates/reports/index.html:392
+msgid "employees"
+msgstr "сотрудники"
+
+#: employees/templates/accounts/auth_base.html:209
+msgid "Manage your team with confidence."
+msgstr "Управляйте командой уверенно."
+
+#: employees/templates/accounts/auth_base.html:210
+msgid ""
+"A modern multilingual employee management system designed for the modern "
+"workplace in Uzbekistan."
+msgstr ""
+
+#: employees/templates/accounts/auth_base.html:216
+msgid "Multilingual — Uzbek, Russian, English"
+msgstr "Многоязычный — Узбекский, Русский, Английский"
+
+#: employees/templates/accounts/auth_base.html:220
+msgid "Comprehensive employee tracking"
+msgstr "Комплексный учёт сотрудников"
+
+#: employees/templates/accounts/auth_base.html:224
+msgid "Secure and reliable"
+msgstr "Безопасный и надёжный"
+
+#: employees/templates/accounts/login.html:4
+msgid "Login"
+msgstr "Войти"
+
+#: employees/templates/accounts/login.html:7
+#: employees/templates/employees/home.html:195
+msgid "Welcome back"
+msgstr "С возвращением"
+
+#: employees/templates/accounts/login.html:8
+msgid "Sign in to your account to continue"
+msgstr "Войдите в аккаунт для продолжения"
+
+#: employees/templates/accounts/login.html:44
+#: employees/templates/accounts/register.html:91
+msgid "Sign in"
+msgstr "Войти"
+
+#: employees/templates/accounts/login.html:48
+msgid "Access is provided by your HR department."
+msgstr "Доступ предоставляется HR-отделом."
+
+#: employees/templates/accounts/profile.html:4
+#: employees/templates/accounts/profile.html:5
+#: employees/templates/employees/home.html:337
+#: templates/dashboard_base.html:572
+msgid "My Profile"
+msgstr "Мой профиль"
+
+#: employees/templates/accounts/profile.html:72
+msgid "Administrator"
+msgstr "Администратор"
+
+#: employees/templates/accounts/profile.html:73
+msgid "Staff"
+msgstr "Персонал"
+
+#: employees/templates/accounts/profile.html:77
+#: employees/templates/employees/detail.html:509
+msgid "Joined"
+msgstr "Дата регистрации"
+
+#: employees/templates/accounts/profile.html:78
+msgid "Last login"
+msgstr "Последний вход"
+
+#: employees/templates/accounts/profile.html:85
+msgid "Personal information"
+msgstr "Личная информация"
+
+#: employees/templates/accounts/profile.html:113
+msgid "Work"
+msgstr "Работа"
+
+#: employees/templates/accounts/profile.html:120
+msgid "Position / Job title"
+msgstr "Должность"
+
+#: employees/templates/accounts/profile.html:125
+msgid "Education"
+msgstr "Образование"
+
+#: employees/templates/accounts/profile.html:128
+msgid "University"
+msgstr "Университет"
+
+#: employees/templates/accounts/profile.html:133
+msgid "About me"
+msgstr "О себе"
+
+#: employees/templates/accounts/profile.html:135
+msgid "Bio"
+msgstr "Биография"
+
+#: employees/templates/accounts/profile.html:142
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+#: employees/templates/accounts/register.html:4
+msgid "Register"
+msgstr "Регистрация"
+
+#: employees/templates/accounts/register.html:7
+#: employees/templates/accounts/register.html:86
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+#: employees/templates/accounts/register.html:8
+msgid "Start managing your team today"
+msgstr "Начните управлять командой сегодня"
+
+#: employees/templates/accounts/register.html:70
+msgid "At least 8 characters"
+msgstr "Не менее 8 символов"
+
+#: employees/templates/accounts/register.html:90
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+#: employees/templates/employees/dept_detail.html:266
+#: employees/templates/employees/dept_form.html:218
+msgid "Back to departments"
+msgstr "Назад к отделам"
+
+#: employees/templates/employees/dept_detail.html:277
+#: employees/templates/employees/dept_list.html:287
+#: employees/templates/employees/pos_detail.html:244
+msgid "No description provided."
+msgstr "Описание не предоставлено."
+
+#: employees/templates/employees/dept_detail.html:309
+#: employees/templates/employees/dept_list.html:303
+msgid "Not assigned"
+msgstr "Не назначен"
+
+#: employees/templates/employees/dept_detail.html:342
+#: employees/templates/employees/list.html:4
+#: employees/templates/employees/list.html:5
+#: employees/templates/employees/list.html:237
+#: templates/dashboard_base.html:392
+msgid "Employees"
+msgstr "Сотрудники"
+
+#: employees/templates/employees/dept_detail.html:343
+#: employees/templates/employees/home.html:299
+#: employees/templates/employees/pos_detail.html:279
+msgid "people"
+msgstr "человек"
+
+#: employees/templates/employees/dept_detail.html:357
+msgid "No employees in this department yet."
+msgstr "В этом отделе ещё нет сотрудников."
+
+#: employees/templates/employees/dept_detail.html:366
+#: employees/templates/employees/pos_list.html:4
+#: employees/templates/employees/pos_list.html:5
+#: employees/templates/employees/pos_list.html:221
+#: templates/dashboard_base.html:409
+msgid "Positions"
+msgstr "Должности"
+
+#: employees/templates/employees/dept_detail.html:378
+msgid "No positions defined."
+msgstr "Должности не определены."
+
+#: employees/templates/employees/dept_detail.html:384
+msgid "Status Breakdown"
+msgstr "Разбивка по статусу"
+
+#: employees/templates/employees/dept_detail.html:393
+msgid "No data."
+msgstr "Нет данных."
+
+#: employees/templates/employees/dept_form.html:4
+#: employees/templates/employees/dept_form.html:5
+#: employees/templates/employees/dept_list.html:257
+msgid "Add Department"
+msgstr "Добавить отдел"
+
+#: employees/templates/employees/dept_form.html:222
+msgid "Add new department"
+msgstr "Добавить новый отдел"
+
+#: employees/templates/employees/dept_form.html:223
+msgid "Create a new department in your organization."
+msgstr "Создайте новый отдел в организации."
+
+#: employees/templates/employees/dept_form.html:242
+msgid "Department Info"
+msgstr "Информация об отделе"
+
+#: employees/templates/employees/dept_form.html:298
+msgid "Hierarchy & Leadership"
+msgstr "Иерархия и руководство"
+
+#: employees/templates/employees/dept_form.html:351
+#: employees/templates/employees/emp_edit.html:474
+#: employees/templates/employees/form.html:574
+#: employees/templates/employees/pos_form.html:326
+#: leave/templates/leave/inbox.html:410 leave/templates/leave/inbox.html:422
+#: leave/templates/leave/leave_detail.html:510
+#: leave/templates/leave/leave_detail.html:522
+#: leave/templates/leave/request_leave.html:315
+#: payroll/templates/payroll/period_create.html:84
+#: payroll/templates/payroll/salary_edit.html:118
+#: performance/templates/performance/cycle_create.html:170
+msgid "Cancel"
+msgstr "Отмена"
+
+#: employees/templates/employees/dept_form.html:356
+msgid "Create Department"
+msgstr "Создать отдел"
+
+#: employees/templates/employees/dept_list.html:4
+#: employees/templates/employees/dept_list.html:5
+#: employees/templates/employees/dept_list.html:248
+#: employees/templates/employees/home.html:217
+#: reports/templates/reports/index.html:354 templates/dashboard_base.html:400
+msgid "Departments"
+msgstr "Отделы"
+
+#: employees/templates/employees/dept_list.html:249
+msgid "Explore your organization's structure."
+msgstr "Изучите структуру вашей организации."
+
+#: employees/templates/employees/dept_list.html:265
+msgid "Search by name, code, description..."
+msgstr "Поиск по названию, коду, описанию..."
+
+#: employees/templates/employees/dept_list.html:270
+#, python-format
+msgid "%(counter)s department found"
+msgid_plural "%(counter)s departments found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/dept_list.html:296
+#: employees/templates/employees/dept_list.html:302
+msgid "Head"
+msgstr "Руководитель"
+
+#: employees/templates/employees/dept_list.html:326
+msgid "No departments found"
+msgstr "Отделы не найдены"
+
+#: employees/templates/employees/dept_list.html:327
+msgid "Try a different search term."
+msgstr "Попробуйте другой запрос."
+
+#: employees/templates/employees/detail.html:5
+msgid "Employee Profile"
+msgstr "Профиль сотрудника"
+
+#: employees/templates/employees/detail.html:262
+#: employees/templates/employees/form.html:191
+msgid "Back to all employees"
+msgstr "Назад к списку сотрудников"
+
+#: employees/templates/employees/detail.html:293
+#: payroll/templates/payroll/salary_list.html:153
+msgid "Edit"
+msgstr "Редактировать"
+
+#: employees/templates/employees/detail.html:314
+#: employees/templates/employees/form.html:419
+msgid "Personal Information"
+msgstr "Личная информация"
+
+#: employees/templates/employees/detail.html:325
+#: employees/templates/employees/detail.html:332
+#: employees/templates/employees/detail.html:338
+#: employees/templates/employees/detail.html:345
+#: employees/templates/employees/detail.html:351
+#: employees/templates/employees/detail.html:358
+#: employees/templates/employees/detail.html:442
+#: employees/templates/employees/detail.html:448
+#: employees/templates/employees/detail.html:455
+#: employees/templates/employees/detail.html:474
+#: employees/templates/employees/detail.html:480
+msgid "Not provided"
+msgstr "Не указано"
+
+#: employees/templates/employees/detail.html:349
+msgid "Passport"
+msgstr "Паспорт"
+
+#: employees/templates/employees/detail.html:366
+msgid "Personal information is private"
+msgstr "Личная информация конфиденциальна"
+
+#: employees/templates/employees/detail.html:367
+msgid "Only HR Admins, Managers, and the employee themselves can view this."
+msgstr "Только HR-администраторы, менеджеры и сам сотрудник могут просматривать это."
+
+#: employees/templates/employees/detail.html:400
+msgid "No manager assigned"
+msgstr "Менеджер не назначен"
+
+#: employees/templates/employees/detail.html:420
+msgid "Termination date"
+msgstr "Дата увольнения"
+
+#: employees/templates/employees/detail.html:467
+#: employees/templates/employees/emp_edit.html:452
+#: employees/templates/employees/form.html:545
+msgid "Emergency Contact"
+msgstr "Экстренный контакт"
+
+#: employees/templates/employees/detail.html:497
+#: leave/templates/leave/leave_detail.html:618
+msgid "Quick Facts"
+msgstr "Краткие факты"
+
+#: employees/templates/employees/detail.html:513
+msgid "Direct reports"
+msgstr "Прямые подчинённые"
+
+#: employees/templates/employees/detail.html:527
+msgid "Direct Reports"
+msgstr "Прямые подчинённые"
+
+#: employees/templates/employees/emp_edit.html:4
+#: employees/templates/employees/emp_edit.html:5
+msgid "Edit Employee"
+msgstr "Редактировать сотрудника"
+
+#: employees/templates/employees/emp_edit.html:221
+msgid "Back to profile"
+msgstr "Назад к профилю"
+
+#: employees/templates/employees/emp_edit.html:258
+#: employees/templates/employees/form.html:215
+#: templates/dashboard_base.html:565
+msgid "Account"
+msgstr "Аккаунт"
+
+#: employees/templates/employees/emp_edit.html:259
+msgid "Login credentials and role"
+msgstr "Данные для входа и роль"
+
+#: employees/templates/employees/emp_edit.html:311
+msgid "Job details and reporting"
+msgstr "Должность и подчинённость"
+
+#: employees/templates/employees/emp_edit.html:371
+msgid "Identity documents and demographics"
+msgstr "Документы и демография"
+
+#: employees/templates/employees/emp_edit.html:420
+msgid "Where the employee lives"
+msgstr "Место проживания сотрудника"
+
+#: employees/templates/employees/emp_edit.html:453
+msgid "Who to call in an emergency"
+msgstr "Кому звонить в экстренном случае"
+
+#: employees/templates/employees/emp_edit.html:459
+msgid "Contact name"
+msgstr "Имя контакта"
+
+#: employees/templates/employees/emp_edit.html:464
+msgid "Contact phone"
+msgstr "Телефон контакта"
+
+#: employees/templates/employees/emp_edit.html:482
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+#: employees/templates/employees/form.html:4
+#: employees/templates/employees/form.html:5
+#: employees/templates/employees/list.html:246
+msgid "Add Employee"
+msgstr "Добавить сотрудника"
+
+#: employees/templates/employees/form.html:195
+msgid "Add new employee"
+msgstr "Добавить нового сотрудника"
+
+#: employees/templates/employees/form.html:196
+msgid "Create a new user account and employee profile in one step."
+msgstr "Создайте аккаунт и профиль сотрудника за один шаг."
+
+#: employees/templates/employees/form.html:367
+msgid "— Select position —"
+msgstr "— Выберите должность —"
+
+#: employees/templates/employees/form.html:579
+msgid "Create Employee"
+msgstr "Создать сотрудника"
+
+#: employees/templates/employees/home.html:4
+#: employees/templates/employees/home.html:5 templates/dashboard_base.html:7
+#: templates/dashboard_base.html:380 templates/dashboard_base.html:600
+msgid "Dashboard"
+msgstr "Дашборд"
+
+#: employees/templates/employees/home.html:193
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "С возвращением, %(name)s"
+
+#: employees/templates/employees/home.html:198
+msgid "Here's what's happening with your team today."
+msgstr "Вот что происходит с вашей командой сегодня."
+
+#: employees/templates/employees/home.html:205
+#: employees/templates/employees/pos_detail.html:260
+#: reports/templates/reports/index.html:334
+msgid "Total Employees"
+msgstr "Всего сотрудников"
+
+#: employees/templates/employees/home.html:207
+msgid "Across all departments"
+msgstr "По всем отделам"
+
+#: employees/templates/employees/home.html:213
+#: reports/templates/reports/index.html:341
+msgid "Currently employed"
+msgstr "Сейчас работают"
+
+#: employees/templates/employees/home.html:219
+#: reports/templates/reports/index.html:356
+msgid "Active departments"
+msgstr "Активные отделы"
+
+#: employees/templates/employees/home.html:223
+#: employees/templates/employees/home.html:256
+msgid "Recent Hires"
+msgstr "Новые сотрудники"
+
+#: employees/templates/employees/home.html:225
+msgid "In the last 30 days"
+msgstr "За последние 30 дней"
+
+#: employees/templates/employees/home.html:236
+msgid "Employees by Department"
+msgstr "Сотрудники по отделам"
+
+#: employees/templates/employees/home.html:237
+msgid "Live data"
+msgstr "Данные в реальном времени"
+
+#: employees/templates/employees/home.html:249
+msgid "No departments yet."
+msgstr "Отделов пока нет."
+
+#: employees/templates/employees/home.html:257
+msgid "Latest 5"
+msgstr "Последние 5"
+
+#: employees/templates/employees/home.html:271
+msgid "No recent hires."
+msgstr "Новых сотрудников нет."
+
+#: employees/templates/employees/home.html:278
+msgid "Employee Status Breakdown"
+msgstr "Разбивка сотрудников по статусу"
+
+#: employees/templates/employees/home.html:287
+msgid "No data yet."
+msgstr "Данных пока нет."
+
+#: employees/templates/employees/home.html:298
+msgid "My Team"
+msgstr "Моя команда"
+
+#: employees/templates/employees/home.html:313
+msgid "You don't have any direct reports yet."
+msgstr "У вас пока нет прямых подчинённых."
+
+#: employees/templates/employees/home.html:319
+msgid "Department Overview"
+msgstr "Обзор отдела"
+
+#: employees/templates/employees/home.html:326
+#: employees/templates/employees/home.html:354
+msgid "Hire Date"
+msgstr "Дата найма"
+
+#: employees/templates/employees/home.html:369
+msgid "Your employee profile hasn't been set up yet. Please contact HR."
+msgstr "Ваш профиль сотрудника ещё не настроен. Обратитесь в HR."
+
+#: employees/templates/employees/list.html:238
+msgid "Browse, search and manage your team."
+msgstr "Просмотр, поиск и управление командой."
+
+#: employees/templates/employees/list.html:254
+msgid "Search by name, email, ID, PINFL..."
+msgstr "Поиск по имени, email, ID, ПИНФЛ..."
+
+#: employees/templates/employees/list.html:257
+#: employees/templates/employees/pos_list.html:241
+#: leave/templates/leave/all_leave.html:353
+#: reports/templates/reports/index.html:291
+msgid "All departments"
+msgstr "Все отделы"
+
+#: employees/templates/employees/list.html:266
+#: leave/templates/leave/all_leave.html:333
+msgid "All statuses"
+msgstr "Все статусы"
+
+#: employees/templates/employees/list.html:275
+msgid "All genders"
+msgstr "Все полы"
+
+#: employees/templates/employees/list.html:284
+msgid "ID (A→Z)"
+msgstr "ID (А→Я)"
+
+#: employees/templates/employees/list.html:285
+msgid "ID (Z→A)"
+msgstr "ID (Я→А)"
+
+#: employees/templates/employees/list.html:286
+msgid "Name (A→Z)"
+msgstr "Имя (А→Я)"
+
+#: employees/templates/employees/list.html:287
+msgid "Name (Z→A)"
+msgstr "Имя (Я→А)"
+
+#: employees/templates/employees/list.html:288
+msgid "Oldest first"
+msgstr "Сначала старые"
+
+#: employees/templates/employees/list.html:289
+msgid "Newest first"
+msgstr "Сначала новые"
+
+#: employees/templates/employees/list.html:297
+#, python-format
+msgid "%(counter)s employee found"
+msgid_plural "%(counter)s employees found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/list.html:320
+msgid "Hired"
+msgstr "Принят на работу"
+
+#: employees/templates/employees/list.html:336
+#: employees/templates/employees/list.html:338
+msgid "Previous"
+msgstr "Предыдущий"
+
+#: employees/templates/employees/list.html:350
+#: employees/templates/employees/list.html:352
+msgid "Next"
+msgstr "Следующий"
+
+#: employees/templates/employees/list.html:360
+msgid "No employees found"
+msgstr "Сотрудники не найдены"
+
+#: employees/templates/employees/list.html:361
+msgid "Try adjusting your filters or search query."
+msgstr "Попробуйте изменить фильтры или запрос."
+
+#: employees/templates/employees/pos_detail.html:230
+#: employees/templates/employees/pos_form.html:223
+msgid "Back to positions"
+msgstr "Назад к должностям"
+
+#: employees/templates/employees/pos_detail.html:249
+msgid "Base salary"
+msgstr "Базовая зарплата"
+
+#: employees/templates/employees/pos_detail.html:270
+msgid "Inactive"
+msgstr "Неактивный"
+
+#: employees/templates/employees/pos_detail.html:278
+msgid "People in this Position"
+msgstr "Сотрудники на этой должности"
+
+#: employees/templates/employees/pos_detail.html:297
+msgid "No employees in this position yet."
+msgstr "На этой должности пока нет сотрудников."
+
+#: employees/templates/employees/pos_form.html:4
+#: employees/templates/employees/pos_form.html:5
+#: employees/templates/employees/pos_list.html:230
+msgid "Add Position"
+msgstr "Добавить должность"
+
+#: employees/templates/employees/pos_form.html:227
+msgid "Add new position"
+msgstr "Добавить новую должность"
+
+#: employees/templates/employees/pos_form.html:228
+msgid "Define a new job role within a department."
+msgstr "Создайте новую должность в отделе."
+
+#: employees/templates/employees/pos_form.html:245
+msgid "Position Info"
+msgstr "Информация о должности"
+
+#: employees/templates/employees/pos_form.html:331
+msgid "Create Position"
+msgstr "Создать должность"
+
+#: employees/templates/employees/pos_list.html:222
+msgid "Job roles defined across your organization."
+msgstr "Должности, определённые в организации."
+
+#: employees/templates/employees/pos_list.html:238
+msgid "Search by title, description..."
+msgstr "Поиск по названию, описанию..."
+
+#: employees/templates/employees/pos_list.html:253
+#, python-format
+msgid "%(counter)s position found"
+msgid_plural "%(counter)s positions found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/pos_list.html:264
+#, python-format
+msgid "%(counter)s position"
+msgid_plural "%(counter)s positions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/pos_list.html:277
+#, python-format
+msgid "%(counter)s employee"
+msgid_plural "%(counter)s employees"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/pos_list.html:292
+msgid "No positions found"
+msgstr "Должности не найдены"
+
+#: employees/templates/employees/pos_list.html:293
+msgid "Try adjusting your search or filter."
+msgstr "Попробуйте изменить поиск или фильтр."
+
+#: employees/views.py:192
+msgid "You don't have permission to view this profile."
+msgstr "У вас нет прав для просмотра этого профиля."
+
+#: employees/views.py:241
+#, python-brace-format
+msgid "Employee {name} ({eid}) created successfully."
+msgstr "Сотрудник {name} ({eid}) успешно создан."
+
+#: employees/views.py:282
+#, python-brace-format
+msgid "Employee {name} updated successfully."
+msgstr "Сотрудник {name} успешно обновлён."
+
+#: employees/views.py:421
+#, python-brace-format
+msgid "Department \"{name}\" ({code}) created successfully."
+msgstr ""
+
+#: employees/views.py:521
+#, python-brace-format
+msgid "Position \"{title}\" created successfully."
+msgstr ""
+
+#: leave/forms.py:18 leave/models.py:65
+msgid "Leave type"
+msgstr "Тип отпуска"
+
+#: leave/forms.py:20 leave/templates/leave/request_leave.html:247
+msgid "— Select leave type —"
+msgstr "— Выберите тип отпуска —"
+
+#: leave/forms.py:23
+msgid "Start date"
+msgstr "Дата начала"
+
+#: leave/forms.py:27
+msgid "End date"
+msgstr "Дата окончания"
+
+#: leave/forms.py:31 leave/templates/leave/inbox.html:382
+#: leave/templates/leave/leave_detail.html:533
+msgid "Reason"
+msgstr "Причина"
+
+#: leave/forms.py:34 leave/templates/leave/request_leave.html:306
+msgid "Briefly explain why you need this leave..."
+msgstr "Кратко объясните причину отпуска..."
+
+#: leave/forms.py:36
+msgid "Your manager will see this when reviewing the request."
+msgstr "Менеджер увидит это при рассмотрении заявки."
+
+#: leave/forms.py:51
+msgid "Start date cannot be in the past."
+msgstr "Дата начала не может быть в прошлом."
+
+#: leave/forms.py:66 leave/models.py:240
+msgid "End date cannot be earlier than start date."
+msgstr "Дата окончания не может быть раньше даты начала."
+
+#: leave/forms.py:85
+msgid "The selected range contains no weekdays."
+msgstr "Выбранный диапазон не содержит рабочих дней."
+
+#: leave/forms.py:100
+#, python-format
+msgid ""
+"You only have %(remaining)s day(s) of %(name)s remaining; you requested "
+"%(req)s."
+msgstr ""
+
+#: leave/forms.py:119
+msgid ""
+"You already have a pending or approved leave request that overlaps with "
+"these dates."
+msgstr ""
+
+#: leave/models.py:41
+msgid "Short code like ANNUAL, SICK, UNPAID."
+msgstr "Короткий код, напр. ANNUAL, SICK, UNPAID."
+
+#: leave/models.py:46
+msgid "default days per year"
+msgstr "дней по умолчанию в год"
+
+#: leave/models.py:48
+msgid "0 means no fixed allowance (unlimited / unpaid)."
+msgstr "0 означает отсутствие лимита."
+
+#: leave/models.py:50
+msgid "is paid"
+msgstr "оплачиваемый"
+
+#: leave/models.py:51
+msgid "requires approval"
+msgstr "требует одобрения"
+
+#: leave/models.py:55
+msgid "color"
+msgstr "цвет"
+
+#: leave/models.py:58
+msgid "Hex color, e.g. #4F46E5"
+msgstr "Цвет в hex, напр. #4F46E5"
+
+#: leave/models.py:61
+msgid "is active"
+msgstr "активный"
+
+#: leave/models.py:66
+msgid "Leave types"
+msgstr "Типы отпусков"
+
+#: leave/models.py:96 leave/models.py:160
+msgid "leave type"
+msgstr "тип отпуска"
+
+#: leave/models.py:98
+msgid "year"
+msgstr "год"
+
+#: leave/models.py:101 leave/models.py:166
+msgid "total days"
+msgstr "всего дней"
+
+#: leave/models.py:107
+msgid "used days"
+msgstr "использовано дней"
+
+#: leave/models.py:117
+msgid "Leave balance"
+msgstr ""
+
+#: leave/models.py:118
+msgid "Leave balances"
+msgstr "Остатки отпусков"
+
+#: leave/models.py:144 leave/templates/leave/all_leave.html:309
+#: leave/templates/leave/my_leave.html:375
+#: leave/templates/leave/my_leave.html:395
+#: performance/templates/performance/cycle_list.html:195
+#: reports/templates/reports/index.html:420 reports/views.py:224
+msgid "Pending"
+msgstr "На рассмотрении"
+
+#: leave/models.py:145 leave/templates/leave/all_leave.html:313
+#: leave/templates/leave/leave_detail.html:597 reports/views.py:225
+msgid "Approved"
+msgstr "Одобрено"
+
+#: leave/models.py:146 leave/templates/leave/all_leave.html:317
+#: leave/templates/leave/leave_detail.html:598 reports/views.py:226
+msgid "Rejected"
+msgstr "Отклонено"
+
+#: leave/models.py:147 leave/templates/leave/leave_detail.html:599
+#: reports/views.py:227
+msgid "Cancelled"
+msgstr "Отменено"
+
+#: leave/models.py:163
+msgid "start date"
+msgstr "дата начала"
+
+#: leave/models.py:164
+msgid "end date"
+msgstr "дата окончания"
+
+#: leave/models.py:170
+msgid "Auto-calculated from start and end date."
+msgstr "Рассчитывается автоматически."
+
+#: leave/models.py:174
+msgid "reason"
+msgstr "причина"
+
+#: leave/models.py:175
+msgid "Why are you requesting this leave?"
+msgstr "Почему вы запрашиваете этот отпуск?"
+
+#: leave/models.py:191
+msgid "approver"
+msgstr "согласующий"
+
+#: leave/models.py:192
+msgid "The user who made the decision (Manager or HR)."
+msgstr "Пользователь, принявший решение."
+
+#: leave/models.py:195
+msgid "decision comment"
+msgstr "комментарий к решению"
+
+#: leave/models.py:197
+msgid "Optional message from the approver."
+msgstr "Необязательное сообщение от согласующего."
+
+#: leave/models.py:199
+msgid "decided at"
+msgstr "решено в"
+
+#: leave/models.py:206
+msgid "Leave request"
+msgstr "Заявка на отпуск"
+
+#: leave/models.py:207
+msgid "Leave requests"
+msgstr "Заявки на отпуск"
+
+#: leave/templates/leave/all_leave.html:4
+#: leave/templates/leave/all_leave.html:5 templates/dashboard_base.html:485
+msgid "All Leave"
+msgstr "Все отпуска"
+
+#: leave/templates/leave/all_leave.html:298
+msgid "All Leave Requests"
+msgstr "Все заявки на отпуск"
+
+#: leave/templates/leave/all_leave.html:299
+msgid "Organization-wide view of every leave request, with filters."
+msgstr "Все заявки на отпуск по организации с фильтрами."
+
+#: leave/templates/leave/all_leave.html:327
+msgid "Name, employee ID, reason..."
+msgstr "Имя, ID сотрудника, причина..."
+
+#: leave/templates/leave/all_leave.html:341
+#: leave/templates/leave/all_leave.html:389
+msgid "Leave Type"
+msgstr "Тип отпуска"
+
+#: leave/templates/leave/all_leave.html:343
+msgid "All types"
+msgstr "Все типы"
+
+#: leave/templates/leave/all_leave.html:362
+msgid "From date"
+msgstr "С даты"
+
+#: leave/templates/leave/all_leave.html:366
+msgid "To date"
+msgstr "По дату"
+
+#: leave/templates/leave/all_leave.html:372
+msgid "Reset"
+msgstr "Сбросить"
+
+#: leave/templates/leave/all_leave.html:373
+msgid "Apply Filters"
+msgstr "Применить фильтры"
+
+#: leave/templates/leave/all_leave.html:378
+#, python-format
+msgid "%(counter)s request found"
+msgid_plural "%(counter)s requests found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: leave/templates/leave/all_leave.html:390
+msgid "Dates"
+msgstr "Даты"
+
+#: leave/templates/leave/all_leave.html:391
+#: leave/templates/leave/inbox.html:371
+#: leave/templates/leave/leave_detail.html:635
+msgid "Days"
+msgstr "Дней"
+
+#: leave/templates/leave/all_leave.html:393
+msgid "Decided by"
+msgstr "Решено"
+
+#: leave/templates/leave/all_leave.html:394
+#: leave/templates/leave/inbox.html:375
+#: leave/templates/leave/leave_detail.html:639
+msgid "Submitted"
+msgstr "Подано"
+
+#: leave/templates/leave/all_leave.html:436
+msgid "No requests match these filters"
+msgstr "Нет заявок по этим фильтрам"
+
+#: leave/templates/leave/all_leave.html:437
+msgid "Try clearing the filters or adjusting the date range."
+msgstr "Попробуйте сбросить фильтры или изменить диапазон дат."
+
+#: leave/templates/leave/inbox.html:4 leave/templates/leave/inbox.html:5
+#: leave/templates/leave/inbox.html:316
+msgid "Approval Inbox"
+msgstr "Входящие на согласование"
+
+#: leave/templates/leave/inbox.html:320
+msgid "pending"
+msgstr "на рассмотрении"
+
+#: leave/templates/leave/inbox.html:326
+msgid "All pending leave requests across the organization."
+msgstr "Все ожидающие заявки на отпуск по организации."
+
+#: leave/templates/leave/inbox.html:328
+msgid "Leave requests from your direct reports waiting for your decision."
+msgstr "Заявки от ваших подчинённых, ожидающие решения."
+
+#: leave/templates/leave/inbox.html:353
+msgid "View details"
+msgstr "Подробнее"
+
+#: leave/templates/leave/inbox.html:363
+#: leave/templates/leave/leave_detail.html:466
+msgid "Start"
+msgstr "Начало"
+
+#: leave/templates/leave/inbox.html:367
+#: leave/templates/leave/leave_detail.html:471
+msgid "End"
+msgstr "Конец"
+
+#: leave/templates/leave/inbox.html:392
+#: leave/templates/leave/leave_detail.html:492
+msgid "Approve"
+msgstr ""
+
+#: leave/templates/leave/inbox.html:399
+#: leave/templates/leave/leave_detail.html:499
+msgid "Reject"
+msgstr ""
+
+#: leave/templates/leave/inbox.html:406
+#: leave/templates/leave/leave_detail.html:506
+msgid "Approve this request"
+msgstr "Одобрить эту заявку"
+
+#: leave/templates/leave/inbox.html:408
+#: leave/templates/leave/leave_detail.html:508
+msgid "Optional comment for the employee..."
+msgstr "Необязательный комментарий для сотрудника..."
+
+#: leave/templates/leave/inbox.html:411
+#: leave/templates/leave/leave_detail.html:511
+msgid "Confirm Approve"
+msgstr "Подтвердить одобрение"
+
+#: leave/templates/leave/inbox.html:418
+#: leave/templates/leave/leave_detail.html:518
+msgid "Reject this request"
+msgstr "Отклонить эту заявку"
+
+#: leave/templates/leave/inbox.html:420
+#: leave/templates/leave/leave_detail.html:520
+msgid "Tell the employee why (recommended)..."
+msgstr "Укажите причину отклонения (рекомендуется)..."
+
+#: leave/templates/leave/inbox.html:423
+#: leave/templates/leave/leave_detail.html:523
+msgid "Confirm Reject"
+msgstr "Подтвердить отклонение"
+
+#: leave/templates/leave/inbox.html:432
+msgid "All clear!"
+msgstr "Всё чисто!"
+
+#: leave/templates/leave/inbox.html:433
+msgid "No pending leave requests waiting for your decision."
+msgstr "Нет заявок на отпуск, ожидающих вашего решения."
+
+#: leave/templates/leave/leave_detail.html:4
+#: leave/templates/leave/leave_detail.html:5
+msgid "Leave Request"
+msgstr "Заявка на отпуск"
+
+#: leave/templates/leave/leave_detail.html:436
+#: payroll/templates/payroll/payslip_detail.html:82
+#: performance/templates/performance/review_detail.html:401
+msgid "Back"
+msgstr "Назад"
+
+#: leave/templates/leave/leave_detail.html:476
+msgid "Working days"
+msgstr "Рабочие дни"
+
+#: leave/templates/leave/leave_detail.html:477
+#: leave/templates/leave/my_leave.html:393
+#: leave/templates/leave/my_leave.html:436
+#: reports/templates/reports/index.html:461
+msgid "days"
+msgstr "дней"
+
+#: leave/templates/leave/leave_detail.html:484
+msgid "Decision required"
+msgstr "Требуется решение"
+
+#: leave/templates/leave/leave_detail.html:485
+msgid "This request is waiting for your approval or rejection."
+msgstr "Эта заявка ожидает вашего одобрения или отклонения."
+
+#: leave/templates/leave/leave_detail.html:535
+msgid "No reason provided."
+msgstr "Причина не указана."
+
+#: leave/templates/leave/leave_detail.html:541
+msgid "Timeline"
+msgstr "Хронология"
+
+#: leave/templates/leave/leave_detail.html:551
+msgid "Request submitted"
+msgstr "Заявка подана"
+
+#: leave/templates/leave/leave_detail.html:554
+#: leave/templates/leave/leave_detail.html:604
+#: leave/templates/leave/my_leave.html:429
+#: performance/templates/performance/review_detail.html:696
+msgid "by"
+msgstr "от"
+
+#: leave/templates/leave/leave_detail.html:568
+#: reports/templates/reports/index.html:422
+msgid "Awaiting decision"
+msgstr "Ожидает решения"
+
+#: leave/templates/leave/leave_detail.html:571
+msgid "From manager"
+msgstr "От менеджера"
+
+#: leave/templates/leave/leave_detail.html:573
+msgid "From HR"
+msgstr "От HR"
+
+#: leave/templates/leave/leave_detail.html:621
+msgid "Request ID"
+msgstr "ID заявки"
+
+#: leave/templates/leave/leave_detail.html:625
+#: payroll/templates/payroll/period_detail.html:230
+msgid "Type"
+msgstr "Тип"
+
+#: leave/templates/leave/leave_detail.html:629
+msgid "Paid?"
+msgstr "Оплачиваемый?"
+
+#: leave/templates/leave/leave_detail.html:631
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:870
+msgid "Yes"
+msgstr "Да"
+
+#: leave/templates/leave/leave_detail.html:631
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:871
+msgid "No"
+msgstr "Нет"
+
+#: leave/templates/leave/leave_detail.html:644
+msgid "Decided"
+msgstr "Решено"
+
+#: leave/templates/leave/leave_detail.html:652
+msgid "Direct Manager"
+msgstr "Прямой менеджер"
+
+#: leave/templates/leave/my_leave.html:4 leave/templates/leave/my_leave.html:5
+#: leave/templates/leave/my_leave.html:287 templates/dashboard_base.html:460
+msgid "My Leave"
+msgstr "Мои отпуска"
+
+#: leave/templates/leave/my_leave.html:288
+msgid "Track your balance and request time off."
+msgstr "Следите за остатком и запрашивайте отпуск."
+
+#: leave/templates/leave/my_leave.html:296
+#: leave/templates/leave/request_leave.html:4
+#: leave/templates/leave/request_leave.html:5
+msgid "Request Leave"
+msgstr ""
+
+#: leave/templates/leave/my_leave.html:303
+msgid ""
+"\n"
+"    Your account is not linked to an Employee profile yet, so leave balances "
+"aren't available.\n"
+"    Please ask HR to create an Employee record for you.\n"
+"    "
+msgstr ""
+
+#: leave/templates/leave/my_leave.html:311
+msgid "Balances"
+msgstr "Остатки"
+
+#: leave/templates/leave/my_leave.html:312
+msgid "as of today"
+msgstr "на сегодня"
+
+#: leave/templates/leave/my_leave.html:322 payroll/models.py:109
+msgid "Paid"
+msgstr "Оплачиваемый"
+
+#: leave/templates/leave/my_leave.html:322
+msgid "Unpaid"
+msgstr "Неоплачиваемый"
+
+#: leave/templates/leave/my_leave.html:337
+msgid "LEFT"
+msgstr "ОСТАЛОСЬ"
+
+#: leave/templates/leave/my_leave.html:342
+msgid "Remaining"
+msgstr "Осталось"
+
+#: leave/templates/leave/my_leave.html:346
+msgid "Used"
+msgstr "Использовано"
+
+#: leave/templates/leave/my_leave.html:358
+msgid "No fixed allowance"
+msgstr "Без фиксированного лимита"
+
+#: leave/templates/leave/my_leave.html:359
+msgid "Subject to approval"
+msgstr "Требует одобрения"
+
+#: leave/templates/leave/my_leave.html:369
+msgid "No leave balances set up yet."
+msgstr "Остатки отпусков ещё не настроены."
+
+#: leave/templates/leave/my_leave.html:376
+msgid "awaiting decision"
+msgstr "ожидает решения"
+
+#: leave/templates/leave/my_leave.html:397
+msgid "Are you sure you want to cancel this request?"
+msgstr "Вы уверены, что хотите отменить эту заявку?"
+
+#: leave/templates/leave/my_leave.html:400
+msgid "Cancel request"
+msgstr "Отменить заявку"
+
+#: leave/templates/leave/my_leave.html:411
+msgid "No pending requests."
+msgstr "Нет заявок на рассмотрении."
+
+#: leave/templates/leave/my_leave.html:417
+msgid "History"
+msgstr "История"
+
+#: leave/templates/leave/my_leave.html:418
+msgid "past requests"
+msgstr "прошлые заявки"
+
+#: leave/templates/leave/my_leave.html:443
+msgid "No past requests yet."
+msgstr "Прошлых заявок пока нет."
+
+#: leave/templates/leave/request_leave.html:211
+msgid "Back to My Leave"
+msgstr "Назад к моим отпускам"
+
+#: leave/templates/leave/request_leave.html:215
+msgid "Request Time Off"
+msgstr "Запросить отпуск"
+
+#: leave/templates/leave/request_leave.html:216
+msgid "Fill in the details and your manager will review your request."
+msgstr "Заполните детали, и менеджер рассмотрит вашу заявку."
+
+#: leave/templates/leave/request_leave.html:235
+msgid "Leave Details"
+msgstr "Детали отпуска"
+
+#: leave/templates/leave/request_leave.html:251
+msgid "days/year"
+msgstr "дней/год"
+
+#: leave/templates/leave/request_leave.html:294
+msgid "weekdays requested"
+msgstr "рабочих дней запрошено"
+
+#: leave/templates/leave/request_leave.html:321
+msgid "Submit Request"
+msgstr "Отправить заявку"
+
+#: leave/views.py:111
+#, python-format
+msgid "New leave request from %(name)s"
+msgstr "Новая заявка на отпуск от %(name)s"
+
+#: leave/views.py:114 leave/views.py:349
+#, python-format
+msgid "%(type)s · %(start)s → %(end)s · %(days)s day(s)"
+msgstr "%(type)s · %(start)s → %(end)s · %(days)s дн."
+
+#: leave/views.py:140
+#, python-brace-format
+msgid ""
+"Leave request submitted ({days} day(s)). Your manager will review it soon."
+msgstr ""
+
+#: leave/views.py:176
+msgid "You can't cancel this request."
+msgstr "Вы не можете отменить эту заявку."
+
+#: leave/views.py:190
+#, python-format
+msgid "%(name)s cancelled their leave request"
+msgstr "%(name)s отменил заявку на отпуск"
+
+#: leave/views.py:193 leave/views.py:396
+#, python-format
+msgid "%(type)s · %(start)s → %(end)s"
+msgstr "%(type)s · %(start)s → %(end)s"
+
+#: leave/views.py:202
+msgid "Leave request cancelled."
+msgstr "Заявка на отпуск отменена."
+
+#: leave/views.py:236
+msgid "You don't have permission to view this request."
+msgstr "У вас нет прав для просмотра этой заявки."
+
+#: leave/views.py:307
+msgid "You're not allowed to approve this request."
+msgstr "Вы не можете одобрить эту заявку."
+
+#: leave/views.py:321
+#, python-format
+msgid ""
+"Can't approve: %(name)s only has %(rem)s day(s) of %(type)s remaining "
+"(request is %(req)s day(s))."
+msgstr ""
+
+#: leave/views.py:348
+msgid "Your leave request was approved"
+msgstr "Ваша заявка на отпуск одобрена"
+
+#: leave/views.py:361
+#, python-brace-format
+msgid "Approved leave request for {name} ({days} day(s))."
+msgstr "Заявка на отпуск для {name} ({days} дн.) одобрена."
+
+#: leave/views.py:380
+msgid "You're not allowed to reject this request."
+msgstr "Вы не можете отклонить эту заявку."
+
+#: leave/views.py:395
+msgid "Your leave request was rejected"
+msgstr "Ваша заявка на отпуск отклонена"
+
+#: leave/views.py:407
+#, python-brace-format
+msgid "Rejected leave request for {name}."
+msgstr "Заявка на отпуск для {name} отклонена."
+
+#: notifications/models.py:25
+msgid "Info"
+msgstr "Информация"
+
+#: notifications/models.py:26
+msgid "Success"
+msgstr "Успех"
+
+#: notifications/models.py:27
+msgid "Warning"
+msgstr "Предупреждение"
+
+#: notifications/models.py:28
+msgid "Error"
+msgstr "Ошибка"
+
+#: notifications/models.py:34
+msgid "Recipient"
+msgstr "Получатель"
+
+#: notifications/models.py:40 payroll/models.py:260
+msgid "Kind"
+msgstr "Тип"
+
+#: notifications/models.py:48
+msgid "Message"
+msgstr "Сообщение"
+
+#: notifications/models.py:53
+msgid "Link"
+msgstr "Ссылка"
+
+#: notifications/models.py:54
+msgid "Optional URL to navigate to when clicked"
+msgstr "Необязательный URL при нажатии"
+
+#: notifications/models.py:59
+msgid "Read at"
+msgstr "Прочитано в"
+
+#: notifications/models.py:68
+msgid "Notification"
+msgstr "Уведомление"
+
+#: notifications/models.py:69 notifications/templates/notifications/list.html:4
+#: notifications/templates/notifications/list.html:5
+#: notifications/templates/notifications/list.html:139
+#: templates/dashboard_base.html:606 templates/dashboard_base.html:618
+msgid "Notifications"
+msgstr "Уведомления"
+
+#: notifications/templates/notifications/list.html:140
+msgid "Updates about your leave, your team, and the organization."
+msgstr "Обновления об отпуске, команде и организации."
+
+#: notifications/templates/notifications/list.html:147
+msgid "All caught up!"
+msgstr "Всё прочитано!"
+
+#: notifications/templates/notifications/list.html:148
+msgid "You have no notifications yet."
+msgstr "У вас пока нет уведомлений."
+
+#: notifications/templates/notifications/list.html:154
+msgid "Just read"
+msgstr "Только что прочитано"
+
+#: notifications/templates/notifications/list.html:155
+#: notifications/templates/notifications/list.html:202
+msgid "notifications"
+msgstr "уведомления"
+
+#: notifications/templates/notifications/list.html:191
+#: notifications/templates/notifications/list.html:238
+#: templates/dashboard_base.html:637
+msgid "ago"
+msgstr "назад"
+
+#: notifications/templates/notifications/list.html:201
+msgid "Earlier"
+msgstr "Ранее"
+
+#: payroll/models.py:38 payroll/templates/payroll/salary_edit.html:88
+msgid "Fixed monthly salary"
+msgstr "Фиксированная месячная зарплата"
+
+#: payroll/models.py:39 payroll/models.py:67
+#: payroll/templates/payroll/payslip_detail.html:147
+#: payroll/templates/payroll/salary_edit.html:89
+msgid "Hourly rate"
+msgstr "Почасовая ставка"
+
+#: payroll/models.py:52 payroll/templates/payroll/payslip_detail.html:138
+msgid "Pay type"
+msgstr "Тип оплаты"
+
+#: payroll/models.py:59 payroll/views.py:256
+msgid "Monthly salary"
+msgstr "Месячная зарплата"
+
+#: payroll/models.py:60
+msgid "Used when pay type is Fixed."
+msgstr "Используется при фиксированном типе оплаты."
+
+#: payroll/models.py:68
+msgid "Used when pay type is Hourly."
+msgstr "Используется при почасовом типе оплаты."
+
+#: payroll/models.py:73
+msgid "Effective from"
+msgstr "Действует с"
+
+#: payroll/models.py:80
+msgid "Salary Profile"
+msgstr "Профиль зарплаты"
+
+#: payroll/models.py:81 payroll/templates/payroll/period_list.html:90
+#: payroll/templates/payroll/salary_list.html:96
+msgid "Salary Profiles"
+msgstr "Профили зарплат"
+
+#: payroll/models.py:107 performance/models.py:34 performance/models.py:100
+#: performance/templates/performance/cycle_detail.html:300
+msgid "Draft"
+msgstr "Черновик"
+
+#: payroll/models.py:108
+msgid "Processed"
+msgstr "Обработано"
+
+#: payroll/models.py:114 payroll/templates/payroll/period_create.html:69
+msgid "e.g. May 2026"
+msgstr "напр. Май 2026"
+
+#: payroll/models.py:118 payroll/templates/payroll/period_create.html:73
+msgid "Month"
+msgstr "Месяц"
+
+#: payroll/models.py:119
+msgid "Use the first day of the month, e.g. 2026-05-01"
+msgstr "Укажите первый день месяца, напр. 2026-05-01"
+
+#: payroll/models.py:143
+msgid "Payroll Period"
+msgstr "Период расчёта зарплаты"
+
+#: payroll/models.py:144
+msgid "Payroll Periods"
+msgstr "Периоды расчёта зарплаты"
+
+#: payroll/models.py:179 payroll/templates/payroll/my_payslips.html:49
+#: performance/templates/performance/my_reviews.html:100
+msgid "Period"
+msgstr "Период"
+
+#: payroll/models.py:198
+msgid "Base rate"
+msgstr "Базовая ставка"
+
+#: payroll/models.py:199
+msgid "Monthly salary or hourly rate at time of processing."
+msgstr "Месячная зарплата или почасовая ставка на момент обработки."
+
+#: payroll/models.py:205 payroll/templates/payroll/payslip_detail.html:123
+msgid "Gross pay"
+msgstr "Зарплата брутто"
+
+#: payroll/models.py:210 payroll/templates/payroll/payslip_detail.html:127
+msgid "Total deductions"
+msgstr "Всего удержаний"
+
+#: payroll/models.py:215 payroll/templates/payroll/payslip_detail.html:131
+msgid "Net pay"
+msgstr "Чистая зарплата"
+
+#: payroll/models.py:231 payroll/models.py:255
+#: payroll/templates/payroll/payslip_detail.html:4
+#: payroll/templates/payroll/payslip_detail.html:5
+msgid "Payslip"
+msgstr "Расчётный листок"
+
+#: payroll/models.py:232 payroll/templates/payroll/period_detail.html:188
+#: payroll/templates/payroll/period_detail.html:207
+#: payroll/templates/payroll/period_list.html:108
+msgid "Payslips"
+msgstr "Расчётные листки"
+
+#: payroll/models.py:248
+msgid "Earning"
+msgstr "Начисление"
+
+#: payroll/models.py:249
+msgid "Deduction"
+msgstr "Удержание"
+
+#: payroll/models.py:262
+msgid "Label"
+msgstr "Метка"
+
+#: payroll/models.py:266
+msgid "Amount"
+msgstr "Сумма"
+
+#: payroll/models.py:272
+msgid "Payslip Item"
+msgstr "Элемент расчётного листка"
+
+#: payroll/models.py:273
+msgid "Payslip Items"
+msgstr "Элементы расчётного листка"
+
+#: payroll/templates/payroll/my_payslips.html:4
+#: payroll/templates/payroll/my_payslips.html:5
+#: payroll/templates/payroll/my_payslips.html:40
+#: templates/dashboard_base.html:537
+msgid "My Payslips"
+msgstr "Мои расчётные листки"
+
+#: payroll/templates/payroll/my_payslips.html:41
+msgid "Your payslip history. Only paid periods appear here."
+msgstr "История расчётных листков. Отображаются только оплаченные периоды."
+
+#: payroll/templates/payroll/my_payslips.html:50
+#: payroll/templates/payroll/period_detail.html:231
+msgid "Gross"
+msgstr "Брутто"
+
+#: payroll/templates/payroll/my_payslips.html:51
+#: payroll/templates/payroll/period_detail.html:232
+msgid "Tax"
+msgstr "Налог"
+
+#: payroll/templates/payroll/my_payslips.html:52
+#: payroll/templates/payroll/period_detail.html:233
+msgid "Net"
+msgstr "Нетто"
+
+#: payroll/templates/payroll/my_payslips.html:73
+msgid "No payslips yet"
+msgstr "Расчётных листков пока нет"
+
+#: payroll/templates/payroll/my_payslips.html:74
+msgid ""
+"Your payslips will appear here once payroll is processed and marked as paid."
+msgstr ""
+
+#: payroll/templates/payroll/payslip_detail.html:95
+msgid "Pay Period"
+msgstr "Платёжный период"
+
+#: payroll/templates/payroll/payslip_detail.html:101
+msgid "Earnings"
+msgstr "Начисления"
+
+#: payroll/templates/payroll/payslip_detail.html:108
+msgid "No earnings"
+msgstr "Нет начислений"
+
+#: payroll/templates/payroll/payslip_detail.html:111
+msgid "Deductions"
+msgstr "Вычеты"
+
+#: payroll/templates/payroll/payslip_detail.html:118
+msgid "No deductions"
+msgstr "Нет удержаний"
+
+#: payroll/templates/payroll/period_create.html:4
+#: payroll/templates/payroll/period_create.html:5
+#: payroll/templates/payroll/period_list.html:84
+msgid "New Payroll Run"
+msgstr "Новый расчёт зарплаты"
+
+#: payroll/templates/payroll/period_create.html:51
+#: payroll/templates/payroll/period_detail.html:127
+msgid "Back to payroll runs"
+msgstr "Назад к расчётам"
+
+#: payroll/templates/payroll/period_create.html:61
+msgid "Create Payroll Run"
+msgstr "Создать расчёт зарплаты"
+
+#: payroll/templates/payroll/period_create.html:62
+msgid ""
+"A payroll run covers one month. After creating it, you process it to "
+"generate payslips for all employees."
+msgstr ""
+
+#: payroll/templates/payroll/period_create.html:75
+msgid ""
+"Pick any day in the month being paid. Hourly pay is summed from attendance "
+"across that whole month."
+msgstr ""
+
+#: payroll/templates/payroll/period_create.html:80
+msgid "Optional notes..."
+msgstr "Необязательные заметки..."
+
+#: payroll/templates/payroll/period_create.html:85
+msgid "Create Run"
+msgstr "Создать расчёт"
+
+#: payroll/templates/payroll/period_detail.html:5
+#: payroll/templates/payroll/period_list.html:5
+#: payroll/templates/payroll/period_list.html:77
+#: payroll/templates/payroll/salary_edit.html:5
+#: payroll/templates/payroll/salary_list.html:5
+#: payroll/templates/payroll/salary_list.html:89
+#: templates/dashboard_base.html:528 templates/dashboard_base.html:548
+msgid "Payroll"
+msgstr "Зарплата"
+
+#: payroll/templates/payroll/period_detail.html:148
+msgid "Generate payslips for all employees with a salary profile?"
+msgstr "Создать расчётные листки для всех сотрудников с профилем зарплаты?"
+
+#: payroll/templates/payroll/period_detail.html:154
+msgid "Process Payslips"
+msgstr "Обработать расчётные листки"
+
+#: payroll/templates/payroll/period_detail.html:159
+msgid "Re-process? This regenerates all payslips for this period."
+msgstr "Повторно обработать? Это пересоздаст все расчётные листки за период."
+
+#: payroll/templates/payroll/period_detail.html:165
+msgid "Re-process"
+msgstr "Обработать повторно"
+
+#: payroll/templates/payroll/period_detail.html:169
+msgid "Mark as paid and notify all employees?"
+msgstr "Отметить как оплаченное и уведомить всех сотрудников?"
+
+#: payroll/templates/payroll/period_detail.html:175
+msgid "Mark as Paid"
+msgstr "Отметить как оплаченное"
+
+#: payroll/templates/payroll/period_detail.html:192
+msgid "Total Gross"
+msgstr "Итого брутто"
+
+#: payroll/templates/payroll/period_detail.html:196
+msgid "Total Tax"
+msgstr "Итого налог"
+
+#: payroll/templates/payroll/period_detail.html:200
+#: payroll/templates/payroll/period_list.html:112
+msgid "Total Net"
+msgstr "Итого нетто"
+
+#: payroll/templates/payroll/period_detail.html:214
+msgid "All PDFs"
+msgstr "Все PDF"
+
+#: payroll/templates/payroll/period_detail.html:220
+msgid "Export Excel"
+msgstr "Экспорт Excel"
+
+#: payroll/templates/payroll/period_detail.html:251
+msgid "hrs"
+msgstr "ч"
+
+#: payroll/templates/payroll/period_detail.html:262
+msgid "View"
+msgstr "Просмотр"
+
+#: payroll/templates/payroll/period_detail.html:279
+msgid "No payslips yet."
+msgstr "Расчётных листков пока нет."
+
+#: payroll/templates/payroll/period_detail.html:280
+msgid "Click 'Process Payslips' above to generate them."
+msgstr "Нажмите 'Обработать расчётные листки' выше для создания."
+
+#: payroll/templates/payroll/period_list.html:4
+#: payroll/templates/payroll/period_list.html:89
+#: payroll/templates/payroll/salary_list.html:95
+msgid "Payroll Runs"
+msgstr "Расчёты зарплаты"
+
+#: payroll/templates/payroll/period_list.html:78
+#: payroll/templates/payroll/salary_list.html:90
+msgid "Set up salary profiles and run monthly payroll."
+msgstr "Настройте профили зарплат и запустите ежемесячный расчёт."
+
+#: payroll/templates/payroll/period_list.html:122
+msgid "No payroll runs yet"
+msgstr "Расчётов зарплаты пока нет"
+
+#: payroll/templates/payroll/period_list.html:123
+msgid "Create your first monthly payroll run to generate payslips."
+msgstr "Создайте первый ежемесячный расчёт для генерации листков."
+
+#: payroll/templates/payroll/period_list.html:124
+msgid "Create First Run"
+msgstr "Создать первый расчёт"
+
+#: payroll/templates/payroll/salary_edit.html:4
+msgid "Edit Salary"
+msgstr "Редактировать зарплату"
+
+#: payroll/templates/payroll/salary_edit.html:70
+msgid "Back to salaries"
+msgstr "Назад к зарплатам"
+
+#: payroll/templates/payroll/salary_edit.html:86
+#: payroll/templates/payroll/salary_list.html:111
+msgid "Pay Type"
+msgstr "Тип оплаты"
+
+#: payroll/templates/payroll/salary_edit.html:94
+msgid "Monthly Salary"
+msgstr "Месячная зарплата"
+
+#: payroll/templates/payroll/salary_edit.html:102
+msgid "Gross monthly amount before tax."
+msgstr "Месячная сумма до вычета налогов."
+
+#: payroll/templates/payroll/salary_edit.html:106
+msgid "Hourly Rate"
+msgstr "Почасовая ставка"
+
+#: payroll/templates/payroll/salary_edit.html:111
+#: payroll/templates/payroll/salary_list.html:139
+msgid "hr"
+msgstr "ч"
+
+#: payroll/templates/payroll/salary_edit.html:114
+msgid "Gross pay = rate × hours worked (pulled from Attendance)."
+msgstr "Зарплата брутто = ставка × отработанные часы."
+
+#: payroll/templates/payroll/salary_edit.html:119
+msgid "Save Profile"
+msgstr "Сохранить профиль"
+
+#: payroll/templates/payroll/salary_list.html:4
+msgid "Salaries"
+msgstr "Зарплаты"
+
+#: payroll/templates/payroll/salary_list.html:112
+msgid "Rate"
+msgstr "Ставка"
+
+#: payroll/templates/payroll/salary_list.html:133 reports/views.py:178
+msgid "Not set"
+msgstr "Не задано"
+
+#: payroll/templates/payroll/salary_list.html:141
+msgid "mo"
+msgstr "мес"
+
+#: payroll/templates/payroll/salary_list.html:144
+msgid "Not configured"
+msgstr "Не настроено"
+
+#: payroll/views.py:98
+#, python-format
+msgid "Salary profile saved for %(name)s."
+msgstr "Профиль зарплаты для %(name)s сохранён."
+
+#: payroll/views.py:135
+msgid "Please fill in the name and month."
+msgstr "Пожалуйста, заполните название и месяц."
+
+#: payroll/views.py:142
+msgid "Enter a valid month date (YYYY-MM-DD)."
+msgstr "Введите корректную дату месяца (ГГГГ-ММ-ДД)."
+
+#: payroll/views.py:152
+#, python-format
+msgid ""
+"Payroll period \"%(name)s\" created. Click \"Process\" to generate payslips."
+msgstr ""
+
+#: payroll/views.py:250
+#, python-format
+msgid "Hourly pay (%(h)s hrs × %(r)s)"
+msgstr "Почасовая оплата (%(h)s ч × %(r)s)"
+
+#: payroll/views.py:260
+#, python-format
+msgid "Income tax (%(p)s%%)"
+msgstr "Подоходный налог (%(p)s%%)"
+
+#: payroll/views.py:269
+#, python-format
+msgid "Processed %(n)d payslips."
+msgstr "Обработано %(n)d расчётных листков."
+
+#: payroll/views.py:286
+#, python-format
+msgid "Your %(period)s payslip is ready"
+msgstr "Ваш расчётный листок за %(period)s готов"
+
+#: payroll/views.py:287
+#, python-format
+msgid "Net pay: %(net)s %(cur)s"
+msgstr "Чистая зарплата: %(net)s %(cur)s"
+
+#: payroll/views.py:292
+msgid "Period marked as paid and employees notified."
+msgstr "Период отмечен как оплаченный, сотрудники уведомлены."
+
+#: payroll/views.py:312
+msgid "You don't have permission to view this payslip."
+msgstr "У вас нет прав для просмотра этого расчётного листка."
+
+#: payroll/views.py:371
+msgid "You don't have permission to download this payslip."
+msgstr "У вас нет прав для скачивания этого расчётного листка."
+
+#: payroll/views.py:400 payroll/views.py:425
+msgid "No payslips to export. Process the period first."
+msgstr "Нет расчётных листков для экспорта. Сначала обработайте период."
+
+#: performance/models.py:36 performance/models.py:103
+#: performance/templates/performance/cycle_detail.html:292
+msgid "Completed"
+msgstr "Завершено"
+
+#: performance/models.py:37
+msgid "Archived"
+msgstr "В архиве"
+
+#: performance/models.py:42
+msgid "e.g. Q1 2026, Annual Review 2026"
+msgstr "напр. Q1 2026, Годовой обзор 2026"
+
+#: performance/models.py:44
+msgid "Period start"
+msgstr "Начало периода"
+
+#: performance/models.py:45
+msgid "Period end"
+msgstr "Конец периода"
+
+#: performance/models.py:63
+msgid "Created by"
+msgstr "Создано"
+
+#: performance/models.py:70
+msgid "Review Cycle"
+msgstr "Цикл проверки"
+
+#: performance/models.py:71 performance/templates/performance/cycle_list.html:4
+#: templates/dashboard_base.html:523
+msgid "Review Cycles"
+msgstr "Циклы проверки"
+
+#: performance/models.py:101
+msgid "Self-review in progress"
+msgstr "Самооценка в процессе"
+
+#: performance/models.py:102
+msgid "Manager review in progress"
+msgstr "Оценка менеджера в процессе"
+
+#: performance/models.py:109
+msgid "Review cycle"
+msgstr "Цикл проверки"
+
+#: performance/models.py:128
+msgid "Manager feedback"
+msgstr "Отзыв менеджера"
+
+#: performance/models.py:129
+msgid "Manager's free-text feedback about the employee's performance."
+msgstr "Свободный отзыв менеджера о работе сотрудника."
+
+#: performance/models.py:133
+msgid "Self feedback"
+msgstr "Самооценка"
+
+#: performance/models.py:134
+msgid "Employee's self-assessment."
+msgstr "Самооценка сотрудника."
+
+#: performance/models.py:140
+msgid "AI summary"
+msgstr "Резюме ИИ"
+
+#: performance/models.py:147
+msgid "Overall score (0-10)"
+msgstr "Общая оценка (0-10)"
+
+#: performance/models.py:156
+#: performance/templates/performance/cycle_detail.html:328
+#: performance/templates/performance/my_reviews.html:103
+msgid "Reviewed by"
+msgstr "Проверено"
+
+#: performance/models.py:175
+#: performance/templates/performance/review_detail.html:5
+msgid "Performance Review"
+msgstr "Оценка производительности"
+
+#: performance/models.py:176
+msgid "Performance Reviews"
+msgstr "Оценки производительности"
+
+#: performance/models.py:218
+#: performance/templates/performance/review_detail.html:4
+msgid "Review"
+msgstr ""
+
+#: performance/models.py:223 performance/models.py:276
+#: performance/templates/performance/review_detail.html:469
+msgid "KPI"
+msgstr "КПИ"
+
+#: performance/models.py:224
+msgid "e.g. \"Sprint velocity\", \"Customer satisfaction\""
+msgstr ""
+
+#: performance/models.py:229
+msgid "What this KPI measures and how."
+msgstr "Что измеряет этот КПИ и как."
+
+#: performance/models.py:234
+msgid "Weight (%)"
+msgstr "Вес (%)"
+
+#: performance/models.py:235
+msgid "Relative importance, in percent. Should total ~100 across all KPIs."
+msgstr "Относительная важность в процентах. В сумме ~100."
+
+#: performance/models.py:241
+#: performance/templates/performance/review_detail.html:471
+#: performance/templates/performance/review_detail.html:554
+msgid "Target"
+msgstr "Цель"
+
+#: performance/models.py:242
+msgid "e.g. \"Complete 90% of sprint commitments\""
+msgstr ""
+
+#: performance/models.py:247
+msgid "Actual"
+msgstr "Фактически"
+
+#: performance/models.py:248
+msgid "What the employee actually delivered."
+msgstr "Что сотрудник фактически выполнил."
+
+#: performance/models.py:255
+msgid "Score (0-10)"
+msgstr "Оценка (0-10)"
+
+#: performance/models.py:261
+msgid "AI generated"
+msgstr "Сгенерировано ИИ"
+
+#: performance/models.py:277
+#: performance/templates/performance/review_detail.html:446
+msgid "KPIs"
+msgstr "КПИ"
+
+#: performance/models.py:298
+msgid "Suggested weight (%)"
+msgstr "Рекомендуемый вес (%)"
+
+#: performance/models.py:303
+msgid "Target template"
+msgstr "Шаблон цели"
+
+#: performance/models.py:304
+msgid "Example target text. Can include placeholders."
+msgstr "Пример текста цели. Может содержать заполнители."
+
+#: performance/models.py:312
+msgid "Applicable departments"
+msgstr "Применимые отделы"
+
+#: performance/models.py:318
+msgid "Applicable positions"
+msgstr "Применимые должности"
+
+#: performance/models.py:327
+msgid "KPI Template"
+msgstr "Шаблон КПИ"
+
+#: performance/models.py:328
+msgid "KPI Templates"
+msgstr "Шаблоны КПИ"
+
+#: performance/templates/performance/cycle_create.html:4
+#: performance/templates/performance/cycle_create.html:5
+msgid "New Review Cycle"
+msgstr "Новый цикл проверки"
+
+#: performance/templates/performance/cycle_create.html:128
+#: performance/templates/performance/cycle_detail.html:244
+msgid "Back to cycles"
+msgstr "Назад к циклам"
+
+#: performance/templates/performance/cycle_create.html:138
+msgid "Create Review Cycle"
+msgstr "Создать цикл проверки"
+
+#: performance/templates/performance/cycle_create.html:139
+msgid ""
+"A cycle is a review period (quarterly, annual). Once created, you can spawn "
+"reviews for all active employees."
+msgstr ""
+
+#: performance/templates/performance/cycle_create.html:145
+msgid "Cycle Name"
+msgstr "Название цикла"
+
+#: performance/templates/performance/cycle_create.html:147
+msgid "e.g. Q1 2026 Review, Annual 2026"
+msgstr "напр. Q1 2026 Проверка, Годовой 2026"
+
+#: performance/templates/performance/cycle_create.html:153
+msgid "Period Start"
+msgstr "Начало периода"
+
+#: performance/templates/performance/cycle_create.html:157
+msgid "Period End"
+msgstr "Конец периода"
+
+#: performance/templates/performance/cycle_create.html:165
+msgid "Optional notes about this review cycle..."
+msgstr "Необязательные заметки о цикле..."
+
+#: performance/templates/performance/cycle_create.html:166
+msgid "Visible to managers when working on reviews."
+msgstr "Видно менеджерам при работе с проверками."
+
+#: performance/templates/performance/cycle_create.html:171
+msgid "Create Cycle"
+msgstr "Создать цикл"
+
+#: performance/templates/performance/cycle_detail.html:5
+#: performance/templates/performance/cycle_list.html:5
+#: performance/templates/performance/my_reviews.html:5
+#: performance/templates/performance/team_reviews.html:5
+#: templates/dashboard_base.html:493
+msgid "Performance"
+msgstr "Производительность"
+
+#: performance/templates/performance/cycle_detail.html:278
+msgid "Spawn reviews for all active employees"
+msgstr "Создать проверки для всех активных сотрудников"
+
+#: performance/templates/performance/cycle_detail.html:288
+msgid "Total Reviews"
+msgstr "Всего проверок"
+
+#: performance/templates/performance/cycle_detail.html:296
+msgid "In Progress"
+msgstr "В процессе"
+
+#: performance/templates/performance/cycle_detail.html:309
+msgid "Completion progress"
+msgstr "Прогресс выполнения"
+
+#: performance/templates/performance/cycle_detail.html:319
+#: performance/templates/performance/my_reviews.html:95
+msgid "Reviews"
+msgstr "Проверки"
+
+#: performance/templates/performance/cycle_detail.html:327
+#: performance/templates/performance/my_reviews.html:102
+#: performance/templates/performance/review_detail.html:472
+#: performance/templates/performance/team_reviews.html:111
+msgid "Score"
+msgstr "Оценка"
+
+#: performance/templates/performance/cycle_detail.html:371
+msgid "No reviews yet for this cycle."
+msgstr "Для этого цикла проверок пока нет."
+
+#: performance/templates/performance/cycle_detail.html:372
+msgid "Click 'Spawn reviews' above to create one review per active employee."
+msgstr "Нажмите 'Создать проверки' для создания проверки для каждого сотрудника."
+
+#: performance/templates/performance/cycle_list.html:152
+msgid "Performance Review Cycles"
+msgstr "Циклы оценки производительности"
+
+#: performance/templates/performance/cycle_list.html:153
+msgid "Manage quarterly and annual review periods."
+msgstr "Управляйте квартальными и годовыми периодами проверок."
+
+#: performance/templates/performance/cycle_list.html:160
+msgid "New Cycle"
+msgstr "Новый цикл"
+
+#: performance/templates/performance/cycle_list.html:178
+msgid "completed"
+msgstr "завершено"
+
+#: performance/templates/performance/cycle_list.html:191
+msgid "Done"
+msgstr "Готово"
+
+#: performance/templates/performance/cycle_list.html:204
+msgid "No review cycles yet"
+msgstr "Циклов проверки пока нет"
+
+#: performance/templates/performance/cycle_list.html:205
+msgid "Create your first cycle to start running performance reviews."
+msgstr "Создайте первый цикл для запуска проверок."
+
+#: performance/templates/performance/cycle_list.html:211
+msgid "Create First Cycle"
+msgstr "Создать первый цикл"
+
+#: performance/templates/performance/my_reviews.html:4
+#: performance/templates/performance/my_reviews.html:89
+#: templates/dashboard_base.html:501
+msgid "My Reviews"
+msgstr "Мои проверки"
+
+#: performance/templates/performance/my_reviews.html:90
+msgid "Your performance reviews across all cycles."
+msgstr "Ваши оценки производительности по всем циклам."
+
+#: performance/templates/performance/my_reviews.html:99
+#: performance/templates/performance/review_detail.html:425
+#: performance/templates/performance/team_reviews.html:108
+msgid "Cycle"
+msgstr ""
+
+#: performance/templates/performance/my_reviews.html:138
+msgid "You don't have any performance reviews yet."
+msgstr "У вас пока нет оценок производительности."
+
+#: performance/templates/performance/review_detail.html:436
+msgid "Overall Score"
+msgstr "Общая оценка"
+
+#: performance/templates/performance/review_detail.html:451
+msgid "Generate KPIs based on this employee\\"
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:455
+msgid "Suggest with AI"
+msgstr "Предложить с ИИ"
+
+#: performance/templates/performance/review_detail.html:470
+msgid "Weight"
+msgstr "Вес"
+
+#: performance/templates/performance/review_detail.html:497
+msgid "Not scored"
+msgstr "Не оценено"
+
+#: performance/templates/performance/review_detail.html:510
+msgid "Remove"
+msgstr "Удалить"
+
+#: performance/templates/performance/review_detail.html:511
+msgid "Remove this KPI?"
+msgstr "Удалить этот КПИ?"
+
+#: performance/templates/performance/review_detail.html:525
+msgid "Total weight"
+msgstr "Общий вес"
+
+#: performance/templates/performance/review_detail.html:526
+#, python-format
+msgid "(should be 100%%)"
+msgstr "(должно быть 100%%)"
+
+#: performance/templates/performance/review_detail.html:531
+msgid "Save Scores"
+msgstr "Сохранить оценки"
+
+#: performance/templates/performance/review_detail.html:538
+msgid "No KPIs defined yet."
+msgstr "КПИ ещё не определены."
+
+#: performance/templates/performance/review_detail.html:540
+msgid "Add KPIs manually below or click 'Suggest with AI'."
+msgstr "Добавьте КПИ вручную или нажмите 'Предложить с ИИ'."
+
+#: performance/templates/performance/review_detail.html:550
+msgid "Add new KPI"
+msgstr "Добавить новый КПИ"
+
+#: performance/templates/performance/review_detail.html:551
+msgid "KPI title (required)"
+msgstr "Название КПИ (обязательно)"
+
+#: performance/templates/performance/review_detail.html:555
+#, python-format
+msgid "e.g. 90%% of..."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:558
+#, python-format
+msgid "Weight %%"
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:566
+msgid "Add KPI"
+msgstr "Добавить КПИ"
+
+#: performance/templates/performance/review_detail.html:581
+msgid "Self Assessment"
+msgstr "Самооценка"
+
+#: performance/templates/performance/review_detail.html:589
+msgid ""
+"Reflect on your performance during this period. What went well? What was "
+"challenging?"
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:591
+msgid "Save Self-Review"
+msgstr "Сохранить самооценку"
+
+#: performance/templates/performance/review_detail.html:598
+msgid "Employee has not submitted a self-review yet."
+msgstr "Сотрудник ещё не отправил самооценку."
+
+#: performance/templates/performance/review_detail.html:608
+msgid "Manager Feedback"
+msgstr "Отзыв менеджера"
+
+#: performance/templates/performance/review_detail.html:613
+msgid "Score KPIs from the feedback above using AI"
+msgstr "Оценить КПИ на основе отзыва с помощью ИИ"
+
+#: performance/templates/performance/review_detail.html:617
+msgid "Score with AI"
+msgstr "Оценить с ИИ"
+
+#: performance/templates/performance/review_detail.html:629
+msgid ""
+"Provide detailed feedback. Describe achievements, areas for improvement, and "
+"concrete examples. The richer the feedback, the better AI can score the KPIs "
+"from it."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:630
+msgid ""
+"Tip: Mention specific KPIs, numbers, and incidents so AI can score "
+"accurately."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:632
+msgid "Save Feedback"
+msgstr "Сохранить отзыв"
+
+#: performance/templates/performance/review_detail.html:639
+msgid "No feedback yet."
+msgstr "Отзывов пока нет."
+
+#: performance/templates/performance/review_detail.html:649
+msgid "AI Summary"
+msgstr "Резюме ИИ"
+
+#: performance/templates/performance/review_detail.html:658
+msgid "Regenerate"
+msgstr "Перегенерировать"
+
+#: performance/templates/performance/review_detail.html:658
+msgid "Generate Summary"
+msgstr "Создать резюме"
+
+#: performance/templates/performance/review_detail.html:669
+msgid ""
+"Click 'Generate Summary' to have AI write a balanced review paragraph based "
+"on the scores and feedback."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:679
+msgid ""
+"When you're done, complete the review to finalize it and notify the employee."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:682
+msgid "Mark this review as complete? The employee will be notified."
+msgstr "Отметить проверку как завершённую? Сотрудник будет уведомлён."
+
+#: performance/templates/performance/review_detail.html:685
+msgid "Complete Review"
+msgstr "Завершить проверку"
+
+#: performance/templates/performance/review_detail.html:694
+msgid "Review completed"
+msgstr "Проверка завершена"
+
+#: performance/templates/performance/review_detail.html:695
+msgid "on"
+msgstr "в"
+
+#: performance/templates/performance/team_reviews.html:4
+#: performance/templates/performance/team_reviews.html:97
+#: templates/dashboard_base.html:512
+msgid "Team Reviews"
+msgstr "Проверки команды"
+
+#: performance/templates/performance/team_reviews.html:98
+msgid "Reviews awaiting your input. Completed reviews are hidden."
+msgstr "Проверки, ожидающие вашего участия. Завершённые скрыты."
+
+#: performance/templates/performance/team_reviews.html:103
+msgid "Open reviews"
+msgstr "Открытые проверки"
+
+#: performance/templates/performance/team_reviews.html:147
+msgid "No open reviews. You're all caught up."
+msgstr "Нет открытых проверок. Всё сделано."
+
+#: performance/views.py:84
+msgid "Please fill in all required fields."
+msgstr "Пожалуйста, заполните все обязательные поля."
+
+#: performance/views.py:98
+#, python-format
+msgid ""
+"Review cycle \"%(name)s\" created. Click \"Spawn reviews\" to assign it to "
+"employees."
+msgstr ""
+
+#: performance/views.py:102
+#, python-format
+msgid "Could not create cycle: %(err)s"
+msgstr "Не удалось создать цикл: %(err)s"
+
+#: performance/views.py:176
+#, python-format
+msgid "Created %(created)d reviews (%(skipped)d already existed)."
+msgstr "Создано %(created)d проверок (%(skipped)d уже существовало)."
+
+#: performance/views.py:281
+msgid "You don't have permission to view this review."
+msgstr "У вас нет прав для просмотра этой проверки."
+
+#: performance/views.py:293
+msgid "Self-review saved."
+msgstr "Самооценка сохранена."
+
+#: performance/views.py:298
+msgid "Feedback saved."
+msgstr "Отзыв сохранён."
+
+#: performance/views.py:317
+msgid "Scores saved."
+msgstr "Оценки сохранены."
+
+#: performance/views.py:349 performance/views.py:388 performance/views.py:413
+#: performance/views.py:431 performance/views.py:465 performance/views.py:504
+#: performance/views.py:543
+msgid "Permission denied."
+msgstr "Доступ запрещён."
+
+#: performance/views.py:353 performance/views.py:392
+msgid "This review is already completed."
+msgstr "Эта проверка уже завершена."
+
+#: performance/views.py:365
+msgid "KPI title is required."
+msgstr "Название КПИ обязательно."
+
+#: performance/views.py:375
+msgid "KPI added."
+msgstr "КПИ добавлен."
+
+#: performance/views.py:396
+msgid "KPI removed."
+msgstr "КПИ удалён."
+
+#: performance/views.py:418
+msgid "Manager review started."
+msgstr "Оценка менеджера начата."
+
+#: performance/views.py:443
+#, python-format
+msgid "Your %(cycle)s review is complete"
+msgstr "Ваша проверка %(cycle)s завершена"
+
+#: performance/views.py:444
+#, python-format
+msgid "Overall score: %(score)s/10"
+msgstr "Общая оценка: %(score)s/10"
+
+#: performance/views.py:449
+msgid "Review completed and employee notified."
+msgstr "Проверка завершена, сотрудник уведомлён."
+
+#: performance/views.py:472
+msgid "AI returned no suggestions. Try again."
+msgstr "ИИ не вернул предложений. Попробуйте снова."
+
+#: performance/views.py:486
+#, python-format
+msgid ""
+"Added %(n)d AI-suggested KPIs. Review them and adjust weights as needed."
+msgstr ""
+
+#: performance/views.py:489 performance/views.py:528 performance/views.py:556
+#, python-format
+msgid "AI not configured: %(err)s"
+msgstr "ИИ не настроен: %(err)s"
+
+#: performance/views.py:491 performance/views.py:530 performance/views.py:558
+#, python-format
+msgid "AI call failed: %(err)s"
+msgstr "Вызов ИИ завершился ошибкой: %(err)s"
+
+#: performance/views.py:508
+msgid "Add manager feedback first, then click \"Score with AI\"."
+msgstr ""
+
+#: performance/views.py:515
+msgid "AI could not score the review. Try adding more detail to the feedback."
+msgstr "ИИ не смог оценить проверку. Добавьте больше деталей в отзыв."
+
+#: performance/views.py:526
+msgid "AI scored all KPIs. Review and adjust as needed."
+msgstr "ИИ оценил все КПИ. Проверьте и скорректируйте при необходимости."
+
+#: performance/views.py:552
+msgid "AI summary generated."
+msgstr "Резюме ИИ создано."
+
+#: performance/views.py:554
+msgid "AI returned no summary."
+msgstr "ИИ не вернул резюме."
+
+#: reports/templates/reports/index.html:4
+#: reports/templates/reports/index.html:5
+#: reports/templates/reports/index.html:254
+msgid "Reports & Analytics"
+msgstr "Отчёты и аналитика"
+
+#: reports/templates/reports/index.html:255
+msgid "Workforce, leave, and attendance insights across the organization."
+msgstr "Аналитика персонала, отпусков и посещаемости по организации."
+
+#: reports/templates/reports/index.html:264
+msgid "Export Employees"
+msgstr "Экспорт сотрудников"
+
+#: reports/templates/reports/index.html:272
+msgid "Export Leave"
+msgstr "Экспорт отпусков"
+
+#: reports/templates/reports/index.html:280
+msgid "Year"
+msgstr "Год"
+
+#: reports/templates/reports/index.html:285
+msgid "All time"
+msgstr "За всё время"
+
+#: reports/templates/reports/index.html:307
+msgid "Workforce"
+msgstr "Персонал"
+
+#: reports/templates/reports/index.html:323
+msgid "Attendance"
+msgstr "Посещаемость"
+
+#: reports/templates/reports/index.html:336
+msgid "All on file"
+msgstr "Всего в базе"
+
+#: reports/templates/reports/index.html:346
+msgid "Approved leave covering today"
+msgstr "Одобренный отпуск на сегодня"
+
+#: reports/templates/reports/index.html:349
+msgid "New Hires"
+msgstr "Новые сотрудники"
+
+#: reports/templates/reports/index.html:351
+#: reports/templates/reports/index.html:481
+#: reports/templates/reports/index.html:486
+msgid "Last 30 days"
+msgstr "Последние 30 дней"
+
+#: reports/templates/reports/index.html:359
+msgid "Avg Tenure"
+msgstr "Средний стаж"
+
+#: reports/templates/reports/index.html:360
+msgid "yrs"
+msgstr "лет"
+
+#: reports/templates/reports/index.html:361
+msgid "Across all employees"
+msgstr "По всем сотрудникам"
+
+#: reports/templates/reports/index.html:367
+msgid "Headcount by Department"
+msgstr "Численность по отделам"
+
+#: reports/templates/reports/index.html:371
+msgid "Employees by Status"
+msgstr "Сотрудники по статусу"
+
+#: reports/templates/reports/index.html:375
+msgid "Hires per Month"
+msgstr "Найм по месяцам"
+
+#: reports/templates/reports/index.html:375
+#: reports/templates/reports/index.html:441
+msgid "last 12 months"
+msgstr "последние 12 месяцев"
+
+#: reports/templates/reports/index.html:379
+msgid "Gender Distribution"
+msgstr "Распределение по полу"
+
+#: reports/templates/reports/index.html:385
+msgid "Top 5 Departments by Headcount"
+msgstr "Топ-5 отделов по численности"
+
+#: reports/templates/reports/index.html:395
+msgid "No data"
+msgstr "Нет данных"
+
+#: reports/templates/reports/index.html:410
+msgid "Total Days Used"
+msgstr "Всего использовано дней"
+
+#: reports/templates/reports/index.html:412
+msgid "Approved leave only"
+msgstr "Только одобренные отпуска"
+
+#: reports/templates/reports/index.html:415
+msgid "Approval Rate"
+msgstr "Процент одобрений"
+
+#: reports/templates/reports/index.html:417
+msgid "Of decided requests"
+msgstr "Из решённых заявок"
+
+#: reports/templates/reports/index.html:425
+msgid "Most Used Type"
+msgstr "Наиболее используемый тип"
+
+#: reports/templates/reports/index.html:427
+msgid "By days approved"
+msgstr "По одобренным дням"
+
+#: reports/templates/reports/index.html:433
+msgid "Leave Days by Department"
+msgstr "Дни отпуска по отделам"
+
+#: reports/templates/reports/index.html:437
+msgid "Request Status Distribution"
+msgstr "Распределение статусов заявок"
+
+#: reports/templates/reports/index.html:441
+msgid "Requests per Month"
+msgstr "Заявки по месяцам"
+
+#: reports/templates/reports/index.html:445
+msgid "Days by Leave Type"
+msgstr "Дни по типу отпуска"
+
+#: reports/templates/reports/index.html:451
+msgid "Top 5 Employees by Leave Days Used"
+msgstr "Топ-5 сотрудников по использованным дням отпуска"
+
+#: reports/templates/reports/index.html:464
+msgid "No approved leave yet"
+msgstr "Одобренных отпусков пока нет"
+
+#: reports/templates/reports/index.html:479
+msgid "Attendance Rate"
+msgstr "Процент посещаемости"
+
+#: reports/templates/reports/index.html:484
+msgid "Total Hours"
+msgstr "Всего часов"
+
+#: reports/templates/reports/index.html:489
+msgid "Avg Late (min)"
+msgstr "Среднее опоздание (мин)"
+
+#: reports/templates/reports/index.html:491
+msgid "Per late arrival"
+msgstr "За каждое опоздание"
+
+#: reports/templates/reports/index.html:494
+msgid "Days w/ Absences"
+msgstr "Дней с отсутствием"
+
+#: reports/templates/reports/index.html:496
+msgid "Days with at least one"
+msgstr "Дней хотя бы с одним"
+
+#: reports/templates/reports/index.html:502
+msgid "Avg Hours by Department"
+msgstr "Средние часы по отделам"
+
+#: reports/templates/reports/index.html:506
+msgid "Attendance Status Distribution"
+msgstr "Распределение статусов посещаемости"
+
+#: reports/templates/reports/index.html:510
+msgid "Daily Attendance Rate (30 days)"
+msgstr "Ежедневный процент посещаемости (30 дней)"
+
+#: reports/templates/reports/index.html:514
+msgid "Late Minutes by Department"
+msgstr "Минуты опоздания по отделам"
+
+#: reports/templates/reports/index.html:520
+msgid "Top 5 Late Employees"
+msgstr "Топ-5 опаздывающих сотрудников"
+
+#: reports/templates/reports/index.html:520
+msgid "last 30 days"
+msgstr "последние 30 дней"
+
+#: reports/templates/reports/index.html:530
+msgid "min"
+msgstr "мин"
+
+#: reports/templates/reports/index.html:533
+msgid "No late arrivals — great team!"
+msgstr "Опозданий нет — отличная команда!"
+
+#: templates/dashboard_base.html:371
+msgid "Main"
+msgstr "Главное"
+
+#: templates/dashboard_base.html:414
+msgid "Time & Attendance"
+msgstr "Время и посещаемость"
+
+#: templates/dashboard_base.html:471
+msgid "Approvals"
+msgstr "Согласования"
+
+#: templates/dashboard_base.html:554
+msgid "Insights"
+msgstr "Аналитика"
+
+#: templates/dashboard_base.html:561
+msgid "Reports"
+msgstr "Отчёты"
+
+#: templates/dashboard_base.html:580
+msgid "Admin Panel"
+msgstr "Панель администратора"
+
+#: templates/dashboard_base.html:622
+msgid "Mark all read"
+msgstr "Отметить все прочитанными"
+
+#: templates/dashboard_base.html:643
+msgid "No notifications yet"
+msgstr "Уведомлений пока нет"
+
+#: templates/dashboard_base.html:649
+msgid "View all notifications"
+msgstr "Все уведомления"
+
+#: templates/dashboard_base.html:676
+msgid "Logout"
+msgstr "Выйти"
+
+#: venv/lib/python3.14/site-packages/django/contrib/messages/apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/sitemaps/apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/staticfiles/apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/syndication/apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:33
+msgid "…"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:35
+msgid "That page number is not an integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:36
+msgid "That page number is less than 1"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:37
+msgid "That page contains no results"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:70
+msgid "Enter a valid domain name."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:153
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:773
+msgid "Enter a valid URL."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:200
+msgid "Enter a valid integer."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:211
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: venv/lib/python3.14/site-packages/django/core/validators.py:289
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:309
+#: venv/lib/python3.14/site-packages/django/core/validators.py:318
+#: venv/lib/python3.14/site-packages/django/core/validators.py:332
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2220
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:320
+#: venv/lib/python3.14/site-packages/django/utils/ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:514
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:364
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:403
+msgid "Enter a number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/base.py:1633
+#: venv/lib/python3.14/site-packages/django/forms/models.py:932
+msgid "and"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/base.py:1635
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/constraints.py:20
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:134
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:135
+msgid "This field cannot be null."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:136
+msgid "This field cannot be blank."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:137
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:141
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:180
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1161
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1162
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1164
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1214
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1216
+msgid "String (unlimited)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1325
+msgid "Comma-separated integers"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1426
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1430
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1565
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1434
+msgid "Date (without time)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1561
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1569
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1574
+msgid "Date (with time)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1701
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1703
+msgid "Decimal number"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1864
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1868
+msgid "Duration"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1920
+msgid "Email address"
+msgstr "Электронная почта"
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1945
+msgid "File path"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2023
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2025
+msgid "Floating point number"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2065
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2067
+msgid "Integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2163
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2180
+msgid "Small integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2188
+msgid "IPv4 address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2219
+msgid "IP address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2310
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2311
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2313
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2364
+msgid "Positive big integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2379
+msgid "Positive integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2394
+msgid "Positive small integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2410
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2446
+msgid "Text"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2526
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2530
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2534
+msgid "Time"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2642
+msgid "URL"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2666
+msgid "Raw binary data"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2731
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2733
+msgid "Universally unique identifier"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/files.py:244
+msgid "File"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/files.py:420
+msgid "Image"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/json.py:24
+msgid "A JSON object"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/json.py:26
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:974
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:977
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1271
+msgid "One-to-one relationship"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1328
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1330
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1378
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to
+#. the label
+#: venv/lib/python3.14/site-packages/django/forms/boundfield.py:188
+msgid ":?.!"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:91
+msgid "This field is required."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:313
+msgid "Enter a whole number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:484
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1241
+msgid "Enter a valid date."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:507
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1242
+msgid "Enter a valid time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:534
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:568
+msgid "Enter a valid duration."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:569
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:638
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:639
+msgid "No file was submitted."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:640
+msgid "The submitted file is empty."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:642
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:647
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:715
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:862
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:949
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1621
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:951
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1070
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1619
+msgid "Enter a list of values."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1071
+msgid "Enter a complete value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1313
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1343
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: venv/lib/python3.14/site-packages/django/forms/forms.py:97
+msgid ":"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:65
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:70
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:484
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:499
+msgid "Delete"
+msgstr "Удалить"
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:925
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:930
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:937
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:946
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1383
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1474
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1623
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:529
+msgid "Currently"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:530
+msgid "Change"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:869
+msgid "Unknown"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:34
+msgctxt "Task"
+msgid "Ready"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:36
+msgctxt "Task"
+msgid "Running"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:38
+msgctxt "Task"
+msgid "Failed"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:40
+msgctxt "Task"
+msgid "Successful"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:878
+msgid "yes,no,maybe"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:908
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:925
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:927
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:929
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:931
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:933
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:935
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:7
+msgid "Monday"
+msgstr "Понедельник"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:8
+msgid "Tuesday"
+msgstr "Вторник"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:9
+msgid "Wednesday"
+msgstr "Среда"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:10
+msgid "Thursday"
+msgstr "Четверг"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:11
+msgid "Friday"
+msgstr "Пятница"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:12
+msgid "Saturday"
+msgstr "Суббота"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:13
+msgid "Sunday"
+msgstr "Воскресенье"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:18
+msgid "Wed"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:21
+msgid "Sat"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:22
+msgid "Sun"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:25
+msgid "January"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:26
+msgid "February"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:27
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:28
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:29
+msgid "May"
+msgstr "Май"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:30
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:31
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:32
+msgid "August"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:33
+msgid "September"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:34
+msgid "October"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:35
+msgid "November"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:36
+msgid "December"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:39
+msgid "jan"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:40
+msgid "feb"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:41
+msgid "mar"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:42
+msgid "apr"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:43
+msgid "may"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:44
+msgid "jun"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:45
+msgid "jul"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:46
+msgid "aug"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:47
+msgid "sep"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:48
+msgid "oct"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:49
+msgid "nov"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:50
+msgid "dec"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr "Май"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr "Май"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/text.py:282
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: venv/lib/python3.14/site-packages/django/utils/text.py:301
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:135
+msgid ", "
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:29
+msgid "Forbidden"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:30
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:34
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:40
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:45
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:54
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:60
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:66
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:64
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:115
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:353
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:384
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:68
+#: venv/lib/python3.14/site-packages/django/views/templates/directory_index.html:8
+#: venv/lib/python3.14/site-packages/django/views/templates/directory_index.html:11
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:7
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:204
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:206
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:208
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:217
+msgid "Django Documentation"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:218
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:226
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:227
+msgid "Get started with Django"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:235
+msgid "Django Community"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:236
+msgid "Connect, get help, or contribute"
+msgstr ""
+
+# --- Leave type labels (LeaveType.CODE_LABELS in leave/models.py) ---
+#: leave/models.py
+msgid "Annual Leave"
+msgstr "Ежегодный отпуск"
+
+#: leave/models.py
+msgid "Sick Leave"
+msgstr "Больничный"
+
+#: leave/models.py
+msgid "Unpaid Leave"
+msgstr "Неоплачиваемый отпуск"
+
+#: leave/models.py
+msgid "Maternity Leave"
+msgstr "Декретный отпуск"
+
+
+# --- Department names (Department.translated_name in employees/models.py) ---
+#: employees/models.py
+msgid "Information Technology"
+msgstr "Информационные технологии"
+
+#: employees/models.py
+msgid "Customer Support"
+msgstr "Поддержка клиентов"
+
+#: employees/models.py
+msgid "Human Resources"
+msgstr "Отдел кадров"
+
+#: employees/models.py
+msgid "Operations"
+msgstr "Операции"
+
+#: employees/models.py
+msgid "Sales & Marketing"
+msgstr "Продажи и маркетинг"
+
+#: employees/models.py
+msgid "Finance & Accounting"
+msgstr "Финансы и бухгалтерия"
+
+#: employees/models.py
+msgid "TESTER"
+msgstr "Тестер"
+

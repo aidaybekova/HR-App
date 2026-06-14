@@ -342,7 +342,7 @@
         <select name="leave_type" class="filter-select">
             <option value="">{% trans "All types" %}</option>
             {% for lt in leave_types %}
-            <option value="{{ lt.id }}" {% if selected_type == lt.id|stringformat:"s" %}selected{% endif %}>{{ lt.name }}</option>
+            <option value="{{ lt.id }}" {% if selected_type == lt.id|stringformat:"s" %}selected{% endif %}>{{ lt.display_name }}</option>
             {% endfor %}
         </select>
     </div>
@@ -352,7 +352,7 @@
         <select name="department" class="filter-select">
             <option value="">{% trans "All departments" %}</option>
             {% for d in departments %}
-            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.translated_name }}</option>
             {% endfor %}
         </select>
     </div>
@@ -409,23 +409,23 @@
                 </a>
             </td>
             <td class="dept-cell">
-                {% if r.employee.department %}{{ r.employee.department.name }}{% else %}—{% endif %}
+                {% if r.employee.department %}{{ r.employee.department.translated_name }}{% else %}—{% endif %}
             </td>
             <td>
                 <span class="leave-type-pill">
                     <span class="leave-type-dot" style="background: {{ r.leave_type.color }};"></span>
-                    {{ r.leave_type.name }}
+                    {{ r.leave_type.display_name }}
                 </span>
             </td>
             <td class="dates-cell">
-                {{ r.start_date|date:"M j" }} → {{ r.end_date|date:"M j, Y" }}
+                {{ r.start_date|date:"j N" }} → {{ r.end_date|date:"j N Y" }}
             </td>
             <td class="days-cell">{{ r.total_days|floatformat:"-1" }}</td>
             <td><span class="badge {{ r.status|lower }}">{{ r.get_status_display }}</span></td>
             <td class="approver-cell {% if not r.approver %}empty{% endif %}">
                 {% if r.approver %}{{ r.approver.full_name }}{% else %}—{% endif %}
             </td>
-            <td class="dates-cell">{{ r.created_at|date:"M j, Y" }}</td>
+            <td class="dates-cell">{{ r.created_at|date:"j N Y" }}</td>
         </tr>
         {% endfor %}
     </tbody>

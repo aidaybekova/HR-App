@@ -1,0 +1,5062 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-10 11:09+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: accounts/admin.py:34
+msgid "Personal info"
+msgstr ""
+
+#: accounts/admin.py:35
+msgid "HR"
+msgstr ""
+
+#: accounts/admin.py:36
+msgid "Permissions"
+msgstr ""
+
+#: accounts/admin.py:38
+msgid "Important dates"
+msgstr ""
+
+#: accounts/forms.py:8 accounts/forms.py:43 employees/forms.py:35
+#: employees/forms.py:261 employees/templates/accounts/login.html:18
+#: employees/templates/accounts/profile.html:96
+#: employees/templates/accounts/register.html:46
+#: employees/templates/employees/detail.html:319
+#: employees/templates/employees/emp_edit.html:266
+msgid "Email"
+msgstr "Elektron pochta"
+
+#: accounts/forms.py:9 employees/forms.py:39 employees/forms.py:41
+#: employees/forms.py:265 employees/forms.py:267
+#: employees/templates/accounts/profile.html:88
+#: employees/templates/accounts/register.html:19
+#: employees/templates/employees/emp_edit.html:273
+msgid "First name"
+msgstr "Ism"
+
+#: accounts/forms.py:10 employees/forms.py:44 employees/forms.py:46
+#: employees/forms.py:270 employees/forms.py:272
+#: employees/templates/accounts/profile.html:92
+#: employees/templates/accounts/register.html:32
+#: employees/templates/employees/emp_edit.html:280
+msgid "Last name"
+msgstr "Familiya"
+
+#: accounts/forms.py:20 accounts/forms.py:44 employees/forms.py:60
+#: employees/templates/accounts/login.html:32
+#: employees/templates/accounts/register.html:60
+msgid "Password"
+msgstr "Parol"
+
+#: accounts/forms.py:21 employees/templates/accounts/register.html:74
+msgid "Confirm password"
+msgstr "Parolni tasdiqlang"
+
+#: accounts/models.py:7
+msgid "HR Admin"
+msgstr "HR Administrator"
+
+#: accounts/models.py:8 employees/forms.py:80 employees/forms.py:299
+#: employees/templates/employees/detail.html:392
+#: employees/templates/employees/emp_edit.html:345
+#: employees/templates/employees/home.html:358
+msgid "Manager"
+msgstr "Menejer"
+
+#: accounts/models.py:9 attendance/models.py:100
+#: attendance/templates/attendance/all.html:338
+#: attendance/templates/attendance/team.html:233
+#: employees/templates/accounts/profile.html:74
+#: leave/templates/leave/all_leave.html:387 payroll/models.py:45
+#: payroll/models.py:185 payroll/templates/payroll/period_detail.html:229
+#: payroll/templates/payroll/salary_list.html:109 performance/models.py:115
+#: performance/templates/performance/cycle_detail.html:323
+#: performance/templates/performance/team_reviews.html:107
+msgid "Employee"
+msgstr "Xodim"
+
+#: accounts/models.py:17
+msgid "The Email field must be set"
+msgstr ""
+
+#: accounts/models.py:34
+msgid "Superuser must have is_staff=True."
+msgstr ""
+
+#: accounts/models.py:36
+msgid "Superuser must have is_superuser=True."
+msgstr ""
+
+#: accounts/models.py:42
+msgid "email address"
+msgstr "elektron pochta manzili"
+
+#: accounts/models.py:43
+msgid "first name"
+msgstr "ism"
+
+#: accounts/models.py:44
+msgid "last name"
+msgstr "familiya"
+
+#: accounts/models.py:45
+msgid "role"
+msgstr "rol"
+
+#: accounts/models.py:46
+msgid "phone"
+msgstr "telefon"
+
+#: accounts/models.py:47 employees/models.py:108
+msgid "date of birth"
+msgstr "tug'ilgan sana"
+
+#: accounts/models.py:48 employees/models.py:37 employees/models.py:53
+#: employees/models.py:126
+msgid "department"
+msgstr "bo'lim"
+
+#: accounts/models.py:49 employees/models.py:68 employees/models.py:132
+msgid "position"
+msgstr "lavozim"
+
+#: accounts/models.py:50 employees/models.py:119
+msgid "address"
+msgstr "manzil"
+
+#: accounts/models.py:51
+msgid "bio"
+msgstr "biografiya"
+
+#: accounts/models.py:52
+msgid "university"
+msgstr "universitet"
+
+#: accounts/models.py:53
+msgid "avatar"
+msgstr "avatar"
+
+#: accounts/models.py:60
+msgid "user"
+msgstr "foydalanuvchi"
+
+#: accounts/models.py:61
+msgid "users"
+msgstr "foydalanuvchilar"
+
+#: accounts/views.py:21
+#, python-format
+msgid "Account created for %(email)s."
+msgstr ""
+
+#: accounts/views.py:34
+msgid "Logged in successfully."
+msgstr "Muvaffaqiyatli kirdingiz."
+
+#: accounts/views.py:40
+msgid "You have been logged out."
+msgstr "Tizimdan chiqdingiz."
+
+#: accounts/views.py:49
+msgid "Profile updated successfully."
+msgstr "Profil muvaffaqiyatli yangilandi."
+
+#: attendance/models.py:31 employees/forms.py:492
+#: employees/templates/employees/detail.html:472 payroll/models.py:113
+#: payroll/templates/payroll/period_create.html:68 performance/models.py:41
+msgid "Name"
+msgstr "Ism"
+
+#: attendance/models.py:35
+msgid "Start time"
+msgstr ""
+
+#: attendance/models.py:36
+msgid "When the work day officially starts."
+msgstr ""
+
+#: attendance/models.py:40
+msgid "End time"
+msgstr ""
+
+#: attendance/models.py:41
+msgid "When the work day officially ends."
+msgstr ""
+
+#: attendance/models.py:45
+msgid "Lunch break (minutes)"
+msgstr ""
+
+#: attendance/models.py:49
+msgid "Late grace period (minutes)"
+msgstr ""
+
+#: attendance/models.py:50
+msgid "Clock-in within this many minutes after start is still on time."
+msgstr ""
+
+#: attendance/models.py:54 employees/forms.py:525 employees/forms.py:603
+#: employees/models.py:85 employees/templates/employees/dept_detail.html:322
+#: employees/templates/employees/dept_form.html:342
+#: employees/templates/employees/home.html:211
+#: employees/templates/employees/pos_detail.html:264
+#: employees/templates/employees/pos_detail.html:270
+#: employees/templates/employees/pos_form.html:318 performance/models.py:35
+#: performance/models.py:321 reports/templates/reports/index.html:339
+msgid "Active"
+msgstr "Faol"
+
+#: attendance/models.py:60
+msgid "Work Schedule"
+msgstr ""
+
+#: attendance/models.py:61
+msgid "Work Schedules"
+msgstr ""
+
+#: attendance/models.py:90 attendance/templates/attendance/team.html:206
+#: attendance/templates/attendance/team.html:286
+msgid "Present"
+msgstr "Kelgan"
+
+#: attendance/models.py:91 attendance/templates/attendance/all.html:343
+#: attendance/templates/attendance/my_attendance.html:514
+#: attendance/templates/attendance/team.html:211
+#: attendance/templates/attendance/team.html:287
+msgid "Late"
+msgstr "Kechikkan"
+
+#: attendance/models.py:92 attendance/templates/attendance/team.html:290
+msgid "Absent"
+msgstr "Kelmagan"
+
+#: attendance/models.py:93
+msgid "Half day"
+msgstr "Yarim kun"
+
+#: attendance/models.py:94
+msgid "On leave"
+msgstr "Ta'tilda"
+
+#: attendance/models.py:103
+msgid "Work date"
+msgstr ""
+
+#: attendance/models.py:104
+msgid "The calendar day this record is for."
+msgstr ""
+
+#: attendance/models.py:108
+msgid "Clock in"
+msgstr "Kelish vaqti"
+
+#: attendance/models.py:112
+msgid "Clock out"
+msgstr "Ketish vaqti"
+
+#: attendance/models.py:117 payroll/models.py:193
+#: payroll/templates/payroll/payslip_detail.html:143
+msgid "Hours worked"
+msgstr "Ishlangan soatlar"
+
+#: attendance/models.py:121
+msgid "Minutes late"
+msgstr ""
+
+#: attendance/models.py:127 attendance/templates/attendance/all.html:306
+#: attendance/templates/attendance/all.html:344
+#: attendance/templates/attendance/my_attendance.html:419
+#: attendance/templates/attendance/my_attendance.html:515
+#: attendance/templates/attendance/team.html:237 employees/forms.py:86
+#: employees/forms.py:305 employees/templates/employees/detail.html:414
+#: employees/templates/employees/emp_edit.html:351
+#: employees/templates/employees/home.html:351
+#: employees/templates/employees/pos_detail.html:268
+#: leave/templates/leave/all_leave.html:331
+#: leave/templates/leave/all_leave.html:392 payroll/models.py:126
+#: payroll/templates/payroll/payslip_detail.html:152 performance/models.py:51
+#: performance/models.py:122
+#: performance/templates/performance/cycle_detail.html:326
+#: performance/templates/performance/my_reviews.html:101
+#: performance/templates/performance/team_reviews.html:110
+msgid "Status"
+msgstr "Holat"
+
+#: attendance/models.py:131 payroll/models.py:129
+#: payroll/templates/payroll/period_create.html:79 performance/models.py:266
+#: performance/templates/performance/review_detail.html:473
+msgid "Notes"
+msgstr ""
+
+#: attendance/models.py:148
+msgid "Attendance record"
+msgstr ""
+
+#: attendance/models.py:149
+msgid "Attendance records"
+msgstr ""
+
+#: attendance/templates/attendance/all.html:4
+#: attendance/templates/attendance/all.html:5
+#: attendance/templates/attendance/all.html:252
+#: templates/dashboard_base.html:447
+msgid "All Attendance"
+msgstr "Barcha davomat"
+
+#: attendance/templates/attendance/all.html:4
+#: attendance/templates/attendance/my_attendance.html:4
+#: attendance/templates/attendance/team.html:4
+#: employees/templates/accounts/auth_base.html:7
+#: employees/templates/accounts/login.html:4
+#: employees/templates/accounts/profile.html:4
+#: employees/templates/accounts/register.html:4
+#: employees/templates/employees/dept_detail.html:4
+#: employees/templates/employees/dept_form.html:4
+#: employees/templates/employees/dept_list.html:4
+#: employees/templates/employees/detail.html:4
+#: employees/templates/employees/emp_edit.html:4
+#: employees/templates/employees/form.html:4
+#: employees/templates/employees/home.html:4
+#: employees/templates/employees/list.html:4
+#: employees/templates/employees/pos_detail.html:4
+#: employees/templates/employees/pos_form.html:4
+#: employees/templates/employees/pos_list.html:4
+#: leave/templates/leave/all_leave.html:4 leave/templates/leave/inbox.html:4
+#: leave/templates/leave/leave_detail.html:4
+#: leave/templates/leave/my_leave.html:4
+#: leave/templates/leave/request_leave.html:4
+#: notifications/templates/notifications/list.html:4
+#: payroll/templates/payroll/my_payslips.html:4
+#: payroll/templates/payroll/payslip_detail.html:4
+#: payroll/templates/payroll/period_create.html:4
+#: payroll/templates/payroll/period_detail.html:4
+#: payroll/templates/payroll/period_list.html:4
+#: payroll/templates/payroll/salary_edit.html:4
+#: payroll/templates/payroll/salary_list.html:4
+#: performance/templates/performance/cycle_create.html:4
+#: performance/templates/performance/cycle_detail.html:4
+#: performance/templates/performance/cycle_list.html:4
+#: performance/templates/performance/my_reviews.html:4
+#: performance/templates/performance/review_detail.html:4
+#: performance/templates/performance/team_reviews.html:4
+#: reports/templates/reports/index.html:4 templates/base.html:7
+#: templates/base.html:14 templates/dashboard_base.html:7
+msgid "HR App"
+msgstr "HR Ilova"
+
+#: attendance/templates/attendance/all.html:253
+msgid "Organization-wide attendance log with filters."
+msgstr "Tashkilot bo'yicha filtrli davomat jurnali."
+
+#: attendance/templates/attendance/all.html:262
+msgid "Export CSV"
+msgstr "CSV eksport"
+
+#: attendance/templates/attendance/all.html:269
+msgid "Today's Records"
+msgstr "Bugungi yozuvlar"
+
+#: attendance/templates/attendance/all.html:271
+msgid "Total entries today"
+msgstr "Bugun jami yozuvlar"
+
+#: attendance/templates/attendance/all.html:274
+msgid "Present Today"
+msgstr "Bugun kelganlar"
+
+#: attendance/templates/attendance/all.html:276
+#: attendance/templates/attendance/my_attendance.html:488
+msgid "Showed up"
+msgstr "Keldi"
+
+#: attendance/templates/attendance/all.html:279
+msgid "Late Today"
+msgstr "Bugun kechikkanlar"
+
+#: attendance/templates/attendance/all.html:281
+msgid "After grace"
+msgstr "Imtiyoz vaqtidan keyin"
+
+#: attendance/templates/attendance/all.html:284
+msgid "Absent Today"
+msgstr "Bugun kelmagan"
+
+#: attendance/templates/attendance/all.html:286
+msgid "No clock-in"
+msgstr "Kelish belgisi yo'q"
+
+#: attendance/templates/attendance/all.html:293
+#: leave/templates/leave/all_leave.html:325
+msgid "Search"
+msgstr "Qidirish"
+
+#: attendance/templates/attendance/all.html:294
+msgid "Name or ID..."
+msgstr ""
+
+#: attendance/templates/attendance/all.html:297
+#: attendance/templates/attendance/all.html:339 employees/forms.py:72
+#: employees/forms.py:291 employees/forms.py:582
+#: employees/templates/accounts/profile.html:79
+#: employees/templates/accounts/profile.html:116
+#: employees/templates/employees/dept_detail.html:5
+#: employees/templates/employees/detail.html:383
+#: employees/templates/employees/detail.html:505
+#: employees/templates/employees/emp_edit.html:332
+#: employees/templates/employees/home.html:322
+#: employees/templates/employees/home.html:344
+#: employees/templates/employees/list.html:290
+#: employees/templates/employees/list.html:318
+#: employees/templates/employees/pos_detail.html:236
+#: leave/templates/leave/all_leave.html:351
+#: leave/templates/leave/all_leave.html:388
+#: payroll/templates/payroll/salary_list.html:110
+#: performance/templates/performance/cycle_detail.html:324
+#: performance/templates/performance/team_reviews.html:109
+#: reports/templates/reports/index.html:289
+msgid "Department"
+msgstr "Bo'lim"
+
+#: attendance/templates/attendance/all.html:299
+#: attendance/templates/attendance/all.html:308
+msgid "All"
+msgstr "Barchasi"
+
+#: attendance/templates/attendance/all.html:315
+msgid "From"
+msgstr "Dan"
+
+#: attendance/templates/attendance/all.html:319
+msgid "To"
+msgstr "Gacha"
+
+#: attendance/templates/attendance/all.html:322
+#: employees/templates/employees/dept_list.html:266
+#: employees/templates/employees/list.html:293
+#: employees/templates/employees/pos_list.html:249
+#: reports/templates/reports/index.html:297
+msgid "Apply"
+msgstr "Qo'llash"
+
+#: attendance/templates/attendance/all.html:323
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:528
+msgid "Clear"
+msgstr "Tozalash"
+
+#: attendance/templates/attendance/all.html:329
+msgid "Attendance Log"
+msgstr "Davomat jurnali"
+
+#: attendance/templates/attendance/all.html:331
+#, python-format
+msgid "Showing %(shown)s of %(total)s"
+msgstr "%(shown)s / %(total)s ko'rsatilmoqda"
+
+#: attendance/templates/attendance/all.html:337
+#: attendance/templates/attendance/my_attendance.html:510
+msgid "Date"
+msgstr "Sana"
+
+#: attendance/templates/attendance/all.html:340
+#: attendance/templates/attendance/my_attendance.html:411
+#: attendance/templates/attendance/my_attendance.html:511
+#: attendance/templates/attendance/team.html:234
+msgid "Clock In"
+msgstr "Kelish"
+
+#: attendance/templates/attendance/all.html:341
+#: attendance/templates/attendance/my_attendance.html:393
+#: attendance/templates/attendance/my_attendance.html:512
+#: attendance/templates/attendance/team.html:235
+msgid "Clock Out"
+msgstr "Ketish"
+
+#: attendance/templates/attendance/all.html:342
+#: attendance/templates/attendance/my_attendance.html:513
+#: attendance/templates/attendance/team.html:236
+msgid "Hours"
+msgstr "Soatlar"
+
+#: attendance/templates/attendance/all.html:386
+msgid "No attendance records found."
+msgstr "Davomat yozuvlari topilmadi."
+
+#: attendance/templates/attendance/all.html:387
+msgid "Try adjusting the filters above."
+msgstr "Yuqoridagi filtrlarni o'zgartiring."
+
+#: attendance/templates/attendance/all.html:397
+msgid ""
+"Showing the most recent 200 records. Use filters (date range, department, "
+"status) to narrow your search, or export to CSV for the full dataset."
+msgstr ""
+
+#: attendance/templates/attendance/my_attendance.html:4
+#: attendance/templates/attendance/my_attendance.html:5
+#: templates/dashboard_base.html:423
+msgid "My Attendance"
+msgstr "Mening davomatim"
+
+#: attendance/templates/attendance/my_attendance.html:364
+msgid "Today"
+msgstr "Bugun"
+
+#: attendance/templates/attendance/my_attendance.html:369
+msgid "Local time"
+msgstr "Mahalliy vaqt"
+
+#: attendance/templates/attendance/my_attendance.html:382
+#: reports/templates/reports/index.html:344
+msgid "On Leave Today"
+msgstr "Bugun ta'tilda"
+
+#: attendance/templates/attendance/my_attendance.html:401
+msgid "Day Complete"
+msgstr "Kun tugadi"
+
+#: attendance/templates/attendance/my_attendance.html:421
+#: attendance/templates/attendance/team.html:216
+#: attendance/templates/attendance/team.html:291 employees/models.py:87
+msgid "On Leave"
+msgstr "Ta'tilda"
+
+#: attendance/templates/attendance/my_attendance.html:423
+msgid "Enjoy your time off!"
+msgstr "Yaxshi dam oling!"
+
+#: attendance/templates/attendance/my_attendance.html:425
+msgid "Clocked In At"
+msgstr "Kelish vaqti"
+
+#: attendance/templates/attendance/my_attendance.html:427
+msgid "Currently working"
+msgstr "Hozir ishlayapti"
+
+#: attendance/templates/attendance/my_attendance.html:429
+msgid "Total Today"
+msgstr "Bugungi jami"
+
+#: attendance/templates/attendance/my_attendance.html:430
+msgid "hours"
+msgstr "soat"
+
+#: attendance/templates/attendance/my_attendance.html:433
+msgid "Schedule"
+msgstr "Jadval"
+
+#: attendance/templates/attendance/my_attendance.html:435
+msgid "Not clocked in yet"
+msgstr "Hali kelmagan"
+
+#: attendance/templates/attendance/my_attendance.html:447
+msgid "This Week"
+msgstr "Bu hafta"
+
+#: attendance/templates/attendance/my_attendance.html:456
+#: reports/templates/reports/index.html:316
+msgid "Leave"
+msgstr "Ta'til"
+
+#: attendance/templates/attendance/my_attendance.html:478
+msgid "Last 30 Days"
+msgstr "Oxirgi 30 kun"
+
+#: attendance/templates/attendance/my_attendance.html:481
+msgid "Hours Worked"
+msgstr "Ishlangan soatlar"
+
+#: attendance/templates/attendance/my_attendance.html:483
+#: employees/templates/employees/dept_detail.html:318
+#: leave/templates/leave/all_leave.html:305
+#: leave/templates/leave/my_leave.html:350
+#: performance/templates/performance/cycle_list.html:187
+msgid "Total"
+msgstr "Jami"
+
+#: attendance/templates/attendance/my_attendance.html:486
+msgid "Days Present"
+msgstr "Kelgan kunlar"
+
+#: attendance/templates/attendance/my_attendance.html:491
+msgid "Days Absent"
+msgstr "Kelmagan kunlar"
+
+#: attendance/templates/attendance/my_attendance.html:493
+msgid "No record"
+msgstr "Yozuv yo'q"
+
+#: attendance/templates/attendance/my_attendance.html:496
+msgid "Late (min)"
+msgstr "Kechikish (min)"
+
+#: attendance/templates/attendance/my_attendance.html:498
+msgid "Cumulative"
+msgstr "Jami"
+
+#: attendance/templates/attendance/my_attendance.html:506
+msgid "History (Last 30 Days)"
+msgstr "Tarix (oxirgi 30 kun)"
+
+#: attendance/templates/attendance/my_attendance.html:537
+msgid "No attendance history yet — clock in to get started!"
+msgstr "Davomat tarixi yo'q — boshlash uchun belgining!"
+
+#: attendance/templates/attendance/team.html:4
+#: attendance/templates/attendance/team.html:5
+#: attendance/templates/attendance/team.html:197
+#: templates/dashboard_base.html:435
+msgid "Team Attendance"
+msgstr "Jamoa davomat"
+
+#: attendance/templates/attendance/team.html:198
+msgid "Live snapshot of your team today."
+msgstr "Jamoangizning bugungi holati."
+
+#: attendance/templates/attendance/team.html:208
+msgid "Clocked in today"
+msgstr "Bugun keldi"
+
+#: attendance/templates/attendance/team.html:213
+msgid "After grace period"
+msgstr "Imtiyoz vaqtidan keyin"
+
+#: attendance/templates/attendance/team.html:218
+msgid "Approved leave today"
+msgstr "Bugun tasdiqlangan ta'til"
+
+#: attendance/templates/attendance/team.html:221
+msgid "Not In Yet"
+msgstr "Hali kelmagan"
+
+#: attendance/templates/attendance/team.html:223
+msgid "No clock-in record"
+msgstr "Kelish yozuvi yo'q"
+
+#: attendance/templates/attendance/team.html:229
+msgid "Team Members"
+msgstr "Jamoa a'zolari"
+
+#: attendance/templates/attendance/team.html:271
+msgid "working…"
+msgstr "ishlayapti…"
+
+#: attendance/templates/attendance/team.html:288
+msgid "Half Day"
+msgstr "Yarim kun"
+
+#: attendance/templates/attendance/team.html:289
+msgid "Not in"
+msgstr "Kelmagan"
+
+#: attendance/templates/attendance/team.html:300
+msgid "No team members yet."
+msgstr "Hali jamoa a'zolari yo'q."
+
+#: attendance/views.py:79 leave/views.py:99 payroll/views.py:336
+#: performance/views.py:194
+msgid "Your account is not linked to an Employee profile. Please contact HR."
+msgstr "Hisobingiz xodim profili bilan bog'liq emas. HR bo'limi bilan bog'laning."
+
+#: attendance/views.py:159 attendance/views.py:191
+msgid "No Employee profile found."
+msgstr "Xodim profili topilmadi."
+
+#: attendance/views.py:165
+msgid "You're on approved leave today; you can't clock in."
+msgstr "Bugun tasdiqlangan ta'tildasiz; kela olmaysiz."
+
+#: attendance/views.py:171
+msgid "You already clocked in today."
+msgstr "Bugun allaqachon kelish belgisini qo'ydingiz."
+
+#: attendance/views.py:180
+#, python-format
+msgid "Clocked in at %(t)s."
+msgstr "%(t)s da kelish belgilandi."
+
+#: attendance/views.py:200
+msgid "You haven't clocked in yet."
+msgstr "Hali kelish belgisini qo'ymadingiz."
+
+#: attendance/views.py:204
+msgid "You already clocked out today."
+msgstr "Bugun allaqachon ketish belgisini qo'ydingiz."
+
+#: attendance/views.py:213
+#, python-format
+msgid "Clocked out. Total: %(h)s hours."
+msgstr "Ketish belgilandi. Jami: %(h)s soat."
+
+#: config/settings.py:140
+msgid "Uzbek"
+msgstr "O'zbekcha"
+
+#: config/settings.py:141
+msgid "Russian"
+msgstr "Ruscha"
+
+#: config/settings.py:142
+msgid "English"
+msgstr "Inglizcha"
+
+#: employees/admin.py:34 employees/templates/employees/emp_edit.html:370
+msgid "Personal"
+msgstr "Shaxsiy"
+
+#: employees/admin.py:36 employees/templates/accounts/profile.html:108
+#: employees/templates/employees/detail.html:435
+#: employees/templates/employees/emp_edit.html:419
+#: employees/templates/employees/form.html:502
+msgid "Address"
+msgstr "Manzil"
+
+#: employees/admin.py:37 employees/templates/employees/detail.html:378
+#: employees/templates/employees/emp_edit.html:310
+#: employees/templates/employees/form.html:309
+msgid "Employment"
+msgstr "Ish"
+
+#: employees/admin.py:39
+msgid "Emergency contact"
+msgstr "Favqulodda aloqa"
+
+#: employees/forms.py:49 employees/forms.py:275
+#: employees/templates/accounts/profile.html:100
+#: employees/templates/employees/detail.html:323
+#: employees/templates/employees/detail.html:478
+#: employees/templates/employees/emp_edit.html:286
+msgid "Phone"
+msgstr "Telefon"
+
+#: employees/forms.py:55 employees/forms.py:281
+#: employees/templates/employees/detail.html:405
+#: employees/templates/employees/emp_edit.html:292
+msgid "Role"
+msgstr "Rol"
+
+#: employees/forms.py:61 employees/templates/employees/form.html:294
+msgid "Minimum 8 characters"
+msgstr "Kamida 8 ta belgi"
+
+#: employees/forms.py:62
+msgid "Initial password. The employee can change it later."
+msgstr "Boshlang'ich parol. Xodim keyinroq o'zgartira oladi."
+
+#: employees/forms.py:67 employees/forms.py:287
+#: employees/templates/employees/detail.html:501
+#: employees/templates/employees/emp_edit.html:318
+#: employees/templates/employees/home.html:341
+msgid "Employee ID"
+msgstr ""
+
+#: employees/forms.py:69
+msgid "Auto-suggested; you can change it."
+msgstr "Avtomatik taklif; o'zgartirishingiz mumkin."
+
+#: employees/forms.py:76 employees/forms.py:295
+#: employees/templates/accounts/profile.html:80
+#: employees/templates/employees/detail.html:387
+#: employees/templates/employees/emp_edit.html:339
+#: employees/templates/employees/home.html:324
+#: employees/templates/employees/home.html:347
+#: employees/templates/employees/list.html:316
+#: employees/templates/employees/pos_detail.html:5
+#: performance/templates/performance/cycle_detail.html:325
+msgid "Position"
+msgstr "Lavozim"
+
+#: employees/forms.py:83 employees/forms.py:302
+#: employees/templates/employees/form.html:383
+msgid "— No manager —"
+msgstr "— Menejer yo'q —"
+
+#: employees/forms.py:91 employees/forms.py:309
+#: employees/templates/employees/detail.html:410
+#: employees/templates/employees/emp_edit.html:325
+msgid "Hire date"
+msgstr "Yollangan sana"
+
+#: employees/forms.py:97 employees/forms.py:315 employees/models.py:100
+#: employees/templates/employees/detail.html:343
+#: employees/templates/employees/emp_edit.html:377
+msgid "PINFL (JSHSHIR)"
+msgstr "PINFL (JSHSHIR)"
+
+#: employees/forms.py:100 employees/forms.py:318
+#: employees/templates/employees/form.html:430
+msgid "14 digits"
+msgstr "14 raqam"
+
+#: employees/forms.py:103 employees/forms.py:321
+#: employees/templates/employees/emp_edit.html:387
+msgid "Passport series"
+msgstr "Pasport seriyasi"
+
+#: employees/forms.py:109 employees/forms.py:327
+#: employees/templates/employees/emp_edit.html:392
+msgid "Passport number"
+msgstr "Pasport raqami"
+
+#: employees/forms.py:115 employees/forms.py:333
+#: employees/templates/employees/detail.html:356
+#: employees/templates/employees/emp_edit.html:382
+msgid "Tax ID (STIR)"
+msgstr "Soliq ID (STIR)"
+
+#: employees/forms.py:120 employees/forms.py:338
+#: employees/templates/accounts/profile.html:104
+#: employees/templates/employees/detail.html:330
+#: employees/templates/employees/emp_edit.html:397
+msgid "Date of birth"
+msgstr "Tug'ilgan sana"
+
+#: employees/forms.py:125 employees/forms.py:343
+#: employees/templates/employees/detail.html:336
+#: employees/templates/employees/emp_edit.html:402
+msgid "Gender"
+msgstr "Jins"
+
+#: employees/forms.py:126 employees/forms.py:344
+msgid "—"
+msgstr "—"
+
+#: employees/forms.py:132 employees/forms.py:350
+#: employees/templates/employees/detail.html:440
+#: employees/templates/employees/emp_edit.html:426
+msgid "Region (viloyat)"
+msgstr "Viloyat"
+
+#: employees/forms.py:135 employees/forms.py:353
+#: employees/templates/employees/form.html:513
+msgid "e.g. Toshkent shahri"
+msgstr "masalan. Toshkent shahri"
+
+#: employees/forms.py:138 employees/forms.py:356
+#: employees/templates/employees/detail.html:446
+#: employees/templates/employees/emp_edit.html:431
+msgid "District (tuman)"
+msgstr "Tuman"
+
+#: employees/forms.py:143 employees/forms.py:361
+#: employees/templates/employees/detail.html:453
+#: employees/templates/employees/emp_edit.html:436
+msgid "Street address"
+msgstr "Ko'cha manzili"
+
+#: employees/forms.py:145 employees/forms.py:363
+#: employees/templates/employees/form.html:533
+msgid "Street, house, apartment"
+msgstr "Ko'cha, uy, xonadon"
+
+#: employees/forms.py:150 employees/forms.py:368
+msgid "Emergency contact name"
+msgstr "Favqulodda aloqa ismi"
+
+#: employees/forms.py:155 employees/forms.py:373
+msgid "Emergency contact phone"
+msgstr "Favqulodda aloqa telefoni"
+
+#: employees/forms.py:168
+msgid "A user with this email already exists."
+msgstr "Bu email bilan foydalanuvchi allaqachon mavjud."
+
+#: employees/forms.py:174 employees/forms.py:415
+msgid "This Employee ID is already taken."
+msgstr "Bu xodim IDsi allaqachon band."
+
+#: employees/forms.py:181 employees/forms.py:422
+msgid "PINFL must be exactly 14 digits."
+msgstr "PINFL aynan 14 ta raqamdan iborat bo'lishi kerak."
+
+#: employees/forms.py:183 employees/forms.py:427
+msgid "This PINFL is already registered."
+msgstr "Bu PINFL allaqachon ro'yxatdan o'tgan."
+
+#: employees/forms.py:199 employees/forms.py:438
+msgid "This position does not belong to the selected department."
+msgstr "Bu lavozim tanlangan bo'limga tegishli emas."
+
+#: employees/forms.py:406
+msgid "Another user with this email already exists."
+msgstr "Bu email bilan boshqa foydalanuvchi allaqachon mavjud."
+
+#: employees/forms.py:494 employees/templates/employees/dept_form.html:255
+msgid "e.g. Information Technology"
+msgstr "masalan. Axborot texnologiyalari"
+
+#: employees/forms.py:497
+msgid "Code"
+msgstr "Kod"
+
+#: employees/forms.py:499
+msgid "Short uppercase code, e.g. IT, HR, FIN."
+msgstr "Qisqa kod, masalan IT, HR, FIN."
+
+#: employees/forms.py:503 employees/forms.py:587 performance/models.py:55
+#: performance/models.py:228 performance/models.py:294
+#: performance/templates/performance/cycle_create.html:163
+msgid "Description"
+msgstr "Tavsif"
+
+#: employees/forms.py:507 employees/templates/employees/dept_form.html:283
+msgid "What does this department do?"
+msgstr "Bu bo'lim nima bilan shug'ullanadi?"
+
+#: employees/forms.py:511
+msgid "Parent department"
+msgstr "Asosiy bo'lim"
+
+#: employees/forms.py:514 employees/templates/employees/dept_form.html:307
+msgid "— None (top-level) —"
+msgstr "— Yo'q (yuqori daraja) —"
+
+#: employees/forms.py:515
+msgid "Optional. Used for org hierarchy."
+msgstr "Ixtiyoriy. Tashkilot ierarxiyasi uchun."
+
+#: employees/forms.py:518 employees/templates/employees/dept_detail.html:288
+#: employees/templates/employees/dept_detail.html:298
+#: employees/templates/employees/dept_detail.html:308
+msgid "Department head"
+msgstr "Bo'lim boshlig'i"
+
+#: employees/forms.py:521 employees/templates/employees/dept_form.html:324
+msgid "— Not assigned —"
+msgstr "— Tayinlanmagan —"
+
+#: employees/forms.py:522
+msgid "You can assign a head later."
+msgstr "Boshlig'ni keyinroq tayinlashingiz mumkin."
+
+#: employees/forms.py:544
+msgid "Code is required."
+msgstr "Kod talab qilinadi."
+
+#: employees/forms.py:546
+msgid "Code can only contain letters, digits, and underscores."
+msgstr "Kod faqat harflar, raqamlar va pastki chiziqlardan iborat bo'lishi mumkin."
+
+#: employees/forms.py:548
+msgid "A department with this code already exists."
+msgstr "Bu kod bilan bo'lim allaqachon mavjud."
+
+#: employees/forms.py:554
+msgid "A department with this name already exists."
+msgstr "Bu nom bilan bo'lim allaqachon mavjud."
+
+#: employees/forms.py:577 notifications/models.py:44 performance/models.py:293
+msgid "Title"
+msgstr "Sarlavha"
+
+#: employees/forms.py:579 employees/templates/employees/pos_form.html:258
+msgid "e.g. Senior Software Engineer"
+msgstr "masalan. Katta dasturchi"
+
+#: employees/forms.py:584 employees/templates/employees/form.html:348
+#: employees/templates/employees/pos_form.html:271
+msgid "— Select department —"
+msgstr "— Bo'limni tanlang —"
+
+#: employees/forms.py:591 employees/templates/employees/pos_form.html:288
+msgid "Key responsibilities, requirements, etc."
+msgstr "Asosiy mas'uliyatlar, talablar va h.k."
+
+#: employees/forms.py:595
+msgid "Base salary (UZS)"
+msgstr "Asosiy ish haqi (UZS)"
+
+#: employees/forms.py:599
+msgid "Monthly base salary in Uzbek soum."
+msgstr "O'zbek so'mida oylik asosiy ish haqi."
+
+#: employees/forms.py:619
+msgid "A position with this title already exists in this department."
+msgstr "Bu nom bilan lavozim bu bo'limda allaqachon mavjud."
+
+#: employees/models.py:9 leave/models.py:33
+msgid "name"
+msgstr "nom"
+
+#: employees/models.py:11 leave/models.py:38
+msgid "code"
+msgstr "kod"
+
+#: employees/models.py:14
+msgid "Short code, e.g. IT, HR, FIN"
+msgstr "Qisqa kod, masalan IT, HR, FIN"
+
+#: employees/models.py:16 employees/models.py:55 leave/models.py:43
+msgid "description"
+msgstr "tavsif"
+
+#: employees/models.py:22
+msgid "parent department"
+msgstr "asosiy bo'lim"
+
+#: employees/models.py:29
+msgid "department head"
+msgstr "bo'lim boshlig'i"
+
+#: employees/models.py:32 employees/models.py:63
+msgid "active"
+msgstr "faol"
+
+#: employees/models.py:33 employees/models.py:64 employees/models.py:165
+msgid "created at"
+msgstr "yaratilgan"
+
+#: employees/models.py:34 employees/models.py:65 employees/models.py:166
+msgid "updated at"
+msgstr "yangilangan"
+
+#: employees/models.py:38
+msgid "departments"
+msgstr "bo'limlar"
+
+#: employees/models.py:48
+msgid "title"
+msgstr "sarlavha"
+
+#: employees/models.py:57
+msgid "base salary"
+msgstr "asosiy ish haqi"
+
+#: employees/models.py:60
+msgid "Monthly base salary in UZS"
+msgstr "UZSda oylik asosiy ish haqi"
+
+#: employees/models.py:69
+msgid "positions"
+msgstr "lavozimlar"
+
+#: employees/models.py:81 employees/templates/employees/dept_detail.html:326
+msgid "Male"
+msgstr "Erkak"
+
+#: employees/models.py:82 employees/templates/employees/dept_detail.html:330
+msgid "Female"
+msgstr "Ayol"
+
+#: employees/models.py:86
+msgid "Probation"
+msgstr "Sinov muddati"
+
+#: employees/models.py:88
+msgid "Terminated"
+msgstr "Ishdan bo'shatilgan"
+
+#: employees/models.py:94
+msgid "user account"
+msgstr "foydalanuvchi hisobi"
+
+#: employees/models.py:96
+msgid "employee ID"
+msgstr "xodim IDsi"
+
+#: employees/models.py:105
+msgid "passport series"
+msgstr "pasport seriyasi"
+
+#: employees/models.py:106
+msgid "passport number"
+msgstr "pasport raqami"
+
+#: employees/models.py:107
+msgid "tax ID (STIR)"
+msgstr "soliq ID (STIR)"
+
+#: employees/models.py:110
+msgid "gender"
+msgstr "jins"
+
+#: employees/models.py:117
+msgid "region (viloyat)"
+msgstr "viloyat"
+
+#: employees/models.py:118
+msgid "district (tuman)"
+msgstr "tuman"
+
+#: employees/models.py:139
+msgid "manager"
+msgstr "menejer"
+
+#: employees/models.py:142 leave/models.py:180
+msgid "status"
+msgstr "holat"
+
+#: employees/models.py:147
+msgid "hire date"
+msgstr "yollangan sana"
+
+#: employees/models.py:149
+msgid "termination date"
+msgstr "ishdan bo'shagan sana"
+
+#: employees/models.py:155
+msgid "emergency contact name"
+msgstr "favqulodda aloqa ismi"
+
+#: employees/models.py:160
+msgid "emergency contact phone"
+msgstr "favqulodda aloqa telefoni"
+
+#: employees/models.py:169 employees/templates/employees/dept_list.html:312
+#: leave/models.py:90 leave/models.py:154
+msgid "employee"
+msgid_plural "employees"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/models.py:170 reports/templates/reports/index.html:392
+msgid "employees"
+msgstr "xodimlar"
+
+#: employees/templates/accounts/auth_base.html:209
+msgid "Manage your team with confidence."
+msgstr "Jamoangizni ishonch bilan boshqaring."
+
+#: employees/templates/accounts/auth_base.html:210
+msgid ""
+"A modern multilingual employee management system designed for the modern "
+"workplace in Uzbekistan."
+msgstr ""
+
+#: employees/templates/accounts/auth_base.html:216
+msgid "Multilingual — Uzbek, Russian, English"
+msgstr "Ko'p tilli — O'zbek, Rus, Ingliz"
+
+#: employees/templates/accounts/auth_base.html:220
+msgid "Comprehensive employee tracking"
+msgstr "Keng qamrovli xodimlarni kuzatish"
+
+#: employees/templates/accounts/auth_base.html:224
+msgid "Secure and reliable"
+msgstr "Xavfsiz va ishonchli"
+
+#: employees/templates/accounts/login.html:4
+msgid "Login"
+msgstr "Kirish"
+
+#: employees/templates/accounts/login.html:7
+#: employees/templates/employees/home.html:195
+msgid "Welcome back"
+msgstr "Xush kelibsiz"
+
+#: employees/templates/accounts/login.html:8
+msgid "Sign in to your account to continue"
+msgstr "Davom etish uchun hisobingizga kiring"
+
+#: employees/templates/accounts/login.html:44
+#: employees/templates/accounts/register.html:91
+msgid "Sign in"
+msgstr "Kirish"
+
+#: employees/templates/accounts/login.html:48
+msgid "Access is provided by your HR department."
+msgstr "Kirish HR bo'limi tomonidan ta'minlanadi."
+
+#: employees/templates/accounts/profile.html:4
+#: employees/templates/accounts/profile.html:5
+#: employees/templates/employees/home.html:337
+#: templates/dashboard_base.html:572
+msgid "My Profile"
+msgstr "Mening profilim"
+
+#: employees/templates/accounts/profile.html:72
+msgid "Administrator"
+msgstr "Administrator"
+
+#: employees/templates/accounts/profile.html:73
+msgid "Staff"
+msgstr "Xodim"
+
+#: employees/templates/accounts/profile.html:77
+#: employees/templates/employees/detail.html:509
+msgid "Joined"
+msgstr "Qo'shilgan sana"
+
+#: employees/templates/accounts/profile.html:78
+msgid "Last login"
+msgstr "Oxirgi kirish"
+
+#: employees/templates/accounts/profile.html:85
+msgid "Personal information"
+msgstr "Shaxsiy ma'lumotlar"
+
+#: employees/templates/accounts/profile.html:113
+msgid "Work"
+msgstr "Ish"
+
+#: employees/templates/accounts/profile.html:120
+msgid "Position / Job title"
+msgstr "Lavozim"
+
+#: employees/templates/accounts/profile.html:125
+msgid "Education"
+msgstr "Ta'lim"
+
+#: employees/templates/accounts/profile.html:128
+msgid "University"
+msgstr "Universitet"
+
+#: employees/templates/accounts/profile.html:133
+msgid "About me"
+msgstr "Men haqimda"
+
+#: employees/templates/accounts/profile.html:135
+msgid "Bio"
+msgstr "Biografiya"
+
+#: employees/templates/accounts/profile.html:142
+msgid "Save changes"
+msgstr "O'zgarishlarni saqlash"
+
+#: employees/templates/accounts/register.html:4
+msgid "Register"
+msgstr "Ro'yxatdan o'tish"
+
+#: employees/templates/accounts/register.html:7
+#: employees/templates/accounts/register.html:86
+msgid "Create account"
+msgstr "Hisob yaratish"
+
+#: employees/templates/accounts/register.html:8
+msgid "Start managing your team today"
+msgstr "Jamoangizni bugunoq boshqarishni boshlang"
+
+#: employees/templates/accounts/register.html:70
+msgid "At least 8 characters"
+msgstr "Kamida 8 ta belgi"
+
+#: employees/templates/accounts/register.html:90
+msgid "Already have an account?"
+msgstr "Hisobingiz bormi?"
+
+#: employees/templates/employees/dept_detail.html:266
+#: employees/templates/employees/dept_form.html:218
+msgid "Back to departments"
+msgstr "Bo'limlarga qaytish"
+
+#: employees/templates/employees/dept_detail.html:277
+#: employees/templates/employees/dept_list.html:287
+#: employees/templates/employees/pos_detail.html:244
+msgid "No description provided."
+msgstr "Tavsif berilmagan."
+
+#: employees/templates/employees/dept_detail.html:309
+#: employees/templates/employees/dept_list.html:303
+msgid "Not assigned"
+msgstr "Tayinlanmagan"
+
+#: employees/templates/employees/dept_detail.html:342
+#: employees/templates/employees/list.html:4
+#: employees/templates/employees/list.html:5
+#: employees/templates/employees/list.html:237
+#: templates/dashboard_base.html:392
+msgid "Employees"
+msgstr "Xodimlar"
+
+#: employees/templates/employees/dept_detail.html:343
+#: employees/templates/employees/home.html:299
+#: employees/templates/employees/pos_detail.html:279
+msgid "people"
+msgstr "kishi"
+
+#: employees/templates/employees/dept_detail.html:357
+msgid "No employees in this department yet."
+msgstr "Bu bo'limda hali xodimlar yo'q."
+
+#: employees/templates/employees/dept_detail.html:366
+#: employees/templates/employees/pos_list.html:4
+#: employees/templates/employees/pos_list.html:5
+#: employees/templates/employees/pos_list.html:221
+#: templates/dashboard_base.html:409
+msgid "Positions"
+msgstr "Lavozimlar"
+
+#: employees/templates/employees/dept_detail.html:378
+msgid "No positions defined."
+msgstr "Lavozimlar aniqlanmagan."
+
+#: employees/templates/employees/dept_detail.html:384
+msgid "Status Breakdown"
+msgstr "Holat bo'yicha taqsimot"
+
+#: employees/templates/employees/dept_detail.html:393
+msgid "No data."
+msgstr "Ma'lumot yo'q."
+
+#: employees/templates/employees/dept_form.html:4
+#: employees/templates/employees/dept_form.html:5
+#: employees/templates/employees/dept_list.html:257
+msgid "Add Department"
+msgstr "Bo'lim qo'shish"
+
+#: employees/templates/employees/dept_form.html:222
+msgid "Add new department"
+msgstr "Yangi bo'lim qo'shish"
+
+#: employees/templates/employees/dept_form.html:223
+msgid "Create a new department in your organization."
+msgstr "Tashkilotingizda yangi bo'lim yarating."
+
+#: employees/templates/employees/dept_form.html:242
+msgid "Department Info"
+msgstr "Bo'lim ma'lumotlari"
+
+#: employees/templates/employees/dept_form.html:298
+msgid "Hierarchy & Leadership"
+msgstr "Ierarxiya va rahbarlik"
+
+#: employees/templates/employees/dept_form.html:351
+#: employees/templates/employees/emp_edit.html:474
+#: employees/templates/employees/form.html:574
+#: employees/templates/employees/pos_form.html:326
+#: leave/templates/leave/inbox.html:410 leave/templates/leave/inbox.html:422
+#: leave/templates/leave/leave_detail.html:510
+#: leave/templates/leave/leave_detail.html:522
+#: leave/templates/leave/request_leave.html:315
+#: payroll/templates/payroll/period_create.html:84
+#: payroll/templates/payroll/salary_edit.html:118
+#: performance/templates/performance/cycle_create.html:170
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#: employees/templates/employees/dept_form.html:356
+msgid "Create Department"
+msgstr "Bo'lim yaratish"
+
+#: employees/templates/employees/dept_list.html:4
+#: employees/templates/employees/dept_list.html:5
+#: employees/templates/employees/dept_list.html:248
+#: employees/templates/employees/home.html:217
+#: reports/templates/reports/index.html:354 templates/dashboard_base.html:400
+msgid "Departments"
+msgstr "Bo'limlar"
+
+#: employees/templates/employees/dept_list.html:249
+msgid "Explore your organization's structure."
+msgstr "Tashkilotingiz tuzilmasini o'rganing."
+
+#: employees/templates/employees/dept_list.html:265
+msgid "Search by name, code, description..."
+msgstr "Nom, kod, tavsif bo'yicha qidirish..."
+
+#: employees/templates/employees/dept_list.html:270
+#, python-format
+msgid "%(counter)s department found"
+msgid_plural "%(counter)s departments found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/dept_list.html:296
+#: employees/templates/employees/dept_list.html:302
+msgid "Head"
+msgstr "Boshlig'i"
+
+#: employees/templates/employees/dept_list.html:326
+msgid "No departments found"
+msgstr "Bo'limlar topilmadi"
+
+#: employees/templates/employees/dept_list.html:327
+msgid "Try a different search term."
+msgstr "Boshqa qidiruv so'zini sinab ko'ring."
+
+#: employees/templates/employees/detail.html:5
+msgid "Employee Profile"
+msgstr "Xodim profili"
+
+#: employees/templates/employees/detail.html:262
+#: employees/templates/employees/form.html:191
+msgid "Back to all employees"
+msgstr "Barcha xodimlarga qaytish"
+
+#: employees/templates/employees/detail.html:293
+#: payroll/templates/payroll/salary_list.html:153
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#: employees/templates/employees/detail.html:314
+#: employees/templates/employees/form.html:419
+msgid "Personal Information"
+msgstr "Shaxsiy ma'lumotlar"
+
+#: employees/templates/employees/detail.html:325
+#: employees/templates/employees/detail.html:332
+#: employees/templates/employees/detail.html:338
+#: employees/templates/employees/detail.html:345
+#: employees/templates/employees/detail.html:351
+#: employees/templates/employees/detail.html:358
+#: employees/templates/employees/detail.html:442
+#: employees/templates/employees/detail.html:448
+#: employees/templates/employees/detail.html:455
+#: employees/templates/employees/detail.html:474
+#: employees/templates/employees/detail.html:480
+msgid "Not provided"
+msgstr "Ko'rsatilmagan"
+
+#: employees/templates/employees/detail.html:349
+msgid "Passport"
+msgstr "Pasport"
+
+#: employees/templates/employees/detail.html:366
+msgid "Personal information is private"
+msgstr "Shaxsiy ma'lumotlar maxfiy"
+
+#: employees/templates/employees/detail.html:367
+msgid "Only HR Admins, Managers, and the employee themselves can view this."
+msgstr "Faqat HR administratorlar, menejerlar va xodimning o'zi ko'ra oladi."
+
+#: employees/templates/employees/detail.html:400
+msgid "No manager assigned"
+msgstr "Menejer tayinlanmagan"
+
+#: employees/templates/employees/detail.html:420
+msgid "Termination date"
+msgstr "Ishdan bo'shagan sana"
+
+#: employees/templates/employees/detail.html:467
+#: employees/templates/employees/emp_edit.html:452
+#: employees/templates/employees/form.html:545
+msgid "Emergency Contact"
+msgstr "Favqulodda aloqa"
+
+#: employees/templates/employees/detail.html:497
+#: leave/templates/leave/leave_detail.html:618
+msgid "Quick Facts"
+msgstr "Qisqa faktlar"
+
+#: employees/templates/employees/detail.html:513
+msgid "Direct reports"
+msgstr "Bevosita bo'ysunuvchilar"
+
+#: employees/templates/employees/detail.html:527
+msgid "Direct Reports"
+msgstr "Bevosita bo'ysunuvchilar"
+
+#: employees/templates/employees/emp_edit.html:4
+#: employees/templates/employees/emp_edit.html:5
+msgid "Edit Employee"
+msgstr "Xodimni tahrirlash"
+
+#: employees/templates/employees/emp_edit.html:221
+msgid "Back to profile"
+msgstr "Profilga qaytish"
+
+#: employees/templates/employees/emp_edit.html:258
+#: employees/templates/employees/form.html:215
+#: templates/dashboard_base.html:565
+msgid "Account"
+msgstr "Hisob"
+
+#: employees/templates/employees/emp_edit.html:259
+msgid "Login credentials and role"
+msgstr "Kirish ma'lumotlari va rol"
+
+#: employees/templates/employees/emp_edit.html:311
+msgid "Job details and reporting"
+msgstr "Ish tafsilotlari va hisobot"
+
+#: employees/templates/employees/emp_edit.html:371
+msgid "Identity documents and demographics"
+msgstr "Hujjatlar va demografiya"
+
+#: employees/templates/employees/emp_edit.html:420
+msgid "Where the employee lives"
+msgstr "Xodim yashash joyi"
+
+#: employees/templates/employees/emp_edit.html:453
+msgid "Who to call in an emergency"
+msgstr "Favqulodda holatda kimga qo'ng'iroq qilish kerak"
+
+#: employees/templates/employees/emp_edit.html:459
+msgid "Contact name"
+msgstr "Aloqa ismi"
+
+#: employees/templates/employees/emp_edit.html:464
+msgid "Contact phone"
+msgstr "Aloqa telefoni"
+
+#: employees/templates/employees/emp_edit.html:482
+msgid "Save Changes"
+msgstr "O'zgarishlarni saqlash"
+
+#: employees/templates/employees/form.html:4
+#: employees/templates/employees/form.html:5
+#: employees/templates/employees/list.html:246
+msgid "Add Employee"
+msgstr "Xodim qo'shish"
+
+#: employees/templates/employees/form.html:195
+msgid "Add new employee"
+msgstr "Yangi xodim qo'shish"
+
+#: employees/templates/employees/form.html:196
+msgid "Create a new user account and employee profile in one step."
+msgstr "Bir qadamda foydalanuvchi hisobi va xodim profilini yarating."
+
+#: employees/templates/employees/form.html:367
+msgid "— Select position —"
+msgstr "— Lavozimni tanlang —"
+
+#: employees/templates/employees/form.html:579
+msgid "Create Employee"
+msgstr "Xodim yaratish"
+
+#: employees/templates/employees/home.html:4
+#: employees/templates/employees/home.html:5 templates/dashboard_base.html:7
+#: templates/dashboard_base.html:380 templates/dashboard_base.html:600
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
+
+#: employees/templates/employees/home.html:193
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Xush kelibsiz, %(name)s"
+
+#: employees/templates/employees/home.html:198
+msgid "Here's what's happening with your team today."
+msgstr "Bugun jamoangizda nima bo'layotgani."
+
+#: employees/templates/employees/home.html:205
+#: employees/templates/employees/pos_detail.html:260
+#: reports/templates/reports/index.html:334
+msgid "Total Employees"
+msgstr "Jami xodimlar"
+
+#: employees/templates/employees/home.html:207
+msgid "Across all departments"
+msgstr "Barcha bo'limlar bo'yicha"
+
+#: employees/templates/employees/home.html:213
+#: reports/templates/reports/index.html:341
+msgid "Currently employed"
+msgstr "Hozir ishlayapti"
+
+#: employees/templates/employees/home.html:219
+#: reports/templates/reports/index.html:356
+msgid "Active departments"
+msgstr "Faol bo'limlar"
+
+#: employees/templates/employees/home.html:223
+#: employees/templates/employees/home.html:256
+msgid "Recent Hires"
+msgstr "Yangi xodimlar"
+
+#: employees/templates/employees/home.html:225
+msgid "In the last 30 days"
+msgstr "Oxirgi 30 kunda"
+
+#: employees/templates/employees/home.html:236
+msgid "Employees by Department"
+msgstr "Bo'limlar bo'yicha xodimlar"
+
+#: employees/templates/employees/home.html:237
+msgid "Live data"
+msgstr "Jonli ma'lumotlar"
+
+#: employees/templates/employees/home.html:249
+msgid "No departments yet."
+msgstr "Hali bo'limlar yo'q."
+
+#: employees/templates/employees/home.html:257
+msgid "Latest 5"
+msgstr "Oxirgi 5"
+
+#: employees/templates/employees/home.html:271
+msgid "No recent hires."
+msgstr "Yangi xodimlar yo'q."
+
+#: employees/templates/employees/home.html:278
+msgid "Employee Status Breakdown"
+msgstr "Xodimlar holati bo'yicha taqsimot"
+
+#: employees/templates/employees/home.html:287
+msgid "No data yet."
+msgstr "Hali ma'lumot yo'q."
+
+#: employees/templates/employees/home.html:298
+msgid "My Team"
+msgstr "Mening jamoam"
+
+#: employees/templates/employees/home.html:313
+msgid "You don't have any direct reports yet."
+msgstr "Hali bevosita bo'ysunuvchilaringiz yo'q."
+
+#: employees/templates/employees/home.html:319
+msgid "Department Overview"
+msgstr "Bo'lim umumiy ko'rinishi"
+
+#: employees/templates/employees/home.html:326
+#: employees/templates/employees/home.html:354
+msgid "Hire Date"
+msgstr "Yollangan sana"
+
+#: employees/templates/employees/home.html:369
+msgid "Your employee profile hasn't been set up yet. Please contact HR."
+msgstr "Xodim profilingiz hali sozlanmagan. HR bilan bog'laning."
+
+#: employees/templates/employees/list.html:238
+msgid "Browse, search and manage your team."
+msgstr "Jamoangizni ko'ring, qidiring va boshqaring."
+
+#: employees/templates/employees/list.html:254
+msgid "Search by name, email, ID, PINFL..."
+msgstr "Ism, email, ID, PINFL bo'yicha qidirish..."
+
+#: employees/templates/employees/list.html:257
+#: employees/templates/employees/pos_list.html:241
+#: leave/templates/leave/all_leave.html:353
+#: reports/templates/reports/index.html:291
+msgid "All departments"
+msgstr "Barcha bo'limlar"
+
+#: employees/templates/employees/list.html:266
+#: leave/templates/leave/all_leave.html:333
+msgid "All statuses"
+msgstr "Barcha holatlar"
+
+#: employees/templates/employees/list.html:275
+msgid "All genders"
+msgstr "Barcha jinslar"
+
+#: employees/templates/employees/list.html:284
+msgid "ID (A→Z)"
+msgstr "ID (A→Z)"
+
+#: employees/templates/employees/list.html:285
+msgid "ID (Z→A)"
+msgstr "ID (Z→A)"
+
+#: employees/templates/employees/list.html:286
+msgid "Name (A→Z)"
+msgstr "Ism (A→Z)"
+
+#: employees/templates/employees/list.html:287
+msgid "Name (Z→A)"
+msgstr "Ism (Z→A)"
+
+#: employees/templates/employees/list.html:288
+msgid "Oldest first"
+msgstr "Avval eskisi"
+
+#: employees/templates/employees/list.html:289
+msgid "Newest first"
+msgstr "Avval yangisi"
+
+#: employees/templates/employees/list.html:297
+#, python-format
+msgid "%(counter)s employee found"
+msgid_plural "%(counter)s employees found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/list.html:320
+msgid "Hired"
+msgstr "Yollangan"
+
+#: employees/templates/employees/list.html:336
+#: employees/templates/employees/list.html:338
+msgid "Previous"
+msgstr "Oldingi"
+
+#: employees/templates/employees/list.html:350
+#: employees/templates/employees/list.html:352
+msgid "Next"
+msgstr "Keyingi"
+
+#: employees/templates/employees/list.html:360
+msgid "No employees found"
+msgstr "Xodimlar topilmadi"
+
+#: employees/templates/employees/list.html:361
+msgid "Try adjusting your filters or search query."
+msgstr "Filtrlar yoki qidiruv so'rovini o'zgartiring."
+
+#: employees/templates/employees/pos_detail.html:230
+#: employees/templates/employees/pos_form.html:223
+msgid "Back to positions"
+msgstr "Lavozimlarga qaytish"
+
+#: employees/templates/employees/pos_detail.html:249
+msgid "Base salary"
+msgstr "Asosiy ish haqi"
+
+#: employees/templates/employees/pos_detail.html:270
+msgid "Inactive"
+msgstr "Nofaol"
+
+#: employees/templates/employees/pos_detail.html:278
+msgid "People in this Position"
+msgstr "Bu lavozimdagi xodimlar"
+
+#: employees/templates/employees/pos_detail.html:297
+msgid "No employees in this position yet."
+msgstr "Bu lavozimda hali xodimlar yo'q."
+
+#: employees/templates/employees/pos_form.html:4
+#: employees/templates/employees/pos_form.html:5
+#: employees/templates/employees/pos_list.html:230
+msgid "Add Position"
+msgstr "Lavozim qo'shish"
+
+#: employees/templates/employees/pos_form.html:227
+msgid "Add new position"
+msgstr "Yangi lavozim qo'shish"
+
+#: employees/templates/employees/pos_form.html:228
+msgid "Define a new job role within a department."
+msgstr "Bo'lim ichida yangi lavozim aniqlang."
+
+#: employees/templates/employees/pos_form.html:245
+msgid "Position Info"
+msgstr "Lavozim ma'lumotlari"
+
+#: employees/templates/employees/pos_form.html:331
+msgid "Create Position"
+msgstr "Lavozim yaratish"
+
+#: employees/templates/employees/pos_list.html:222
+msgid "Job roles defined across your organization."
+msgstr "Tashkilotda aniqlangan lavozimlar."
+
+#: employees/templates/employees/pos_list.html:238
+msgid "Search by title, description..."
+msgstr "Sarlavha, tavsif bo'yicha qidirish..."
+
+#: employees/templates/employees/pos_list.html:253
+#, python-format
+msgid "%(counter)s position found"
+msgid_plural "%(counter)s positions found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/pos_list.html:264
+#, python-format
+msgid "%(counter)s position"
+msgid_plural "%(counter)s positions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/pos_list.html:277
+#, python-format
+msgid "%(counter)s employee"
+msgid_plural "%(counter)s employees"
+msgstr[0] ""
+msgstr[1] ""
+
+#: employees/templates/employees/pos_list.html:292
+msgid "No positions found"
+msgstr "Lavozimlar topilmadi"
+
+#: employees/templates/employees/pos_list.html:293
+msgid "Try adjusting your search or filter."
+msgstr "Qidiruv yoki filtrni o'zgartiring."
+
+#: employees/views.py:192
+msgid "You don't have permission to view this profile."
+msgstr "Bu profilni ko'rishga ruxsatingiz yo'q."
+
+#: employees/views.py:241
+#, python-brace-format
+msgid "Employee {name} ({eid}) created successfully."
+msgstr "Xodim {name} ({eid}) muvaffaqiyatli yaratildi."
+
+#: employees/views.py:282
+#, python-brace-format
+msgid "Employee {name} updated successfully."
+msgstr "Xodim {name} muvaffaqiyatli yangilandi."
+
+#: employees/views.py:421
+#, python-brace-format
+msgid "Department \"{name}\" ({code}) created successfully."
+msgstr ""
+
+#: employees/views.py:521
+#, python-brace-format
+msgid "Position \"{title}\" created successfully."
+msgstr ""
+
+#: leave/forms.py:18 leave/models.py:65
+msgid "Leave type"
+msgstr "Ta'til turi"
+
+#: leave/forms.py:20 leave/templates/leave/request_leave.html:247
+msgid "— Select leave type —"
+msgstr "— Ta'til turini tanlang —"
+
+#: leave/forms.py:23
+msgid "Start date"
+msgstr "Boshlanish sanasi"
+
+#: leave/forms.py:27
+msgid "End date"
+msgstr "Tugash sanasi"
+
+#: leave/forms.py:31 leave/templates/leave/inbox.html:382
+#: leave/templates/leave/leave_detail.html:533
+msgid "Reason"
+msgstr "Sabab"
+
+#: leave/forms.py:34 leave/templates/leave/request_leave.html:306
+msgid "Briefly explain why you need this leave..."
+msgstr "Ta'til sababini qisqacha tushuntiring..."
+
+#: leave/forms.py:36
+msgid "Your manager will see this when reviewing the request."
+msgstr "Menejeringiz so'rovni ko'rib chiqishda buni ko'radi."
+
+#: leave/forms.py:51
+msgid "Start date cannot be in the past."
+msgstr "Boshlanish sanasi o'tmishda bo'lolmaydi."
+
+#: leave/forms.py:66 leave/models.py:240
+msgid "End date cannot be earlier than start date."
+msgstr "Tugash sanasi boshlanish sanasidan oldin bo'lolmaydi."
+
+#: leave/forms.py:85
+msgid "The selected range contains no weekdays."
+msgstr "Tanlangan oraliqda ish kunlari yo'q."
+
+#: leave/forms.py:100
+#, python-format
+msgid ""
+"You only have %(remaining)s day(s) of %(name)s remaining; you requested "
+"%(req)s."
+msgstr ""
+
+#: leave/forms.py:119
+msgid ""
+"You already have a pending or approved leave request that overlaps with "
+"these dates."
+msgstr ""
+
+#: leave/models.py:41
+msgid "Short code like ANNUAL, SICK, UNPAID."
+msgstr "Qisqa kod, masalan ANNUAL, SICK, UNPAID."
+
+#: leave/models.py:46
+msgid "default days per year"
+msgstr "yiliga standart kunlar"
+
+#: leave/models.py:48
+msgid "0 means no fixed allowance (unlimited / unpaid)."
+msgstr "0 - belgilangan limit yo'q degani."
+
+#: leave/models.py:50
+msgid "is paid"
+msgstr "to'lovli"
+
+#: leave/models.py:51
+msgid "requires approval"
+msgstr "tasdiqlash talab qilinadi"
+
+#: leave/models.py:55
+msgid "color"
+msgstr "rang"
+
+#: leave/models.py:58
+msgid "Hex color, e.g. #4F46E5"
+msgstr "Hex rang, masalan #4F46E5"
+
+#: leave/models.py:61
+msgid "is active"
+msgstr "faol"
+
+#: leave/models.py:66
+msgid "Leave types"
+msgstr "Ta'til turlari"
+
+#: leave/models.py:96 leave/models.py:160
+msgid "leave type"
+msgstr "ta'til turi"
+
+#: leave/models.py:98
+msgid "year"
+msgstr "yil"
+
+#: leave/models.py:101 leave/models.py:166
+msgid "total days"
+msgstr "jami kunlar"
+
+#: leave/models.py:107
+msgid "used days"
+msgstr "ishlatilgan kunlar"
+
+#: leave/models.py:117
+msgid "Leave balance"
+msgstr ""
+
+#: leave/models.py:118
+msgid "Leave balances"
+msgstr "Ta'til qoldiqlari"
+
+#: leave/models.py:144 leave/templates/leave/all_leave.html:309
+#: leave/templates/leave/my_leave.html:375
+#: leave/templates/leave/my_leave.html:395
+#: performance/templates/performance/cycle_list.html:195
+#: reports/templates/reports/index.html:420 reports/views.py:224
+msgid "Pending"
+msgstr "Ko'rib chiqilmoqda"
+
+#: leave/models.py:145 leave/templates/leave/all_leave.html:313
+#: leave/templates/leave/leave_detail.html:597 reports/views.py:225
+msgid "Approved"
+msgstr "Tasdiqlangan"
+
+#: leave/models.py:146 leave/templates/leave/all_leave.html:317
+#: leave/templates/leave/leave_detail.html:598 reports/views.py:226
+msgid "Rejected"
+msgstr "Rad etilgan"
+
+#: leave/models.py:147 leave/templates/leave/leave_detail.html:599
+#: reports/views.py:227
+msgid "Cancelled"
+msgstr "Bekor qilindi"
+
+#: leave/models.py:163
+msgid "start date"
+msgstr "boshlanish sanasi"
+
+#: leave/models.py:164
+msgid "end date"
+msgstr "tugash sanasi"
+
+#: leave/models.py:170
+msgid "Auto-calculated from start and end date."
+msgstr "Boshlanish va tugash sanasidan avtomatik hisoblanadi."
+
+#: leave/models.py:174
+msgid "reason"
+msgstr "sabab"
+
+#: leave/models.py:175
+msgid "Why are you requesting this leave?"
+msgstr "Nima uchun ta'til so'rayapsiz?"
+
+#: leave/models.py:191
+msgid "approver"
+msgstr "tasdiqlaydi"
+
+#: leave/models.py:192
+msgid "The user who made the decision (Manager or HR)."
+msgstr "Qaror qabul qilgan foydalanuvchi."
+
+#: leave/models.py:195
+msgid "decision comment"
+msgstr "qaror izohi"
+
+#: leave/models.py:197
+msgid "Optional message from the approver."
+msgstr "Tasdiqlaydigandan ixtiyoriy xabar."
+
+#: leave/models.py:199
+msgid "decided at"
+msgstr "qaror qilingan vaqt"
+
+#: leave/models.py:206
+msgid "Leave request"
+msgstr "Ta'til so'rovi"
+
+#: leave/models.py:207
+msgid "Leave requests"
+msgstr "Ta'til so'rovlari"
+
+#: leave/templates/leave/all_leave.html:4
+#: leave/templates/leave/all_leave.html:5 templates/dashboard_base.html:485
+msgid "All Leave"
+msgstr "Barcha ta'tillar"
+
+#: leave/templates/leave/all_leave.html:298
+msgid "All Leave Requests"
+msgstr "Barcha ta'til so'rovlari"
+
+#: leave/templates/leave/all_leave.html:299
+msgid "Organization-wide view of every leave request, with filters."
+msgstr "Filtrlar bilan tashkilot bo'yicha barcha ta'til so'rovlari."
+
+#: leave/templates/leave/all_leave.html:327
+msgid "Name, employee ID, reason..."
+msgstr "Ism, xodim IDsi, sabab..."
+
+#: leave/templates/leave/all_leave.html:341
+#: leave/templates/leave/all_leave.html:389
+msgid "Leave Type"
+msgstr "Ta'til turi"
+
+#: leave/templates/leave/all_leave.html:343
+msgid "All types"
+msgstr "Barcha turlar"
+
+#: leave/templates/leave/all_leave.html:362
+msgid "From date"
+msgstr "Dan sana"
+
+#: leave/templates/leave/all_leave.html:366
+msgid "To date"
+msgstr "Gacha sana"
+
+#: leave/templates/leave/all_leave.html:372
+msgid "Reset"
+msgstr ""
+
+#: leave/templates/leave/all_leave.html:373
+msgid "Apply Filters"
+msgstr "Filtrlarni qo'llash"
+
+#: leave/templates/leave/all_leave.html:378
+#, python-format
+msgid "%(counter)s request found"
+msgid_plural "%(counter)s requests found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: leave/templates/leave/all_leave.html:390
+msgid "Dates"
+msgstr "Sanalar"
+
+#: leave/templates/leave/all_leave.html:391
+#: leave/templates/leave/inbox.html:371
+#: leave/templates/leave/leave_detail.html:635
+msgid "Days"
+msgstr "Kunlar"
+
+#: leave/templates/leave/all_leave.html:393
+msgid "Decided by"
+msgstr "Qaror qildi"
+
+#: leave/templates/leave/all_leave.html:394
+#: leave/templates/leave/inbox.html:375
+#: leave/templates/leave/leave_detail.html:639
+msgid "Submitted"
+msgstr "Topshirildi"
+
+#: leave/templates/leave/all_leave.html:436
+msgid "No requests match these filters"
+msgstr "Bu filtrlarga mos so'rovlar yo'q"
+
+#: leave/templates/leave/all_leave.html:437
+msgid "Try clearing the filters or adjusting the date range."
+msgstr "Filtrlarni tozalang yoki sana oralig'ini o'zgartiring."
+
+#: leave/templates/leave/inbox.html:4 leave/templates/leave/inbox.html:5
+#: leave/templates/leave/inbox.html:316
+msgid "Approval Inbox"
+msgstr "Tasdiqlash qutisi"
+
+#: leave/templates/leave/inbox.html:320
+msgid "pending"
+msgstr "ko'rib chiqilmoqda"
+
+#: leave/templates/leave/inbox.html:326
+msgid "All pending leave requests across the organization."
+msgstr "Tashkilot bo'yicha barcha kutilayotgan ta'til so'rovlari."
+
+#: leave/templates/leave/inbox.html:328
+msgid "Leave requests from your direct reports waiting for your decision."
+msgstr "Sizning qaroringizni kutayotgan bo'ysunuvchilaringizdan so'rovlar."
+
+#: leave/templates/leave/inbox.html:353
+msgid "View details"
+msgstr "Tafsilotlarni ko'rish"
+
+#: leave/templates/leave/inbox.html:363
+#: leave/templates/leave/leave_detail.html:466
+msgid "Start"
+msgstr "Boshlanish"
+
+#: leave/templates/leave/inbox.html:367
+#: leave/templates/leave/leave_detail.html:471
+msgid "End"
+msgstr "Tugash"
+
+#: leave/templates/leave/inbox.html:392
+#: leave/templates/leave/leave_detail.html:492
+msgid "Approve"
+msgstr ""
+
+#: leave/templates/leave/inbox.html:399
+#: leave/templates/leave/leave_detail.html:499
+msgid "Reject"
+msgstr ""
+
+#: leave/templates/leave/inbox.html:406
+#: leave/templates/leave/leave_detail.html:506
+msgid "Approve this request"
+msgstr "Bu so'rovni tasdiqlash"
+
+#: leave/templates/leave/inbox.html:408
+#: leave/templates/leave/leave_detail.html:508
+msgid "Optional comment for the employee..."
+msgstr "Xodim uchun ixtiyoriy izoh..."
+
+#: leave/templates/leave/inbox.html:411
+#: leave/templates/leave/leave_detail.html:511
+msgid "Confirm Approve"
+msgstr "Tasdiqlashni tasdiqlang"
+
+#: leave/templates/leave/inbox.html:418
+#: leave/templates/leave/leave_detail.html:518
+msgid "Reject this request"
+msgstr "Bu so'rovni rad etish"
+
+#: leave/templates/leave/inbox.html:420
+#: leave/templates/leave/leave_detail.html:520
+msgid "Tell the employee why (recommended)..."
+msgstr "Xodimga sababini ayting (tavsiya etiladi)..."
+
+#: leave/templates/leave/inbox.html:423
+#: leave/templates/leave/leave_detail.html:523
+msgid "Confirm Reject"
+msgstr "Rad etishni tasdiqlang"
+
+#: leave/templates/leave/inbox.html:432
+msgid "All clear!"
+msgstr "Hammasi tayyor!"
+
+#: leave/templates/leave/inbox.html:433
+msgid "No pending leave requests waiting for your decision."
+msgstr "Sizning qaroringizni kutayotgan ta'til so'rovlari yo'q."
+
+#: leave/templates/leave/leave_detail.html:4
+#: leave/templates/leave/leave_detail.html:5
+msgid "Leave Request"
+msgstr "Ta'til so'rovi"
+
+#: leave/templates/leave/leave_detail.html:436
+#: payroll/templates/payroll/payslip_detail.html:82
+#: performance/templates/performance/review_detail.html:401
+msgid "Back"
+msgstr "Orqaga"
+
+#: leave/templates/leave/leave_detail.html:476
+msgid "Working days"
+msgstr "Ish kunlari"
+
+#: leave/templates/leave/leave_detail.html:477
+#: leave/templates/leave/my_leave.html:393
+#: leave/templates/leave/my_leave.html:436
+#: reports/templates/reports/index.html:461
+msgid "days"
+msgstr "kun"
+
+#: leave/templates/leave/leave_detail.html:484
+msgid "Decision required"
+msgstr "Qaror talab qilinadi"
+
+#: leave/templates/leave/leave_detail.html:485
+msgid "This request is waiting for your approval or rejection."
+msgstr "Bu so'rov tasdiqlash yoki rad etishingizni kutmoqda."
+
+#: leave/templates/leave/leave_detail.html:535
+msgid "No reason provided."
+msgstr "Sabab ko'rsatilmagan."
+
+#: leave/templates/leave/leave_detail.html:541
+msgid "Timeline"
+msgstr "Vaqt chizig'i"
+
+#: leave/templates/leave/leave_detail.html:551
+msgid "Request submitted"
+msgstr "So'rov topshirildi"
+
+#: leave/templates/leave/leave_detail.html:554
+#: leave/templates/leave/leave_detail.html:604
+#: leave/templates/leave/my_leave.html:429
+#: performance/templates/performance/review_detail.html:696
+msgid "by"
+msgstr "tomonidan"
+
+#: leave/templates/leave/leave_detail.html:568
+#: reports/templates/reports/index.html:422
+msgid "Awaiting decision"
+msgstr "Qaror kutilmoqda"
+
+#: leave/templates/leave/leave_detail.html:571
+msgid "From manager"
+msgstr "Menejerdan"
+
+#: leave/templates/leave/leave_detail.html:573
+msgid "From HR"
+msgstr "HR dan"
+
+#: leave/templates/leave/leave_detail.html:621
+msgid "Request ID"
+msgstr "So'rov IDsi"
+
+#: leave/templates/leave/leave_detail.html:625
+#: payroll/templates/payroll/period_detail.html:230
+msgid "Type"
+msgstr "Tur"
+
+#: leave/templates/leave/leave_detail.html:629
+msgid "Paid?"
+msgstr "To'lovlimi?"
+
+#: leave/templates/leave/leave_detail.html:631
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:870
+msgid "Yes"
+msgstr "Ha"
+
+#: leave/templates/leave/leave_detail.html:631
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:871
+msgid "No"
+msgstr "Yo'q"
+
+#: leave/templates/leave/leave_detail.html:644
+msgid "Decided"
+msgstr "Qaror qilindi"
+
+#: leave/templates/leave/leave_detail.html:652
+msgid "Direct Manager"
+msgstr "Bevosita menejer"
+
+#: leave/templates/leave/my_leave.html:4 leave/templates/leave/my_leave.html:5
+#: leave/templates/leave/my_leave.html:287 templates/dashboard_base.html:460
+msgid "My Leave"
+msgstr "Mening ta'tillarim"
+
+#: leave/templates/leave/my_leave.html:288
+msgid "Track your balance and request time off."
+msgstr "Qoldiqingizni kuzating va ta'til so'rang."
+
+#: leave/templates/leave/my_leave.html:296
+#: leave/templates/leave/request_leave.html:4
+#: leave/templates/leave/request_leave.html:5
+msgid "Request Leave"
+msgstr ""
+
+#: leave/templates/leave/my_leave.html:303
+msgid ""
+"\n"
+"    Your account is not linked to an Employee profile yet, so leave balances "
+"aren't available.\n"
+"    Please ask HR to create an Employee record for you.\n"
+"    "
+msgstr ""
+
+#: leave/templates/leave/my_leave.html:311
+msgid "Balances"
+msgstr "Qoldiqlar"
+
+#: leave/templates/leave/my_leave.html:312
+msgid "as of today"
+msgstr "bugun holatida"
+
+#: leave/templates/leave/my_leave.html:322 payroll/models.py:109
+msgid "Paid"
+msgstr "To'lovli"
+
+#: leave/templates/leave/my_leave.html:322
+msgid "Unpaid"
+msgstr "To'lovsiz"
+
+#: leave/templates/leave/my_leave.html:337
+msgid "LEFT"
+msgstr "QOLDI"
+
+#: leave/templates/leave/my_leave.html:342
+msgid "Remaining"
+msgstr "Qoldi"
+
+#: leave/templates/leave/my_leave.html:346
+msgid "Used"
+msgstr "Ishlatildi"
+
+#: leave/templates/leave/my_leave.html:358
+msgid "No fixed allowance"
+msgstr "Belgilangan limit yo'q"
+
+#: leave/templates/leave/my_leave.html:359
+msgid "Subject to approval"
+msgstr "Tasdiqlash talab qilinadi"
+
+#: leave/templates/leave/my_leave.html:369
+msgid "No leave balances set up yet."
+msgstr "Ta'til qoldiqlari hali sozlanmagan."
+
+#: leave/templates/leave/my_leave.html:376
+msgid "awaiting decision"
+msgstr "qaror kutilmoqda"
+
+#: leave/templates/leave/my_leave.html:397
+msgid "Are you sure you want to cancel this request?"
+msgstr "Bu so'rovni bekor qilishni xohlaysizmi?"
+
+#: leave/templates/leave/my_leave.html:400
+msgid "Cancel request"
+msgstr "So'rovni bekor qilish"
+
+#: leave/templates/leave/my_leave.html:411
+msgid "No pending requests."
+msgstr "Ko'rib chiqiladigan so'rovlar yo'q."
+
+#: leave/templates/leave/my_leave.html:417
+msgid "History"
+msgstr "Tarix"
+
+#: leave/templates/leave/my_leave.html:418
+msgid "past requests"
+msgstr "o'tgan so'rovlar"
+
+#: leave/templates/leave/my_leave.html:443
+msgid "No past requests yet."
+msgstr "Hali o'tgan so'rovlar yo'q."
+
+#: leave/templates/leave/request_leave.html:211
+msgid "Back to My Leave"
+msgstr "Mening ta'tillarimga qaytish"
+
+#: leave/templates/leave/request_leave.html:215
+msgid "Request Time Off"
+msgstr "Ta'til so'rash"
+
+#: leave/templates/leave/request_leave.html:216
+msgid "Fill in the details and your manager will review your request."
+msgstr "Tafsilotlarni to'ldiring va menejeringiz so'rovingizni ko'rib chiqadi."
+
+#: leave/templates/leave/request_leave.html:235
+msgid "Leave Details"
+msgstr "Ta'til tafsilotlari"
+
+#: leave/templates/leave/request_leave.html:251
+msgid "days/year"
+msgstr "kun/yil"
+
+#: leave/templates/leave/request_leave.html:294
+msgid "weekdays requested"
+msgstr "so'ralgan ish kunlari"
+
+#: leave/templates/leave/request_leave.html:321
+msgid "Submit Request"
+msgstr "So'rovni yuborish"
+
+#: leave/views.py:111
+#, python-format
+msgid "New leave request from %(name)s"
+msgstr "%(name)s dan yangi ta'til so'rovi"
+
+#: leave/views.py:114 leave/views.py:349
+#, python-format
+msgid "%(type)s · %(start)s → %(end)s · %(days)s day(s)"
+msgstr "%(type)s · %(start)s → %(end)s · %(days)s kun"
+
+#: leave/views.py:140
+#, python-brace-format
+msgid ""
+"Leave request submitted ({days} day(s)). Your manager will review it soon."
+msgstr ""
+
+#: leave/views.py:176
+msgid "You can't cancel this request."
+msgstr "Bu so'rovni bekor qila olmaysiz."
+
+#: leave/views.py:190
+#, python-format
+msgid "%(name)s cancelled their leave request"
+msgstr "%(name)s ta'til so'rovini bekor qildi"
+
+#: leave/views.py:193 leave/views.py:396
+#, python-format
+msgid "%(type)s · %(start)s → %(end)s"
+msgstr "%(type)s · %(start)s → %(end)s"
+
+#: leave/views.py:202
+msgid "Leave request cancelled."
+msgstr "Ta'til so'rovi bekor qilindi."
+
+#: leave/views.py:236
+msgid "You don't have permission to view this request."
+msgstr "Bu so'rovni ko'rishga ruxsatingiz yo'q."
+
+#: leave/views.py:307
+msgid "You're not allowed to approve this request."
+msgstr "Bu so'rovni tasdiqlashga ruxsatingiz yo'q."
+
+#: leave/views.py:321
+#, python-format
+msgid ""
+"Can't approve: %(name)s only has %(rem)s day(s) of %(type)s remaining "
+"(request is %(req)s day(s))."
+msgstr ""
+
+#: leave/views.py:348
+msgid "Your leave request was approved"
+msgstr "Ta'til so'rovingiz tasdiqlandi"
+
+#: leave/views.py:361
+#, python-brace-format
+msgid "Approved leave request for {name} ({days} day(s))."
+msgstr "{name} uchun ta'til so'rovi tasdiqlandi ({days} kun)."
+
+#: leave/views.py:380
+msgid "You're not allowed to reject this request."
+msgstr "Bu so'rovni rad etishga ruxsatingiz yo'q."
+
+#: leave/views.py:395
+msgid "Your leave request was rejected"
+msgstr "Ta'til so'rovingiz rad etildi"
+
+#: leave/views.py:407
+#, python-brace-format
+msgid "Rejected leave request for {name}."
+msgstr "{name} uchun ta'til so'rovi rad etildi."
+
+#: notifications/models.py:25
+msgid "Info"
+msgstr "Ma'lumot"
+
+#: notifications/models.py:26
+msgid "Success"
+msgstr "Muvaffaqiyat"
+
+#: notifications/models.py:27
+msgid "Warning"
+msgstr "Ogohlantirish"
+
+#: notifications/models.py:28
+msgid "Error"
+msgstr "Xato"
+
+#: notifications/models.py:34
+msgid "Recipient"
+msgstr "Qabul qiluvchi"
+
+#: notifications/models.py:40 payroll/models.py:260
+msgid "Kind"
+msgstr "Tur"
+
+#: notifications/models.py:48
+msgid "Message"
+msgstr "Xabar"
+
+#: notifications/models.py:53
+msgid "Link"
+msgstr "Havola"
+
+#: notifications/models.py:54
+msgid "Optional URL to navigate to when clicked"
+msgstr "Bosilganda o'tish uchun ixtiyoriy URL"
+
+#: notifications/models.py:59
+msgid "Read at"
+msgstr "O'qilgan vaqt"
+
+#: notifications/models.py:68
+msgid "Notification"
+msgstr "Bildirishnoma"
+
+#: notifications/models.py:69 notifications/templates/notifications/list.html:4
+#: notifications/templates/notifications/list.html:5
+#: notifications/templates/notifications/list.html:139
+#: templates/dashboard_base.html:606 templates/dashboard_base.html:618
+msgid "Notifications"
+msgstr "Bildirishnomalar"
+
+#: notifications/templates/notifications/list.html:140
+msgid "Updates about your leave, your team, and the organization."
+msgstr "Ta'til, jamoa va tashkilot haqida yangiliklar."
+
+#: notifications/templates/notifications/list.html:147
+msgid "All caught up!"
+msgstr "Hammasi o'qildi!"
+
+#: notifications/templates/notifications/list.html:148
+msgid "You have no notifications yet."
+msgstr "Hali bildirishnomalaringiz yo'q."
+
+#: notifications/templates/notifications/list.html:154
+msgid "Just read"
+msgstr "Hozirgina o'qildi"
+
+#: notifications/templates/notifications/list.html:155
+#: notifications/templates/notifications/list.html:202
+msgid "notifications"
+msgstr "bildirishnomalar"
+
+#: notifications/templates/notifications/list.html:191
+#: notifications/templates/notifications/list.html:238
+#: templates/dashboard_base.html:637
+msgid "ago"
+msgstr "oldin"
+
+#: notifications/templates/notifications/list.html:201
+msgid "Earlier"
+msgstr "Oldinroq"
+
+#: payroll/models.py:38 payroll/templates/payroll/salary_edit.html:88
+msgid "Fixed monthly salary"
+msgstr "Belgilangan oylik ish haqi"
+
+#: payroll/models.py:39 payroll/models.py:67
+#: payroll/templates/payroll/payslip_detail.html:147
+#: payroll/templates/payroll/salary_edit.html:89
+msgid "Hourly rate"
+msgstr "Soatlik stavka"
+
+#: payroll/models.py:52 payroll/templates/payroll/payslip_detail.html:138
+msgid "Pay type"
+msgstr "To'lov turi"
+
+#: payroll/models.py:59 payroll/views.py:256
+msgid "Monthly salary"
+msgstr "Oylik ish haqi"
+
+#: payroll/models.py:60
+msgid "Used when pay type is Fixed."
+msgstr "Belgilangan to'lov turi uchun ishlatiladi."
+
+#: payroll/models.py:68
+msgid "Used when pay type is Hourly."
+msgstr "Soatlik to'lov turi uchun ishlatiladi."
+
+#: payroll/models.py:73
+msgid "Effective from"
+msgstr "Kuchga kirish sanasi"
+
+#: payroll/models.py:80
+msgid "Salary Profile"
+msgstr "Ish haqi profili"
+
+#: payroll/models.py:81 payroll/templates/payroll/period_list.html:90
+#: payroll/templates/payroll/salary_list.html:96
+msgid "Salary Profiles"
+msgstr "Ish haqi profillari"
+
+#: payroll/models.py:107 performance/models.py:34 performance/models.py:100
+#: performance/templates/performance/cycle_detail.html:300
+msgid "Draft"
+msgstr "Qoralama"
+
+#: payroll/models.py:108
+msgid "Processed"
+msgstr "Qayta ishlandi"
+
+#: payroll/models.py:114 payroll/templates/payroll/period_create.html:69
+msgid "e.g. May 2026"
+msgstr "masalan. May 2026"
+
+#: payroll/models.py:118 payroll/templates/payroll/period_create.html:73
+msgid "Month"
+msgstr "Oy"
+
+#: payroll/models.py:119
+msgid "Use the first day of the month, e.g. 2026-05-01"
+msgstr "Oyning birinchi kunini kiriting, masalan 2026-05-01"
+
+#: payroll/models.py:143
+msgid "Payroll Period"
+msgstr "Ish haqi davri"
+
+#: payroll/models.py:144
+msgid "Payroll Periods"
+msgstr "Ish haqi davrlari"
+
+#: payroll/models.py:179 payroll/templates/payroll/my_payslips.html:49
+#: performance/templates/performance/my_reviews.html:100
+msgid "Period"
+msgstr "Davr"
+
+#: payroll/models.py:198
+msgid "Base rate"
+msgstr "Asosiy stavka"
+
+#: payroll/models.py:199
+msgid "Monthly salary or hourly rate at time of processing."
+msgstr "Qayta ishlash vaqtidagi oylik ish haqi yoki soatlik stavka."
+
+#: payroll/models.py:205 payroll/templates/payroll/payslip_detail.html:123
+msgid "Gross pay"
+msgstr "Yalpi ish haqi"
+
+#: payroll/models.py:210 payroll/templates/payroll/payslip_detail.html:127
+msgid "Total deductions"
+msgstr "Jami ushlab qolishlar"
+
+#: payroll/models.py:215 payroll/templates/payroll/payslip_detail.html:131
+msgid "Net pay"
+msgstr "Sof ish haqi"
+
+#: payroll/models.py:231 payroll/models.py:255
+#: payroll/templates/payroll/payslip_detail.html:4
+#: payroll/templates/payroll/payslip_detail.html:5
+msgid "Payslip"
+msgstr "To'lov varaqasi"
+
+#: payroll/models.py:232 payroll/templates/payroll/period_detail.html:188
+#: payroll/templates/payroll/period_detail.html:207
+#: payroll/templates/payroll/period_list.html:108
+msgid "Payslips"
+msgstr "To'lov varaqlari"
+
+#: payroll/models.py:248
+msgid "Earning"
+msgstr "Daromad"
+
+#: payroll/models.py:249
+msgid "Deduction"
+msgstr "Ushlab qolish"
+
+#: payroll/models.py:262
+msgid "Label"
+msgstr "Yorliq"
+
+#: payroll/models.py:266
+msgid "Amount"
+msgstr "Miqdor"
+
+#: payroll/models.py:272
+msgid "Payslip Item"
+msgstr "To'lov varaqasi elementi"
+
+#: payroll/models.py:273
+msgid "Payslip Items"
+msgstr "To'lov varaqasi elementlari"
+
+#: payroll/templates/payroll/my_payslips.html:4
+#: payroll/templates/payroll/my_payslips.html:5
+#: payroll/templates/payroll/my_payslips.html:40
+#: templates/dashboard_base.html:537
+msgid "My Payslips"
+msgstr "Mening to'lov varaqalarim"
+
+#: payroll/templates/payroll/my_payslips.html:41
+msgid "Your payslip history. Only paid periods appear here."
+msgstr "To'lov varaqlari tarixi. Faqat to'langan davrlar ko'rsatiladi."
+
+#: payroll/templates/payroll/my_payslips.html:50
+#: payroll/templates/payroll/period_detail.html:231
+msgid "Gross"
+msgstr "Yalpi"
+
+#: payroll/templates/payroll/my_payslips.html:51
+#: payroll/templates/payroll/period_detail.html:232
+msgid "Tax"
+msgstr "Soliq"
+
+#: payroll/templates/payroll/my_payslips.html:52
+#: payroll/templates/payroll/period_detail.html:233
+msgid "Net"
+msgstr "Sof"
+
+#: payroll/templates/payroll/my_payslips.html:73
+msgid "No payslips yet"
+msgstr "Hali to'lov varaqlari yo'q"
+
+#: payroll/templates/payroll/my_payslips.html:74
+msgid ""
+"Your payslips will appear here once payroll is processed and marked as paid."
+msgstr ""
+
+#: payroll/templates/payroll/payslip_detail.html:95
+msgid "Pay Period"
+msgstr "To'lov davri"
+
+#: payroll/templates/payroll/payslip_detail.html:101
+msgid "Earnings"
+msgstr "Daromadlar"
+
+#: payroll/templates/payroll/payslip_detail.html:108
+msgid "No earnings"
+msgstr "Daromadlar yo'q"
+
+#: payroll/templates/payroll/payslip_detail.html:111
+msgid "Deductions"
+msgstr "Ushlab qolishlar"
+
+#: payroll/templates/payroll/payslip_detail.html:118
+msgid "No deductions"
+msgstr "Ushlab qolishlar yo'q"
+
+#: payroll/templates/payroll/period_create.html:4
+#: payroll/templates/payroll/period_create.html:5
+#: payroll/templates/payroll/period_list.html:84
+msgid "New Payroll Run"
+msgstr "Yangi ish haqi hisob-kitobi"
+
+#: payroll/templates/payroll/period_create.html:51
+#: payroll/templates/payroll/period_detail.html:127
+msgid "Back to payroll runs"
+msgstr "Ish haqi hisob-kitoblariga qaytish"
+
+#: payroll/templates/payroll/period_create.html:61
+msgid "Create Payroll Run"
+msgstr "Ish haqi hisob-kitobini yaratish"
+
+#: payroll/templates/payroll/period_create.html:62
+msgid ""
+"A payroll run covers one month. After creating it, you process it to "
+"generate payslips for all employees."
+msgstr ""
+
+#: payroll/templates/payroll/period_create.html:75
+msgid ""
+"Pick any day in the month being paid. Hourly pay is summed from attendance "
+"across that whole month."
+msgstr ""
+
+#: payroll/templates/payroll/period_create.html:80
+msgid "Optional notes..."
+msgstr "Ixtiyoriy izohlar..."
+
+#: payroll/templates/payroll/period_create.html:85
+msgid "Create Run"
+msgstr "Hisob-kitob yaratish"
+
+#: payroll/templates/payroll/period_detail.html:5
+#: payroll/templates/payroll/period_list.html:5
+#: payroll/templates/payroll/period_list.html:77
+#: payroll/templates/payroll/salary_edit.html:5
+#: payroll/templates/payroll/salary_list.html:5
+#: payroll/templates/payroll/salary_list.html:89
+#: templates/dashboard_base.html:528 templates/dashboard_base.html:548
+msgid "Payroll"
+msgstr "Ish haqi"
+
+#: payroll/templates/payroll/period_detail.html:148
+msgid "Generate payslips for all employees with a salary profile?"
+msgstr "Ish haqi profili bo'lgan barcha xodimlar uchun to'lov varaqlari yaratilsinmi?"
+
+#: payroll/templates/payroll/period_detail.html:154
+msgid "Process Payslips"
+msgstr "To'lov varaqlalarini qayta ishlash"
+
+#: payroll/templates/payroll/period_detail.html:159
+msgid "Re-process? This regenerates all payslips for this period."
+msgstr "Qayta ishlash? Bu davr uchun barcha to'lov varaqlari qayta yaratiladi."
+
+#: payroll/templates/payroll/period_detail.html:165
+msgid "Re-process"
+msgstr "Qayta ishlash"
+
+#: payroll/templates/payroll/period_detail.html:169
+msgid "Mark as paid and notify all employees?"
+msgstr "To'langan deb belgilab barcha xodimlarni xabardor qilish?"
+
+#: payroll/templates/payroll/period_detail.html:175
+msgid "Mark as Paid"
+msgstr "To'langan deb belgilash"
+
+#: payroll/templates/payroll/period_detail.html:192
+msgid "Total Gross"
+msgstr "Jami yalpi"
+
+#: payroll/templates/payroll/period_detail.html:196
+msgid "Total Tax"
+msgstr "Jami soliq"
+
+#: payroll/templates/payroll/period_detail.html:200
+#: payroll/templates/payroll/period_list.html:112
+msgid "Total Net"
+msgstr "Jami sof"
+
+#: payroll/templates/payroll/period_detail.html:214
+msgid "All PDFs"
+msgstr "Barcha PDF"
+
+#: payroll/templates/payroll/period_detail.html:220
+msgid "Export Excel"
+msgstr "Excel eksport"
+
+#: payroll/templates/payroll/period_detail.html:251
+msgid "hrs"
+msgstr "s"
+
+#: payroll/templates/payroll/period_detail.html:262
+msgid "View"
+msgstr "Ko'rish"
+
+#: payroll/templates/payroll/period_detail.html:279
+msgid "No payslips yet."
+msgstr "Hali to'lov varaqlari yo'q."
+
+#: payroll/templates/payroll/period_detail.html:280
+msgid "Click 'Process Payslips' above to generate them."
+msgstr "Yaratish uchun yuqoridagi tugmasini bosing."
+
+#: payroll/templates/payroll/period_list.html:4
+#: payroll/templates/payroll/period_list.html:89
+#: payroll/templates/payroll/salary_list.html:95
+msgid "Payroll Runs"
+msgstr "Ish haqi hisob-kitoblari"
+
+#: payroll/templates/payroll/period_list.html:78
+#: payroll/templates/payroll/salary_list.html:90
+msgid "Set up salary profiles and run monthly payroll."
+msgstr "Ish haqi profillarini sozlang va oylik hisob-kitobni ishga tushiring."
+
+#: payroll/templates/payroll/period_list.html:122
+msgid "No payroll runs yet"
+msgstr "Hali ish haqi hisob-kitoblari yo'q"
+
+#: payroll/templates/payroll/period_list.html:123
+msgid "Create your first monthly payroll run to generate payslips."
+msgstr "To'lov varaqlari yaratish uchun birinchi oylik hisob-kitobni yarating."
+
+#: payroll/templates/payroll/period_list.html:124
+msgid "Create First Run"
+msgstr "Birinchi hisob-kitobni yaratish"
+
+#: payroll/templates/payroll/salary_edit.html:4
+msgid "Edit Salary"
+msgstr "Ish haqini tahrirlash"
+
+#: payroll/templates/payroll/salary_edit.html:70
+msgid "Back to salaries"
+msgstr "Ish haqlariga qaytish"
+
+#: payroll/templates/payroll/salary_edit.html:86
+#: payroll/templates/payroll/salary_list.html:111
+msgid "Pay Type"
+msgstr "To'lov turi"
+
+#: payroll/templates/payroll/salary_edit.html:94
+msgid "Monthly Salary"
+msgstr "Oylik ish haqi"
+
+#: payroll/templates/payroll/salary_edit.html:102
+msgid "Gross monthly amount before tax."
+msgstr "Soliqdan oldingi oylik yalpi miqdor."
+
+#: payroll/templates/payroll/salary_edit.html:106
+msgid "Hourly Rate"
+msgstr "Soatlik stavka"
+
+#: payroll/templates/payroll/salary_edit.html:111
+#: payroll/templates/payroll/salary_list.html:139
+msgid "hr"
+msgstr "s"
+
+#: payroll/templates/payroll/salary_edit.html:114
+msgid "Gross pay = rate × hours worked (pulled from Attendance)."
+msgstr "Yalpi ish haqi = stavka × ishlangan soatlar."
+
+#: payroll/templates/payroll/salary_edit.html:119
+msgid "Save Profile"
+msgstr "Profilni saqlash"
+
+#: payroll/templates/payroll/salary_list.html:4
+msgid "Salaries"
+msgstr "Ish haqlari"
+
+#: payroll/templates/payroll/salary_list.html:112
+msgid "Rate"
+msgstr "Stavka"
+
+#: payroll/templates/payroll/salary_list.html:133 reports/views.py:178
+msgid "Not set"
+msgstr "O'rnatilmagan"
+
+#: payroll/templates/payroll/salary_list.html:141
+msgid "mo"
+msgstr "oy"
+
+#: payroll/templates/payroll/salary_list.html:144
+msgid "Not configured"
+msgstr "Sozlanmagan"
+
+#: payroll/views.py:98
+#, python-format
+msgid "Salary profile saved for %(name)s."
+msgstr "%(name)s uchun ish haqi profili saqlandi."
+
+#: payroll/views.py:135
+msgid "Please fill in the name and month."
+msgstr "Iltimos, ism va oyni to'ldiring."
+
+#: payroll/views.py:142
+msgid "Enter a valid month date (YYYY-MM-DD)."
+msgstr "To'g'ri oy sanasini kiriting (YYYY-MM-DD)."
+
+#: payroll/views.py:152
+#, python-format
+msgid ""
+"Payroll period \"%(name)s\" created. Click \"Process\" to generate payslips."
+msgstr ""
+
+#: payroll/views.py:250
+#, python-format
+msgid "Hourly pay (%(h)s hrs × %(r)s)"
+msgstr "Soatlik to'lov (%(h)s s × %(r)s)"
+
+#: payroll/views.py:260
+#, python-format
+msgid "Income tax (%(p)s%%)"
+msgstr "Daromad solig'i (%(p)s%%)"
+
+#: payroll/views.py:269
+#, python-format
+msgid "Processed %(n)d payslips."
+msgstr "%(n)d to'lov varaqlari qayta ishlandi."
+
+#: payroll/views.py:286
+#, python-format
+msgid "Your %(period)s payslip is ready"
+msgstr "%(period)s uchun to'lov varaqangiz tayyor"
+
+#: payroll/views.py:287
+#, python-format
+msgid "Net pay: %(net)s %(cur)s"
+msgstr "Sof ish haqi: %(net)s %(cur)s"
+
+#: payroll/views.py:292
+msgid "Period marked as paid and employees notified."
+msgstr "Davr to'langan deb belgilandi va xodimlar xabardor qilindi."
+
+#: payroll/views.py:312
+msgid "You don't have permission to view this payslip."
+msgstr "Bu to'lov varaqasini ko'rishga ruxsatingiz yo'q."
+
+#: payroll/views.py:371
+msgid "You don't have permission to download this payslip."
+msgstr "Bu to'lov varaqasini yuklab olishga ruxsatingiz yo'q."
+
+#: payroll/views.py:400 payroll/views.py:425
+msgid "No payslips to export. Process the period first."
+msgstr "Eksport qilinadigan to'lov varaqlari yo'q. Avval davrni qayta ishlang."
+
+#: performance/models.py:36 performance/models.py:103
+#: performance/templates/performance/cycle_detail.html:292
+msgid "Completed"
+msgstr "Tugallandi"
+
+#: performance/models.py:37
+msgid "Archived"
+msgstr "Arxivlandi"
+
+#: performance/models.py:42
+msgid "e.g. Q1 2026, Annual Review 2026"
+msgstr "masalan. Q1 2026, Yillik ko'rib chiqish 2026"
+
+#: performance/models.py:44
+msgid "Period start"
+msgstr "Davr boshi"
+
+#: performance/models.py:45
+msgid "Period end"
+msgstr "Davr oxiri"
+
+#: performance/models.py:63
+msgid "Created by"
+msgstr "Yaratdi"
+
+#: performance/models.py:70
+msgid "Review Cycle"
+msgstr "Ko'rib chiqish sikli"
+
+#: performance/models.py:71 performance/templates/performance/cycle_list.html:4
+#: templates/dashboard_base.html:523
+msgid "Review Cycles"
+msgstr "Sharh sikllari"
+
+#: performance/models.py:101
+msgid "Self-review in progress"
+msgstr "O'z-o'zini baholash jarayonda"
+
+#: performance/models.py:102
+msgid "Manager review in progress"
+msgstr "Menejer baholashi jarayonda"
+
+#: performance/models.py:109
+msgid "Review cycle"
+msgstr "Ko'rib chiqish sikli"
+
+#: performance/models.py:128
+msgid "Manager feedback"
+msgstr "Menejer fikri"
+
+#: performance/models.py:129
+msgid "Manager's free-text feedback about the employee's performance."
+msgstr "Menejerning xodim ishi haqidagi erkin matndagi fikri."
+
+#: performance/models.py:133
+msgid "Self feedback"
+msgstr "O'z-o'zini baholash"
+
+#: performance/models.py:134
+msgid "Employee's self-assessment."
+msgstr "Xodimning o'z-o'zini baholashi."
+
+#: performance/models.py:140
+msgid "AI summary"
+msgstr "AI xulosasi"
+
+#: performance/models.py:147
+msgid "Overall score (0-10)"
+msgstr "Umumiy ball (0-10)"
+
+#: performance/models.py:156
+#: performance/templates/performance/cycle_detail.html:328
+#: performance/templates/performance/my_reviews.html:103
+msgid "Reviewed by"
+msgstr "Ko'rib chiqdi"
+
+#: performance/models.py:175
+#: performance/templates/performance/review_detail.html:5
+msgid "Performance Review"
+msgstr "Samaradorlikni baholash"
+
+#: performance/models.py:176
+msgid "Performance Reviews"
+msgstr "Samaradorlikni baholashlar"
+
+#: performance/models.py:218
+#: performance/templates/performance/review_detail.html:4
+msgid "Review"
+msgstr ""
+
+#: performance/models.py:223 performance/models.py:276
+#: performance/templates/performance/review_detail.html:469
+msgid "KPI"
+msgstr "KPI"
+
+#: performance/models.py:224
+msgid "e.g. \"Sprint velocity\", \"Customer satisfaction\""
+msgstr ""
+
+#: performance/models.py:229
+msgid "What this KPI measures and how."
+msgstr "Bu KPI nima va qanday o'lchaydi."
+
+#: performance/models.py:234
+msgid "Weight (%)"
+msgstr "Og'irlik (%)"
+
+#: performance/models.py:235
+msgid "Relative importance, in percent. Should total ~100 across all KPIs."
+msgstr "Foizdagi nisbiy ahamiyat. Barcha KPI bo'yicha jami ~100 bo'lishi kerak."
+
+#: performance/models.py:241
+#: performance/templates/performance/review_detail.html:471
+#: performance/templates/performance/review_detail.html:554
+msgid "Target"
+msgstr "Maqsad"
+
+#: performance/models.py:242
+msgid "e.g. \"Complete 90% of sprint commitments\""
+msgstr ""
+
+#: performance/models.py:247
+msgid "Actual"
+msgstr "Haqiqiy"
+
+#: performance/models.py:248
+msgid "What the employee actually delivered."
+msgstr "Xodim amalda nima qildi."
+
+#: performance/models.py:255
+msgid "Score (0-10)"
+msgstr "Ball (0-10)"
+
+#: performance/models.py:261
+msgid "AI generated"
+msgstr "AI yaratdi"
+
+#: performance/models.py:277
+#: performance/templates/performance/review_detail.html:446
+msgid "KPIs"
+msgstr "KPIlar"
+
+#: performance/models.py:298
+msgid "Suggested weight (%)"
+msgstr "Tavsiya etilgan og'irlik (%)"
+
+#: performance/models.py:303
+msgid "Target template"
+msgstr "Maqsad shabloni"
+
+#: performance/models.py:304
+msgid "Example target text. Can include placeholders."
+msgstr "Maqsad matni namunasi."
+
+#: performance/models.py:312
+msgid "Applicable departments"
+msgstr "Tegishli bo'limlar"
+
+#: performance/models.py:318
+msgid "Applicable positions"
+msgstr "Tegishli lavozimlar"
+
+#: performance/models.py:327
+msgid "KPI Template"
+msgstr "KPI shabloni"
+
+#: performance/models.py:328
+msgid "KPI Templates"
+msgstr "KPI shablonlari"
+
+#: performance/templates/performance/cycle_create.html:4
+#: performance/templates/performance/cycle_create.html:5
+msgid "New Review Cycle"
+msgstr "Yangi ko'rib chiqish sikli"
+
+#: performance/templates/performance/cycle_create.html:128
+#: performance/templates/performance/cycle_detail.html:244
+msgid "Back to cycles"
+msgstr "Sikllarga qaytish"
+
+#: performance/templates/performance/cycle_create.html:138
+msgid "Create Review Cycle"
+msgstr "Ko'rib chiqish siklini yaratish"
+
+#: performance/templates/performance/cycle_create.html:139
+msgid ""
+"A cycle is a review period (quarterly, annual). Once created, you can spawn "
+"reviews for all active employees."
+msgstr ""
+
+#: performance/templates/performance/cycle_create.html:145
+msgid "Cycle Name"
+msgstr "Sikl nomi"
+
+#: performance/templates/performance/cycle_create.html:147
+msgid "e.g. Q1 2026 Review, Annual 2026"
+msgstr "masalan. Q1 2026 Ko'rib chiqish, Yillik 2026"
+
+#: performance/templates/performance/cycle_create.html:153
+msgid "Period Start"
+msgstr "Davr boshi"
+
+#: performance/templates/performance/cycle_create.html:157
+msgid "Period End"
+msgstr "Davr oxiri"
+
+#: performance/templates/performance/cycle_create.html:165
+msgid "Optional notes about this review cycle..."
+msgstr "Ko'rib chiqish sikli haqida ixtiyoriy izohlar..."
+
+#: performance/templates/performance/cycle_create.html:166
+msgid "Visible to managers when working on reviews."
+msgstr "Ko'rib chiqishda menejerlar uchun ko'rinadi."
+
+#: performance/templates/performance/cycle_create.html:171
+msgid "Create Cycle"
+msgstr "Sikl yaratish"
+
+#: performance/templates/performance/cycle_detail.html:5
+#: performance/templates/performance/cycle_list.html:5
+#: performance/templates/performance/my_reviews.html:5
+#: performance/templates/performance/team_reviews.html:5
+#: templates/dashboard_base.html:493
+msgid "Performance"
+msgstr "Samaradorlik"
+
+#: performance/templates/performance/cycle_detail.html:278
+msgid "Spawn reviews for all active employees"
+msgstr "Barcha faol xodimlar uchun ko'rib chiqishlar yaratish"
+
+#: performance/templates/performance/cycle_detail.html:288
+msgid "Total Reviews"
+msgstr "Jami ko'rib chiqishlar"
+
+#: performance/templates/performance/cycle_detail.html:296
+msgid "In Progress"
+msgstr "Jarayonda"
+
+#: performance/templates/performance/cycle_detail.html:309
+msgid "Completion progress"
+msgstr "Bajarilish jarayoni"
+
+#: performance/templates/performance/cycle_detail.html:319
+#: performance/templates/performance/my_reviews.html:95
+msgid "Reviews"
+msgstr "Ko'rib chiqishlar"
+
+#: performance/templates/performance/cycle_detail.html:327
+#: performance/templates/performance/my_reviews.html:102
+#: performance/templates/performance/review_detail.html:472
+#: performance/templates/performance/team_reviews.html:111
+msgid "Score"
+msgstr "Ball"
+
+#: performance/templates/performance/cycle_detail.html:371
+msgid "No reviews yet for this cycle."
+msgstr "Bu sikl uchun hali ko'rib chiqishlar yo'q."
+
+#: performance/templates/performance/cycle_detail.html:372
+msgid "Click 'Spawn reviews' above to create one review per active employee."
+msgstr "Har bir faol xodim uchun ko'rib chiqish yaratish uchun tugmasini bosing."
+
+#: performance/templates/performance/cycle_list.html:152
+msgid "Performance Review Cycles"
+msgstr "Samaradorlikni baholash sikllari"
+
+#: performance/templates/performance/cycle_list.html:153
+msgid "Manage quarterly and annual review periods."
+msgstr "Choraklik va yillik ko'rib chiqish davrlarini boshqaring."
+
+#: performance/templates/performance/cycle_list.html:160
+msgid "New Cycle"
+msgstr "Yangi sikl"
+
+#: performance/templates/performance/cycle_list.html:178
+msgid "completed"
+msgstr "tugallandi"
+
+#: performance/templates/performance/cycle_list.html:191
+msgid "Done"
+msgstr "Tayyor"
+
+#: performance/templates/performance/cycle_list.html:204
+msgid "No review cycles yet"
+msgstr "Hali ko'rib chiqish sikllari yo'q"
+
+#: performance/templates/performance/cycle_list.html:205
+msgid "Create your first cycle to start running performance reviews."
+msgstr "Samaradorlikni baholashni boshlash uchun birinchi siklni yarating."
+
+#: performance/templates/performance/cycle_list.html:211
+msgid "Create First Cycle"
+msgstr "Birinchi siklni yaratish"
+
+#: performance/templates/performance/my_reviews.html:4
+#: performance/templates/performance/my_reviews.html:89
+#: templates/dashboard_base.html:501
+msgid "My Reviews"
+msgstr "Mening sharhlarim"
+
+#: performance/templates/performance/my_reviews.html:90
+msgid "Your performance reviews across all cycles."
+msgstr "Barcha sikllar bo'yicha samaradorlikni baholashlaringiz."
+
+#: performance/templates/performance/my_reviews.html:99
+#: performance/templates/performance/review_detail.html:425
+#: performance/templates/performance/team_reviews.html:108
+msgid "Cycle"
+msgstr ""
+
+#: performance/templates/performance/my_reviews.html:138
+msgid "You don't have any performance reviews yet."
+msgstr "Hali samaradorlikni baholashlaringiz yo'q."
+
+#: performance/templates/performance/review_detail.html:436
+msgid "Overall Score"
+msgstr "Umumiy ball"
+
+#: performance/templates/performance/review_detail.html:451
+msgid "Generate KPIs based on this employee\\"
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:455
+msgid "Suggest with AI"
+msgstr "AI bilan taklif qilish"
+
+#: performance/templates/performance/review_detail.html:470
+msgid "Weight"
+msgstr "Og'irlik"
+
+#: performance/templates/performance/review_detail.html:497
+msgid "Not scored"
+msgstr "Baholanmagan"
+
+#: performance/templates/performance/review_detail.html:510
+msgid "Remove"
+msgstr "O'chirish"
+
+#: performance/templates/performance/review_detail.html:511
+msgid "Remove this KPI?"
+msgstr "Bu KPIni o'chirishmi?"
+
+#: performance/templates/performance/review_detail.html:525
+msgid "Total weight"
+msgstr "Umumiy og'irlik"
+
+#: performance/templates/performance/review_detail.html:526
+#, python-format
+msgid "(should be 100%%)"
+msgstr "(100%% bo'lishi kerak)"
+
+#: performance/templates/performance/review_detail.html:531
+msgid "Save Scores"
+msgstr "Ballarni saqlash"
+
+#: performance/templates/performance/review_detail.html:538
+msgid "No KPIs defined yet."
+msgstr "Hali KPIlar aniqlanmagan."
+
+#: performance/templates/performance/review_detail.html:540
+msgid "Add KPIs manually below or click 'Suggest with AI'."
+msgstr "Quyida qo'lda KPI qo'shing yoki tugmasini bosing."
+
+#: performance/templates/performance/review_detail.html:550
+msgid "Add new KPI"
+msgstr "Yangi KPI qo'shish"
+
+#: performance/templates/performance/review_detail.html:551
+msgid "KPI title (required)"
+msgstr "KPI sarlavhasi (talab qilinadi)"
+
+#: performance/templates/performance/review_detail.html:555
+#, python-format
+msgid "e.g. 90%% of..."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:558
+#, python-format
+msgid "Weight %%"
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:566
+msgid "Add KPI"
+msgstr "KPI qo'shish"
+
+#: performance/templates/performance/review_detail.html:581
+msgid "Self Assessment"
+msgstr "O'z-o'zini baholash"
+
+#: performance/templates/performance/review_detail.html:589
+msgid ""
+"Reflect on your performance during this period. What went well? What was "
+"challenging?"
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:591
+msgid "Save Self-Review"
+msgstr "O'z-o'zini baholashni saqlash"
+
+#: performance/templates/performance/review_detail.html:598
+msgid "Employee has not submitted a self-review yet."
+msgstr "Xodim hali o'z-o'zini baholashni topshirmagan."
+
+#: performance/templates/performance/review_detail.html:608
+msgid "Manager Feedback"
+msgstr "Menejer fikri"
+
+#: performance/templates/performance/review_detail.html:613
+msgid "Score KPIs from the feedback above using AI"
+msgstr "AI yordamida KPIlarni baholash"
+
+#: performance/templates/performance/review_detail.html:617
+msgid "Score with AI"
+msgstr "AI bilan baholash"
+
+#: performance/templates/performance/review_detail.html:629
+msgid ""
+"Provide detailed feedback. Describe achievements, areas for improvement, and "
+"concrete examples. The richer the feedback, the better AI can score the KPIs "
+"from it."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:630
+msgid ""
+"Tip: Mention specific KPIs, numbers, and incidents so AI can score "
+"accurately."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:632
+msgid "Save Feedback"
+msgstr "Fikrni saqlash"
+
+#: performance/templates/performance/review_detail.html:639
+msgid "No feedback yet."
+msgstr "Hali fikrlar yo'q."
+
+#: performance/templates/performance/review_detail.html:649
+msgid "AI Summary"
+msgstr "AI xulosasi"
+
+#: performance/templates/performance/review_detail.html:658
+msgid "Regenerate"
+msgstr "Qayta yaratish"
+
+#: performance/templates/performance/review_detail.html:658
+msgid "Generate Summary"
+msgstr "Xulosa yaratish"
+
+#: performance/templates/performance/review_detail.html:669
+msgid ""
+"Click 'Generate Summary' to have AI write a balanced review paragraph based "
+"on the scores and feedback."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:679
+msgid ""
+"When you're done, complete the review to finalize it and notify the employee."
+msgstr ""
+
+#: performance/templates/performance/review_detail.html:682
+msgid "Mark this review as complete? The employee will be notified."
+msgstr "Ko'rib chiqishni tugallangan deb belgilash? Xodim xabardor qilinadi."
+
+#: performance/templates/performance/review_detail.html:685
+msgid "Complete Review"
+msgstr "Ko'rib chiqishni yakunlash"
+
+#: performance/templates/performance/review_detail.html:694
+msgid "Review completed"
+msgstr "Ko'rib chiqish yakunlandi"
+
+#: performance/templates/performance/review_detail.html:695
+msgid "on"
+msgstr "da"
+
+#: performance/templates/performance/team_reviews.html:4
+#: performance/templates/performance/team_reviews.html:97
+#: templates/dashboard_base.html:512
+msgid "Team Reviews"
+msgstr "Jamoa sharhlari"
+
+#: performance/templates/performance/team_reviews.html:98
+msgid "Reviews awaiting your input. Completed reviews are hidden."
+msgstr "Sizning ishtirokingizni kutayotgan ko'rib chiqishlar. Tugallanganlar yashirilgan."
+
+#: performance/templates/performance/team_reviews.html:103
+msgid "Open reviews"
+msgstr "Ochiq ko'rib chiqishlar"
+
+#: performance/templates/performance/team_reviews.html:147
+msgid "No open reviews. You're all caught up."
+msgstr "Ochiq ko'rib chiqishlar yo'q. Hammasi tayyor."
+
+#: performance/views.py:84
+msgid "Please fill in all required fields."
+msgstr "Iltimos, barcha talab qilinadigan maydonlarni to'ldiring."
+
+#: performance/views.py:98
+#, python-format
+msgid ""
+"Review cycle \"%(name)s\" created. Click \"Spawn reviews\" to assign it to "
+"employees."
+msgstr ""
+
+#: performance/views.py:102
+#, python-format
+msgid "Could not create cycle: %(err)s"
+msgstr "Sikl yaratib bo'lmadi: %(err)s"
+
+#: performance/views.py:176
+#, python-format
+msgid "Created %(created)d reviews (%(skipped)d already existed)."
+msgstr "%(created)d ko'rib chiqish yaratildi (%(skipped)d allaqachon mavjud edi)."
+
+#: performance/views.py:281
+msgid "You don't have permission to view this review."
+msgstr "Bu ko'rib chiqishni ko'rishga ruxsatingiz yo'q."
+
+#: performance/views.py:293
+msgid "Self-review saved."
+msgstr "O'z-o'zini baholash saqlandi."
+
+#: performance/views.py:298
+msgid "Feedback saved."
+msgstr "Fikr saqlandi."
+
+#: performance/views.py:317
+msgid "Scores saved."
+msgstr "Ballar saqlandi."
+
+#: performance/views.py:349 performance/views.py:388 performance/views.py:413
+#: performance/views.py:431 performance/views.py:465 performance/views.py:504
+#: performance/views.py:543
+msgid "Permission denied."
+msgstr "Ruxsat rad etildi."
+
+#: performance/views.py:353 performance/views.py:392
+msgid "This review is already completed."
+msgstr "Bu ko'rib chiqish allaqachon tugallangan."
+
+#: performance/views.py:365
+msgid "KPI title is required."
+msgstr "KPI sarlavhasi talab qilinadi."
+
+#: performance/views.py:375
+msgid "KPI added."
+msgstr "KPI qo'shildi."
+
+#: performance/views.py:396
+msgid "KPI removed."
+msgstr "KPI o'chirildi."
+
+#: performance/views.py:418
+msgid "Manager review started."
+msgstr "Menejer baholashi boshlandi."
+
+#: performance/views.py:443
+#, python-format
+msgid "Your %(cycle)s review is complete"
+msgstr "%(cycle)s ko'rib chiqishingiz tugallandi"
+
+#: performance/views.py:444
+#, python-format
+msgid "Overall score: %(score)s/10"
+msgstr "Umumiy ball: %(score)s/10"
+
+#: performance/views.py:449
+msgid "Review completed and employee notified."
+msgstr "Ko'rib chiqish tugallandi va xodim xabardor qilindi."
+
+#: performance/views.py:472
+msgid "AI returned no suggestions. Try again."
+msgstr "AI takliflar bermadi. Qayta urining."
+
+#: performance/views.py:486
+#, python-format
+msgid ""
+"Added %(n)d AI-suggested KPIs. Review them and adjust weights as needed."
+msgstr ""
+
+#: performance/views.py:489 performance/views.py:528 performance/views.py:556
+#, python-format
+msgid "AI not configured: %(err)s"
+msgstr "AI sozlanmagan: %(err)s"
+
+#: performance/views.py:491 performance/views.py:530 performance/views.py:558
+#, python-format
+msgid "AI call failed: %(err)s"
+msgstr "AI chaqiruvi muvaffaqiyatsiz: %(err)s"
+
+#: performance/views.py:508
+msgid "Add manager feedback first, then click \"Score with AI\"."
+msgstr ""
+
+#: performance/views.py:515
+msgid "AI could not score the review. Try adding more detail to the feedback."
+msgstr "AI ko'rib chiqishni baholay olmadi. Ko'proq tafsilot qo'shing."
+
+#: performance/views.py:526
+msgid "AI scored all KPIs. Review and adjust as needed."
+msgstr "AI barcha KPIlarni baholadi. Kerak bo'lsa moslashtiring."
+
+#: performance/views.py:552
+msgid "AI summary generated."
+msgstr "AI xulosasi yaratildi."
+
+#: performance/views.py:554
+msgid "AI returned no summary."
+msgstr "AI xulosa bermadi."
+
+#: reports/templates/reports/index.html:4
+#: reports/templates/reports/index.html:5
+#: reports/templates/reports/index.html:254
+msgid "Reports & Analytics"
+msgstr "Hisobotlar va tahlil"
+
+#: reports/templates/reports/index.html:255
+msgid "Workforce, leave, and attendance insights across the organization."
+msgstr "Tashkilot bo'yicha xodimlar, ta'til va davomat tahlili."
+
+#: reports/templates/reports/index.html:264
+msgid "Export Employees"
+msgstr "Xodimlarni eksport qilish"
+
+#: reports/templates/reports/index.html:272
+msgid "Export Leave"
+msgstr "Ta'tillarni eksport qilish"
+
+#: reports/templates/reports/index.html:280
+msgid "Year"
+msgstr "Yil"
+
+#: reports/templates/reports/index.html:285
+msgid "All time"
+msgstr "Barcha vaqt"
+
+#: reports/templates/reports/index.html:307
+msgid "Workforce"
+msgstr "Xodimlar"
+
+#: reports/templates/reports/index.html:323
+msgid "Attendance"
+msgstr "Davomat"
+
+#: reports/templates/reports/index.html:336
+msgid "All on file"
+msgstr "Jami bazada"
+
+#: reports/templates/reports/index.html:346
+msgid "Approved leave covering today"
+msgstr "Bugungi tasdiqlangan ta'til"
+
+#: reports/templates/reports/index.html:349
+msgid "New Hires"
+msgstr "Yangi xodimlar"
+
+#: reports/templates/reports/index.html:351
+#: reports/templates/reports/index.html:481
+#: reports/templates/reports/index.html:486
+msgid "Last 30 days"
+msgstr "Oxirgi 30 kun"
+
+#: reports/templates/reports/index.html:359
+msgid "Avg Tenure"
+msgstr "O'rtacha staj"
+
+#: reports/templates/reports/index.html:360
+msgid "yrs"
+msgstr "yil"
+
+#: reports/templates/reports/index.html:361
+msgid "Across all employees"
+msgstr "Barcha xodimlar bo'yicha"
+
+#: reports/templates/reports/index.html:367
+msgid "Headcount by Department"
+msgstr "Bo'limlar bo'yicha xodimlar soni"
+
+#: reports/templates/reports/index.html:371
+msgid "Employees by Status"
+msgstr "Holat bo'yicha xodimlar"
+
+#: reports/templates/reports/index.html:375
+msgid "Hires per Month"
+msgstr "Oylik yollash"
+
+#: reports/templates/reports/index.html:375
+#: reports/templates/reports/index.html:441
+msgid "last 12 months"
+msgstr "oxirgi 12 oy"
+
+#: reports/templates/reports/index.html:379
+msgid "Gender Distribution"
+msgstr "Jins bo'yicha taqsimot"
+
+#: reports/templates/reports/index.html:385
+msgid "Top 5 Departments by Headcount"
+msgstr "Xodimlar soni bo'yicha top-5 bo'lim"
+
+#: reports/templates/reports/index.html:395
+msgid "No data"
+msgstr "Ma'lumot yo'q"
+
+#: reports/templates/reports/index.html:410
+msgid "Total Days Used"
+msgstr "Jami ishlatilgan kunlar"
+
+#: reports/templates/reports/index.html:412
+msgid "Approved leave only"
+msgstr "Faqat tasdiqlangan ta'tillar"
+
+#: reports/templates/reports/index.html:415
+msgid "Approval Rate"
+msgstr "Tasdiqlash foizi"
+
+#: reports/templates/reports/index.html:417
+msgid "Of decided requests"
+msgstr "Hal qilingan so'rovlardan"
+
+#: reports/templates/reports/index.html:425
+msgid "Most Used Type"
+msgstr "Eng ko'p ishlatiladigan tur"
+
+#: reports/templates/reports/index.html:427
+msgid "By days approved"
+msgstr "Tasdiqlangan kunlar bo'yicha"
+
+#: reports/templates/reports/index.html:433
+msgid "Leave Days by Department"
+msgstr "Bo'limlar bo'yicha ta'til kunlari"
+
+#: reports/templates/reports/index.html:437
+msgid "Request Status Distribution"
+msgstr "So'rov holati taqsimoti"
+
+#: reports/templates/reports/index.html:441
+msgid "Requests per Month"
+msgstr "Oylik so'rovlar"
+
+#: reports/templates/reports/index.html:445
+msgid "Days by Leave Type"
+msgstr "Ta'til turi bo'yicha kunlar"
+
+#: reports/templates/reports/index.html:451
+msgid "Top 5 Employees by Leave Days Used"
+msgstr "Ishlatilgan ta'til kunlari bo'yicha top-5 xodim"
+
+#: reports/templates/reports/index.html:464
+msgid "No approved leave yet"
+msgstr "Hali tasdiqlangan ta'tillar yo'q"
+
+#: reports/templates/reports/index.html:479
+msgid "Attendance Rate"
+msgstr "Davomat foizi"
+
+#: reports/templates/reports/index.html:484
+msgid "Total Hours"
+msgstr "Jami soatlar"
+
+#: reports/templates/reports/index.html:489
+msgid "Avg Late (min)"
+msgstr "O'rtacha kechikish (min)"
+
+#: reports/templates/reports/index.html:491
+msgid "Per late arrival"
+msgstr "Har bir kechikish uchun"
+
+#: reports/templates/reports/index.html:494
+msgid "Days w/ Absences"
+msgstr "Kelmaslik kunlari"
+
+#: reports/templates/reports/index.html:496
+msgid "Days with at least one"
+msgstr "Kamida bitta bo'lgan kunlar"
+
+#: reports/templates/reports/index.html:502
+msgid "Avg Hours by Department"
+msgstr "Bo'limlar bo'yicha o'rtacha soatlar"
+
+#: reports/templates/reports/index.html:506
+msgid "Attendance Status Distribution"
+msgstr "Davomat holati taqsimoti"
+
+#: reports/templates/reports/index.html:510
+msgid "Daily Attendance Rate (30 days)"
+msgstr "Kunlik davomat foizi (30 kun)"
+
+#: reports/templates/reports/index.html:514
+msgid "Late Minutes by Department"
+msgstr "Bo'limlar bo'yicha kechikish daqiqalari"
+
+#: reports/templates/reports/index.html:520
+msgid "Top 5 Late Employees"
+msgstr "Eng ko'p kechikadigan top-5 xodim"
+
+#: reports/templates/reports/index.html:520
+msgid "last 30 days"
+msgstr "oxirgi 30 kun"
+
+#: reports/templates/reports/index.html:530
+msgid "min"
+msgstr "min"
+
+#: reports/templates/reports/index.html:533
+msgid "No late arrivals — great team!"
+msgstr "Kechikishlar yo'q — ajoyib jamoa!"
+
+#: templates/dashboard_base.html:371
+msgid "Main"
+msgstr "Asosiy"
+
+#: templates/dashboard_base.html:414
+msgid "Time & Attendance"
+msgstr "Vaqt va davomat"
+
+#: templates/dashboard_base.html:471
+msgid "Approvals"
+msgstr "Tasdiqlashlar"
+
+#: templates/dashboard_base.html:554
+msgid "Insights"
+msgstr "Tahlil"
+
+#: templates/dashboard_base.html:561
+msgid "Reports"
+msgstr "Hisobotlar"
+
+#: templates/dashboard_base.html:580
+msgid "Admin Panel"
+msgstr "Admin paneli"
+
+#: templates/dashboard_base.html:622
+msgid "Mark all read"
+msgstr "Barchasini o'qilgan deb belgilash"
+
+#: templates/dashboard_base.html:643
+msgid "No notifications yet"
+msgstr "Hali bildirishnomalar yo'q"
+
+#: templates/dashboard_base.html:649
+msgid "View all notifications"
+msgstr "Barcha bildirishnomalar"
+
+#: templates/dashboard_base.html:676
+msgid "Logout"
+msgstr "Chiqish"
+
+#: venv/lib/python3.14/site-packages/django/contrib/messages/apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/sitemaps/apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/staticfiles/apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/syndication/apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:33
+msgid "…"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:35
+msgid "That page number is not an integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:36
+msgid "That page number is less than 1"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:37
+msgid "That page contains no results"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:70
+msgid "Enter a valid domain name."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:153
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:773
+msgid "Enter a valid URL."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:200
+msgid "Enter a valid integer."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:211
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: venv/lib/python3.14/site-packages/django/core/validators.py:289
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:309
+#: venv/lib/python3.14/site-packages/django/core/validators.py:318
+#: venv/lib/python3.14/site-packages/django/core/validators.py:332
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2220
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:320
+#: venv/lib/python3.14/site-packages/django/utils/ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:514
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:364
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:403
+msgid "Enter a number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/base.py:1633
+#: venv/lib/python3.14/site-packages/django/forms/models.py:932
+msgid "and"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/base.py:1635
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/constraints.py:20
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:134
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:135
+msgid "This field cannot be null."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:136
+msgid "This field cannot be blank."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:137
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:141
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:180
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1161
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1162
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1164
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1214
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1216
+msgid "String (unlimited)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1325
+msgid "Comma-separated integers"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1426
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1430
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1565
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1434
+msgid "Date (without time)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1561
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1569
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1574
+msgid "Date (with time)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1701
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1703
+msgid "Decimal number"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1864
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1868
+msgid "Duration"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1920
+msgid "Email address"
+msgstr "Elektron pochta"
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1945
+msgid "File path"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2023
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2025
+msgid "Floating point number"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2065
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2067
+msgid "Integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2163
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2180
+msgid "Small integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2188
+msgid "IPv4 address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2219
+msgid "IP address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2310
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2311
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2313
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2364
+msgid "Positive big integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2379
+msgid "Positive integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2394
+msgid "Positive small integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2410
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2446
+msgid "Text"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2526
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2530
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2534
+msgid "Time"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2642
+msgid "URL"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2666
+msgid "Raw binary data"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2731
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2733
+msgid "Universally unique identifier"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/files.py:244
+msgid "File"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/files.py:420
+msgid "Image"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/json.py:24
+msgid "A JSON object"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/json.py:26
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:974
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:977
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1271
+msgid "One-to-one relationship"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1328
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1330
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1378
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to
+#. the label
+#: venv/lib/python3.14/site-packages/django/forms/boundfield.py:188
+msgid ":?.!"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:91
+msgid "This field is required."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:313
+msgid "Enter a whole number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:484
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1241
+msgid "Enter a valid date."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:507
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1242
+msgid "Enter a valid time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:534
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:568
+msgid "Enter a valid duration."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:569
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:638
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:639
+msgid "No file was submitted."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:640
+msgid "The submitted file is empty."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:642
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:647
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:715
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:862
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:949
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1621
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:951
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1070
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1619
+msgid "Enter a list of values."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1071
+msgid "Enter a complete value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1313
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1343
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: venv/lib/python3.14/site-packages/django/forms/forms.py:97
+msgid ":"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:65
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:70
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:484
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:499
+msgid "Delete"
+msgstr "O'chirish"
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:925
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:930
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:937
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:946
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1383
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1474
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1623
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:529
+msgid "Currently"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:530
+msgid "Change"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:869
+msgid "Unknown"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:34
+msgctxt "Task"
+msgid "Ready"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:36
+msgctxt "Task"
+msgid "Running"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:38
+msgctxt "Task"
+msgid "Failed"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:40
+msgctxt "Task"
+msgid "Successful"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:878
+msgid "yes,no,maybe"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:908
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:925
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:927
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:929
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:931
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:933
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:935
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:7
+msgid "Monday"
+msgstr "Dushanba"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:8
+msgid "Tuesday"
+msgstr "Seshanba"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:9
+msgid "Wednesday"
+msgstr "Chorshanba"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:10
+msgid "Thursday"
+msgstr "Payshanba"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:11
+msgid "Friday"
+msgstr "Juma"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:12
+msgid "Saturday"
+msgstr "Shanba"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:13
+msgid "Sunday"
+msgstr "Yakshanba"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:18
+msgid "Wed"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:21
+msgid "Sat"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:22
+msgid "Sun"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:25
+msgid "January"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:26
+msgid "February"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:27
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:28
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:29
+msgid "May"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:30
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:31
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:32
+msgid "August"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:33
+msgid "September"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:34
+msgid "October"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:35
+msgid "November"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:36
+msgid "December"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:39
+msgid "jan"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:40
+msgid "feb"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:41
+msgid "mar"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:42
+msgid "apr"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:43
+msgid "may"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:44
+msgid "jun"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:45
+msgid "jul"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:46
+msgid "aug"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:47
+msgid "sep"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:48
+msgid "oct"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:49
+msgid "nov"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:50
+msgid "dec"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/text.py:282
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: venv/lib/python3.14/site-packages/django/utils/text.py:301
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:135
+msgid ", "
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:29
+msgid "Forbidden"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:30
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:34
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:40
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:45
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:54
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:60
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:66
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:64
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:115
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:353
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:384
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:68
+#: venv/lib/python3.14/site-packages/django/views/templates/directory_index.html:8
+#: venv/lib/python3.14/site-packages/django/views/templates/directory_index.html:11
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:7
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:204
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:206
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:208
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:217
+msgid "Django Documentation"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:218
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:226
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:227
+msgid "Get started with Django"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:235
+msgid "Django Community"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:236
+msgid "Connect, get help, or contribute"
+msgstr ""
+
+# --- Leave type labels (LeaveType.CODE_LABELS in leave/models.py) ---
+#: leave/models.py
+msgid "Annual Leave"
+msgstr "Yillik ta'til"
+
+#: leave/models.py
+msgid "Sick Leave"
+msgstr "Kasallik ta'tili"
+
+#: leave/models.py
+msgid "Unpaid Leave"
+msgstr "Haq to'lanmaydigan ta'til"
+
+#: leave/models.py
+msgid "Maternity Leave"
+msgstr "Onalik ta'tili"
+
+
+# --- Department names (Department.translated_name in employees/models.py) ---
+#: employees/models.py
+msgid "Information Technology"
+msgstr "Axborot texnologiyalari"
+
+#: employees/models.py
+msgid "Customer Support"
+msgstr "Mijozlarni qoʻllab-quvvatlash"
+
+#: employees/models.py
+msgid "Human Resources"
+msgstr "Kadrlar boʻlimi"
+
+#: employees/models.py
+msgid "Operations"
+msgstr "Operatsiyalar"
+
+#: employees/models.py
+msgid "Sales & Marketing"
+msgstr "Savdo va marketing"
+
+#: employees/models.py
+msgid "Finance & Accounting"
+msgstr "Moliya va buxgalteriya"
+
+#: employees/models.py
+msgid "TESTER"
+msgstr "Tester"
+

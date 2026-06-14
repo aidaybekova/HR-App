@@ -1,0 +1,182 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} | HR App Admin{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <span class="hr-logo">HR</span>
+        <span class="hr-title">HR App <small>Admin</small></span>
+    </a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --indigo: #4F46E5;
+        --violet: #7C3AED;
+        --bg: #0F172A;
+        --bg-2: #1A2236;
+        --surface: #1E293B;
+        --border: #2D3B52;
+        --text: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent: #34D399;
+    }
+
+    /* Page background */
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* Top header bar */
+    #header {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white;
+        padding: 14px 40px;
+        box-shadow: 0 4px 20px rgba(79, 70, 229, 0.25);
+    }
+    #branding #site-name { margin: 0; }
+    #site-name a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .hr-logo {
+        background: rgba(255, 255, 255, 0.18);
+        color: white; font-weight: 800; font-size: 16px;
+        width: 40px; height: 40px; border-radius: 10px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid rgba(255,255,255,0.25);
+    }
+    .hr-title { color: white; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .hr-title small { font-weight: 400; opacity: 0.8; font-size: 13px; }
+
+    #header a:link, #header a:visited { color: rgba(255,255,255,0.95); }
+    #user-tools { font-size: 12px; color: rgba(255,255,255,0.9); }
+    #user-tools a { border-bottom: none; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Breadcrumbs */
+    div.breadcrumbs {
+        background: var(--bg-2);
+        color: var(--text-muted);
+        padding: 12px 40px;
+        border-bottom: 1px solid var(--border);
+    }
+    div.breadcrumbs a { color: var(--indigo); }
+
+    /* Content area */
+    #content { padding: 30px 40px; }
+    #content-main { }
+
+    /* Module cards (the grouped tables) */
+    .module {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 22px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .module caption,
+    .module h2, .module h3 {
+        background: var(--bg-2);
+        color: var(--text);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .module table { width: 100%; }
+    .module table th, .module table td {
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .module tr:last-child th, .module tr:last-child td { border-bottom: none; }
+    .module tr:hover { background: var(--bg-2); }
+    .module a:link, .module a:visited { color: var(--text); font-weight: 500; }
+    .module a:hover { color: var(--indigo); }
+
+    /* Add / Change links */
+    .addlink, .changelink, .deletelink, .viewlink {
+        font-size: 13px; font-weight: 600;
+    }
+    .addlink { color: var(--accent) !important; }
+    .changelink, .viewlink { color: var(--indigo) !important; }
+
+    /* Right sidebar (recent actions) */
+    #content-related {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 4px 0;
+    }
+    #content-related .module { background: transparent; border: none; box-shadow: none; margin: 0; }
+    #content-related h2 { background: transparent; border-bottom: 1px solid var(--border); }
+    .module h3 { background: transparent; }
+    #recent-actions-module li { color: var(--text-muted); }
+
+    /* Buttons */
+    .button, input[type=submit], input[type=button], .submit-row input, a.button {
+        background: linear-gradient(135deg, var(--indigo), var(--violet));
+        color: white; border: none; border-radius: 9px;
+        padding: 10px 18px; font-weight: 600; font-size: 13px;
+        cursor: pointer; box-shadow: 0 4px 12px rgba(79,70,229,0.3);
+    }
+    .button:hover, input[type=submit]:hover { opacity: 0.92; }
+    .button.default, input[type=submit].default {
+        background: linear-gradient(135deg, var(--accent), #059669);
+    }
+    .deletelink-box a, a.deletelink {
+        background: linear-gradient(135deg, #EF4444, #DC2626) !important;
+        color: white !important;
+    }
+
+    /* Forms */
+    .form-row { border-bottom: 1px solid var(--border); }
+    input[type=text], input[type=password], input[type=email], input[type=number],
+    input[type=url], textarea, select, .vTextField {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 9px 12px;
+    }
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--indigo);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+    }
+    fieldset { border: none; }
+    label { color: var(--text-muted); font-weight: 600; }
+
+    /* Tables / change list */
+    #changelist table thead th {
+        background: var(--bg-2);
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+    }
+    #changelist-filter { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
+    #changelist-filter h2 { background: var(--bg-2); color: var(--text); }
+
+    /* Pagination, messages */
+    .paginator { color: var(--text-muted); }
+    ul.messagelist li { border-radius: 10px; }
+    ul.messagelist li.success { background: rgba(52,211,153,0.15); color: var(--accent); }
+
+    /* Login page */
+    .login #header { border-radius: 0; }
+    .login #container {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .login #content { padding: 30px; }
+
+    a:link, a:visited { color: var(--indigo); }
+</style>
+{% endblock %}

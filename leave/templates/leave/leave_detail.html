@@ -446,7 +446,7 @@
             <div class="hero-emp-name">{{ leave_request.employee.user.full_name }}</div>
             <div class="hero-emp-meta">
                 <span class="hero-emp-id">{{ leave_request.employee.employee_id }}</span>
-                {% if leave_request.employee.department %} · {{ leave_request.employee.department.name }}{% endif %}
+                {% if leave_request.employee.department %} · {{ leave_request.employee.department.translated_name }}{% endif %}
                 {% if leave_request.employee.position %} · {{ leave_request.employee.position.title }}{% endif %}
             </div>
         </div>
@@ -458,18 +458,18 @@
 
     <span class="leave-type-pill-big">
         <span class="leave-type-pill-big-dot" style="background: {{ leave_request.leave_type.color }};"></span>
-        {{ leave_request.leave_type.name }}
+        {{ leave_request.leave_type.display_name }}
     </span>
 
     <div class="date-card">
         <div class="date-col">
             <span class="date-col-label">{% trans "Start" %}</span>
-            <span class="date-col-value">{{ leave_request.start_date|date:"M j, Y" }}</span>
+            <span class="date-col-value">{{ leave_request.start_date|date:"j N Y" }}</span>
         </div>
         <span class="date-arrow">→</span>
         <div class="date-col right">
             <span class="date-col-label">{% trans "End" %}</span>
-            <span class="date-col-value">{{ leave_request.end_date|date:"M j, Y" }}</span>
+            <span class="date-col-value">{{ leave_request.end_date|date:"j N Y" }}</span>
         </div>
     </div>
     <div class="date-card-footer" style="margin-top: 14px; padding-top: 0; border-top: none;">
@@ -550,7 +550,7 @@
                     </div>
                     <div class="timeline-title">{% trans "Request submitted" %}</div>
                     <div class="timeline-meta">
-                        {{ leave_request.created_at|date:"M j, Y · g:i A" }}
+                        {{ leave_request.created_at|date:"j N Y · H:i" }}
                         · {% trans "by" %} {{ leave_request.employee.user.full_name }}
                     </div>
                 </div>
@@ -600,7 +600,7 @@
                         {% endif %}
                     </div>
                     <div class="timeline-meta">
-                        {% if leave_request.decided_at %}{{ leave_request.decided_at|date:"M j, Y · g:i A" }}{% endif %}
+                        {% if leave_request.decided_at %}{{ leave_request.decided_at|date:"j N Y · H:i" }}{% endif %}
                         {% if leave_request.approver %}· {% trans "by" %} {{ leave_request.approver.full_name }}{% endif %}
                     </div>
                     {% if leave_request.decision_comment %}
@@ -623,7 +623,7 @@
             </div>
             <div class="side-row">
                 <span class="side-row-label">{% trans "Type" %}</span>
-                <span class="side-row-value">{{ leave_request.leave_type.name }}</span>
+                <span class="side-row-value">{{ leave_request.leave_type.display_name }}</span>
             </div>
             <div class="side-row">
                 <span class="side-row-label">{% trans "Paid?" %}</span>
@@ -637,12 +637,12 @@
             </div>
             <div class="side-row">
                 <span class="side-row-label">{% trans "Submitted" %}</span>
-                <span class="side-row-value">{{ leave_request.created_at|date:"M j, Y" }}</span>
+                <span class="side-row-value">{{ leave_request.created_at|date:"j N Y" }}</span>
             </div>
             {% if leave_request.decided_at %}
             <div class="side-row">
                 <span class="side-row-label">{% trans "Decided" %}</span>
-                <span class="side-row-value">{{ leave_request.decided_at|date:"M j, Y" }}</span>
+                <span class="side-row-value">{{ leave_request.decided_at|date:"j N Y" }}</span>
             </div>
             {% endif %}
         </div>

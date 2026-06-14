@@ -272,7 +272,7 @@
                     {% for d in form.department.field.queryset %}
                     <option value="{{ d.id }}"
                             {% if form.department.value|stringformat:"s" == d.id|stringformat:"s" %}selected{% endif %}>
-                        {{ d.name }} ({{ d.code }})
+                        {{ d.translated_name }} ({{ d.code }})
                     </option>
                     {% endfor %}
                 </select>

@@ -189,7 +189,7 @@
         </div>
         <div class="notif-row-time">
             <strong>{{ n.created_at|timesince }} {% trans "ago" %}</strong>
-            {{ n.created_at|date:"M j · g:i A" }}
+            {{ n.created_at|date:"j N · H:i" }}
         </div>
     </a>
     {% endfor %}
@@ -236,7 +236,7 @@
         </div>
         <div class="notif-row-time">
             <strong>{{ n.created_at|timesince }} {% trans "ago" %}</strong>
-            {{ n.created_at|date:"M j · g:i A" }}
+            {{ n.created_at|date:"j N · H:i" }}
         </div>
     </a>
     {% endfor %}

@@ -137,7 +137,7 @@
     <div class="period-hero-top">
         <div>
             <h1>{{ period.name }}</h1>
-            <div class="period-hero-month">{{ period.month|date:"F Y" }}</div>
+            <div class="period-hero-month">{{ period.month|date:"E Y" }}</div>
         </div>
         <span class="status-pill {{ period.status|lower }}">{{ period.get_status_display }}</span>
     </div>
@@ -242,7 +242,7 @@
                     <div class="emp-avatar">{{ slip.employee.user.first_name|slice:":1"|upper }}{{ slip.employee.user.last_name|slice:":1"|upper }}</div>
                     <div>
                         <div class="emp-name">{{ slip.employee.user.full_name }}</div>
-                        <div class="emp-meta">{{ slip.employee.department.name|default:"—" }}</div>
+                        <div class="emp-meta">{{ slip.employee.department.translated_name|default:"—" }}</div>
                     </div>
                 </div>
             </td>

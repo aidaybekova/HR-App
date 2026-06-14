@@ -1,7 +1,7 @@
 {% extends "dashboard_base.html" %}
 {% load i18n %}
 
-{% block title %}{{ department.name }} | {% trans "HR App" %}{% endblock %}
+{% block title %}{{ department.translated_name }} | {% trans "HR App" %}{% endblock %}
 {% block top_title %}{% trans "Department" %}{% endblock %}
 
 {% block extra_head %}
@@ -269,7 +269,7 @@
 <!-- ===== HERO ===== -->
 <section class="dept-hero">
     <div class="dept-hero-top">
-        <h1 class="dept-hero-name">{{ department.name }}</h1>
+        <h1 class="dept-hero-name">{{ department.translated_name }}</h1>
         <span class="dept-hero-code">{{ department.code }}</span>
     </div>
 

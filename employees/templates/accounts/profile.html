@@ -1,96 +1,155 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% load i18n %}
 
 {% block title %}{% trans "My Profile" %} | {% trans "HR App" %}{% endblock %}
+{% block top_title %}{% trans "My Profile" %}{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8">
+<style>
+    .profile-grid { display: grid; grid-template-columns: 300px 1fr; gap: 24px; max-width: 1100px; }
+    .profile-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; align-self: start; }
+    .profile-avatar-wrap { position: relative; }
+    .profile-avatar { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-avatar-gradient { background: linear-gradient(135deg, var(--violet), var(--pink)); width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: white; box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+    .avatar-upload-btn { position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; background: var(--indigo); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--bg); }
+    .avatar-upload-btn svg { width: 13px; height: 13px; color: white; }
+    #avatar-input { display: none; }
+    .profile-name { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    .profile-email { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
+    .profile-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-admin { background: rgba(239,68,68,0.15); color: #F87171; border: 1px solid rgba(239,68,68,0.3); }
+    .badge-staff { background: rgba(245,158,11,0.15); color: #FCD34D; border: 1px solid rgba(245,158,11,0.3); }
+    .badge-employee { background: rgba(99,102,241,0.15); color: #A5B4FC; border: 1px solid rgba(99,102,241,0.3); }
+    .profile-divider { width: 100%; height: 1px; background: var(--border); }
+    .profile-meta { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .profile-meta-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .profile-meta-label { color: var(--text-muted); }
+    .profile-meta-value { color: var(--text); font-weight: 500; }
+    .details-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .section-title { font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .details-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .detail-field { display: flex; flex-direction: column; gap: 6px; }
+    .detail-field.full { grid-column: 1 / -1; }
+    .detail-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .profile-input { width: 100%; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 500; color: var(--text); font-family: inherit; transition: border-color 0.15s; outline: none; }
+    .profile-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79,70,229,0.15); }
+    .profile-input::placeholder { color: var(--text-dim); font-weight: 400; }
+    .profile-input:disabled { opacity: 0.45; cursor: not-allowed; }
+    textarea.profile-input { resize: vertical; min-height: 90px; }
+    .save-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--indigo), var(--violet)); color: white; border: none; border-radius: 10px; padding: 12px 24px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; box-shadow: 0 4px 14px rgba(79,70,229,0.4); transition: opacity 0.15s; }
+    .save-btn:hover { opacity: 0.9; }
+</style>
 
-        {# Page header #}
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0">{% trans "My Profile" %}</h2>
-            <form method="post" action="{% url 'accounts:logout' %}" class="mb-0">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-danger">
-                    {% trans "Logout" %}
-                </button>
-            </form>
+{# Flash messages are rendered once, globally, by dashboard_base.html. #}
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="profile-grid">
+
+    <div class="profile-card">
+        <div class="profile-avatar-wrap">
+            {% if user.avatar %}
+                <div class="profile-avatar"><img src="{{ user.avatar.url }}" alt="avatar"></div>
+            {% else %}
+                <div class="profile-avatar-gradient">{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</div>
+            {% endif %}
+            <label class="avatar-upload-btn" for="avatar-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </label>
+            <input type="file" id="avatar-input" name="avatar" accept="image/*" onchange="previewAvatar(this)">
         </div>
+        <div>
+            <div class="profile-name">{{ user.first_name }} {{ user.last_name }}</div>
+            <div class="profile-email">{{ user.email }}</div>
+        </div>
+        {% if user.is_superuser %}<span class="profile-badge badge-admin">{% trans "Administrator" %}</span>
+        {% elif user.is_staff %}<span class="profile-badge badge-staff">{% trans "Staff" %}</span>
+        {% else %}<span class="profile-badge badge-employee">{% trans "Employee" %}</span>{% endif %}
+        <div class="profile-divider"></div>
+        <div class="profile-meta">
+            <div class="profile-meta-item"><span class="profile-meta-label">{% trans "Joined" %}</span><span class="profile-meta-value">{{ user.date_joined|date:"d M Y" }}</span></div>
+            <div class="profile-meta-item"><span class="profile-meta-label">{% trans "Last login" %}</span><span class="profile-meta-value">{% if user.last_login %}{{ user.last_login|date:"d M Y, H:i" }}{% else %}—{% endif %}</span></div>
+            {% if user.department %}<div class="profile-meta-item"><span class="profile-meta-label">{% trans "Department" %}</span><span class="profile-meta-value">{{ user.department }}</span></div>{% endif %}
+            {% if user.position %}<div class="profile-meta-item"><span class="profile-meta-label">{% trans "Position" %}</span><span class="profile-meta-value">{{ user.position }}</span></div>{% endif %}
+        </div>
+    </div>
 
-        {# Profile card #}
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-
-                {# Avatar + name section #}
-                <div class="d-flex align-items-center mb-4">
-                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
-                         style="width: 80px; height: 80px; font-size: 32px; font-weight: 600;">
-                        {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
-                    </div>
-                    <div>
-                        <h4 class="mb-1">{{ user.first_name }} {{ user.last_name }}</h4>
-                        <p class="text-muted mb-0">{{ user.email }}</p>
-                    </div>
-                </div>
-
-                <hr>
-
-                {# Profile details #}
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="text-muted small">{% trans "First name" %}</div>
-                        <div class="fw-medium">{{ user.first_name|default:"—" }}</div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="text-muted small">{% trans "Last name" %}</div>
-                        <div class="fw-medium">{{ user.last_name|default:"—" }}</div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="text-muted small">{% trans "Email" %}</div>
-                        <div class="fw-medium">{{ user.email }}</div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="text-muted small">{% trans "Account type" %}</div>
-                        <div class="fw-medium">
-                            {% if user.is_superuser %}
-                                <span class="badge bg-danger">{% trans "Administrator" %}</span>
-                            {% elif user.is_staff %}
-                                <span class="badge bg-warning text-dark">{% trans "Staff" %}</span>
-                            {% else %}
-                                <span class="badge bg-secondary">{% trans "Employee" %}</span>
-                            {% endif %}
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="text-muted small">{% trans "Date joined" %}</div>
-                        <div class="fw-medium">{{ user.date_joined|date:"d M Y, H:i" }}</div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="text-muted small">{% trans "Last login" %}</div>
-                        <div class="fw-medium">
-                            {% if user.last_login %}
-                                {{ user.last_login|date:"d M Y, H:i" }}
-                            {% else %}
-                                —
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-
+    <div class="details-card">
+        <div class="section-title">{% trans "Personal information" %}</div>
+        <div class="details-row">
+            <div class="detail-field">
+                <label class="detail-label" for="id_first_name">{% trans "First name" %}</label>
+                {{ form.first_name }}
+            </div>
+            <div class="detail-field">
+                <label class="detail-label" for="id_last_name">{% trans "Last name" %}</label>
+                {{ form.last_name }}
+            </div>
+            <div class="detail-field">
+                <label class="detail-label">{% trans "Email" %}</label>
+                <input class="profile-input" type="email" value="{{ user.email }}" disabled>
+            </div>
+            <div class="detail-field">
+                <label class="detail-label" for="id_phone">{% trans "Phone" %}</label>
+                {{ form.phone }}
+            </div>
+            <div class="detail-field">
+                <label class="detail-label" for="id_date_of_birth">{% trans "Date of birth" %}</label>
+                {{ form.date_of_birth }}
+            </div>
+            <div class="detail-field">
+                <label class="detail-label" for="id_address">{% trans "Address" %}</label>
+                {{ form.address }}
             </div>
         </div>
 
-        {# Future actions placeholder #}
-        <div class="text-center mt-3">
-            <small class="text-muted">{% trans "Edit profile feature coming soon" %}</small>
+        <div class="section-title">{% trans "Work" %}</div>
+        <div class="details-row">
+            <div class="detail-field">
+                <label class="detail-label" for="id_department">{% trans "Department" %}</label>
+                {{ form.department }}
+            </div>
+            <div class="detail-field">
+                <label class="detail-label" for="id_position">{% trans "Position / Job title" %}</label>
+                {{ form.position }}
+            </div>
         </div>
 
+        <div class="section-title">{% trans "Education" %}</div>
+        <div class="details-row">
+            <div class="detail-field full">
+                <label class="detail-label" for="id_university">{% trans "University" %}</label>
+                {{ form.university }}
+            </div>
+        </div>
+
+        <div class="section-title">{% trans "About me" %}</div>
+        <div class="detail-field">
+            <label class="detail-label" for="id_bio">{% trans "Bio" %}</label>
+            {{ form.bio }}
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; padding-top:4px;">
+            <button type="submit" class="save-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                {% trans "Save changes" %}
+            </button>
+        </div>
     </div>
+
 </div>
+</form>
+
+<script>
+function previewAvatar(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const wrap = input.closest('.profile-avatar-wrap');
+        const existing = wrap.querySelector('.profile-avatar, .profile-avatar-gradient');
+        if (existing) existing.outerHTML = '<div class="profile-avatar"><img src="' + e.target.result + '" alt="avatar"></div>';
+    };
+    reader.readAsDataURL(input.files[0]);
+}
+</script>
 {% endblock %}

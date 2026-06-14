@@ -238,7 +238,7 @@
         </div>
         {% for dept in by_department %}
         <div class="dept-row">
-            <div class="dept-name">{{ dept.name }}</div>
+            <div class="dept-name">{{ dept.translated_name }}</div>
             <div class="dept-bar-track">
                 <div class="dept-bar-fill"
                      style="width: {% widthratio dept.emp_count max_dept_count 100 %}%;"></div>
@@ -265,7 +265,7 @@
                 <div class="hire-name">{{ emp.user.full_name }}</div>
                 <div class="hire-meta">{{ emp.position.title }} · {{ emp.department.code }}</div>
             </div>
-            <div class="hire-date">{{ emp.hire_date|date:"M d" }}</div>
+            <div class="hire-date">{{ emp.hire_date|date:"d M" }}</div>
         </div>
         {% empty %}
         <div class="empty-state">{% trans "No recent hires." %}</div>
@@ -320,11 +320,11 @@
         </div>
         {% if my_employee %}
         <div class="my-field-label">{% trans "Department" %}</div>
-        <div class="my-field-value">{{ my_employee.department.name }}</div>
+        <div class="my-field-value">{{ my_employee.department.translated_name }}</div>
         <div class="my-field-label">{% trans "Position" %}</div>
         <div class="my-field-value">{{ my_employee.position.title }}</div>
         <div class="my-field-label">{% trans "Hire Date" %}</div>
-        <div class="my-field-value">{{ my_employee.hire_date|date:"F j, Y" }}</div>
+        <div class="my-field-value">{{ my_employee.hire_date|date:"j E Y" }}</div>
         {% endif %}
     </div>
 </section>
@@ -342,7 +342,7 @@
             <div class="my-field-value">{{ my_employee.employee_id }}</div>
 
             <div class="my-field-label">{% trans "Department" %}</div>
-            <div class="my-field-value">{{ my_employee.department.name }}</div>
+            <div class="my-field-value">{{ my_employee.department.translated_name }}</div>
 
             <div class="my-field-label">{% trans "Position" %}</div>
             <div class="my-field-value">{{ my_employee.position.title }}</div>
@@ -352,7 +352,7 @@
             <div class="my-field-value">{{ my_employee.get_status_display }}</div>
 
             <div class="my-field-label">{% trans "Hire Date" %}</div>
-            <div class="my-field-value">{{ my_employee.hire_date|date:"F j, Y" }}</div>
+            <div class="my-field-value">{{ my_employee.hire_date|date:"j E Y" }}</div>
 
             {% if my_employee.manager %}
             <div class="my-field-label">{% trans "Manager" %}</div>

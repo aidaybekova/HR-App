@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _
 
 
 class Department(models.Model):
@@ -40,6 +40,14 @@ class Department(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.code})'
+
+    @property
+    def translated_name(self):
+        """Department names are stored canonically (English) in the DB. Pass the
+        stored name through gettext so it renders in the active language when a
+        translation exists (see the department entries in locale/*/LC_MESSAGES).
+        Names without a translation fall back to the canonical value."""
+        return gettext(self.name)
 
 
 class Position(models.Model):

@@ -290,7 +290,7 @@
         <select name="department" class="filter-select">
             <option value="">{% trans "All departments" %}</option>
             {% for d in departments_for_filter %}
-            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+            <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.translated_name }}</option>
             {% endfor %}
         </select>
     </div>

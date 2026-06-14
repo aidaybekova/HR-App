@@ -126,7 +126,7 @@
                 </div>
             </td>
             <td>{{ r.cycle.name }}</td>
-            <td>{{ r.employee.department.name|default:"—" }}</td>
+            <td>{{ r.employee.department.translated_name|default:"—" }}</td>
             <td><span class="status-pill {{ r.status|lower }}">{{ r.get_status_display }}</span></td>
             <td class="score-cell">
                 {% if r.overall_score > 0 %}

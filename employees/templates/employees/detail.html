@@ -271,7 +271,7 @@
     <div class="profile-info">
         <h1 class="profile-name">{{ employee.user.full_name }}</h1>
         <div class="profile-meta">
-            <strong>{{ employee.position.title }}</strong> · {{ employee.department.name }}
+            <strong>{{ employee.position.title }}</strong> · {{ employee.department.translated_name }}
         </div>
         <div class="profile-id-row">
             <span class="profile-emp-id">{{ employee.employee_id }}</span>
@@ -329,7 +329,7 @@
                 <div>
                     <div class="field-label">{% trans "Date of birth" %}</div>
                     <div class="field-value {% if not employee.date_of_birth %}empty{% endif %}">
-                        {{ employee.date_of_birth|date:"F j, Y"|default:_("Not provided") }}
+                        {{ employee.date_of_birth|date:"j E Y"|default:_("Not provided") }}
                     </div>
                 </div>
                 <div>
@@ -381,7 +381,7 @@
             <div class="field-grid">
                 <div>
                     <div class="field-label">{% trans "Department" %}</div>
-                    <div class="field-value">{{ employee.department.name }}</div>
+                    <div class="field-value">{{ employee.department.translated_name }}</div>
                 </div>
                 <div>
                     <div class="field-label">{% trans "Position" %}</div>
@@ -408,7 +408,7 @@
 
                 <div>
                     <div class="field-label">{% trans "Hire date" %}</div>
-                    <div class="field-value">{{ employee.hire_date|date:"F j, Y" }}</div>
+                    <div class="field-value">{{ employee.hire_date|date:"j E Y" }}</div>
                 </div>
                 <div>
                     <div class="field-label">{% trans "Status" %}</div>
@@ -418,7 +418,7 @@
                 {% if employee.termination_date %}
                 <div>
                     <div class="field-label">{% trans "Termination date" %}</div>
-                    <div class="field-value">{{ employee.termination_date|date:"F j, Y" }}</div>
+                    <div class="field-value">{{ employee.termination_date|date:"j E Y" }}</div>
                 </div>
                 {% endif %}
             </div>

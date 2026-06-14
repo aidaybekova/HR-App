@@ -173,3 +173,8 @@ LOGOUT_REDIRECT_URL = 'accounts:login'
 # Payroll settings
 PAYROLL_INCOME_TAX_RATE = 12  # Uzbekistan flat personal income tax, in percent
 PAYROLL_CURRENCY = 'UZS'
+USE_L10N = True
+
+USE_L10N = True
+
+USE_L10N = True

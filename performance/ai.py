@@ -1,10 +1,10 @@
 """
-Gemini AI service for performance reviews (using the new google-genai SDK).
+AI service for performance reviews — via OpenRouter (OpenAI-compatible API).
 
-Three functions:
-- suggest_kpis(employee)       → AI generates role-appropriate KPIs
-- score_review(review, text)   → AI fills in KPI scores from manager's narrative
-- generate_summary(review)     → AI writes a final review summary paragraph
+Works from Uzbekistan (unlike Gemini free tier). Three functions:
+- suggest_kpis(employee)       -> AI generates role-appropriate KPIs
+- score_review(review, text)   -> AI fills in KPI scores from manager's narrative
+- generate_summary(review)     -> AI writes a final review summary paragraph
 """
 
 import json
@@ -12,7 +12,7 @@ import logging
 import os
 import re
 
-from google import genai
+from openai import OpenAI
 
 logger = logging.getLogger(__name__)
 
@@ -21,28 +21,49 @@ logger = logging.getLogger(__name__)
 # Configuration
 # ===========================================================================
 
-MODEL_NAME = 'gemini-2.0-flash'
+# Pick any model from https://openrouter.ai/models
+#   'google/gemini-2.0-flash-001'        (cheap, fast)
+#   'meta-llama/llama-3.3-70b-instruct'  (strong, low cost)
+#   'deepseek/deepseek-chat'             (very cheap, capable)
+MODEL_NAME = os.environ.get('AI_MODEL', 'openai/gpt-oss-120b:free')
 
-_api_key = os.environ.get('GEMINI_API_KEY', '')
+_api_key = os.environ.get('OPENROUTER_API_KEY', '')
 _client = None
 
 if _api_key:
-    _client = genai.Client(api_key=_api_key)
+    _client = OpenAI(
+        base_url='https://openrouter.ai/api/v1',
+        api_key=_api_key,
+    )
 else:
-    logger.warning('GEMINI_API_KEY not set — AI features will not work.')
+    logger.warning('OPENROUTER_API_KEY not set — AI features will not work.')
 
 
 def _get_client():
     if not _client:
         raise RuntimeError(
-            'GEMINI_API_KEY environment variable not set. '
+            'OPENROUTER_API_KEY environment variable not set. '
             'Add it to your .env file at the project root.'
         )
     return _client
 
 
+def _complete(prompt):
+    """Send a single prompt, return the model's text response."""
+    client = _get_client()
+    response = client.chat.completions.create(
+        model=MODEL_NAME,
+        messages=[{'role': 'user', 'content': prompt}],
+        extra_headers={
+            'HTTP-Referer': 'http://localhost:8000',
+            'X-Title': 'HR App',
+        },
+    )
+    return response.choices[0].message.content or ''
+
+
 def _extract_json(text):
-    """Gemini sometimes wraps JSON in ```json ... ``` fences. Strip and parse."""
+    """Models sometimes wrap JSON in ```json ... ``` fences. Strip and parse."""
     text = text.strip()
     text = re.sub(r'^```(?:json)?\s*', '', text)
     text = re.sub(r'\s*```$', '', text)
@@ -87,12 +108,7 @@ Return ONLY a valid JSON array, no other text, no markdown. Format:
 ]
 """
 
-    client = _get_client()
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
-    text = response.text or ''
+    text = _complete(prompt)
 
     try:
         kpis = _extract_json(text)
@@ -170,12 +186,7 @@ Return ONLY a valid JSON object, no markdown:
 }}
 """
 
-    client = _get_client()
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
-    text = response.text or ''
+    text = _complete(prompt)
 
     try:
         parsed = _extract_json(text)
@@ -231,9 +242,4 @@ acknowledge areas for improvement, and end with one clear development suggestion
 Plain prose only, no bullet points, no markdown, no headings.
 """
 
-    client = _get_client()
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
-    return (response.text or '').strip()
+    return _complete(prompt).strip()

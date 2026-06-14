@@ -168,7 +168,7 @@ def report_dashboard(request):
         .annotate(n=Count('employees'))
         .order_by('-n')
     )
-    by_dept_data = [{'label': d.name, 'count': d.n} for d in by_dept_qs]
+    by_dept_data = [{'label': d.translated_name, 'count': d.n} for d in by_dept_qs]
 
     # Gender distribution (donut)
     gender_dist_qs = emp_qs.values('gender').annotate(n=Count('id'))
@@ -240,7 +240,7 @@ def report_dashboard(request):
         .order_by('-days')
     )
     by_dept_leave_data = [
-        {'label': d.name, 'count': float(d.days or 0)}
+        {'label': d.translated_name, 'count': float(d.days or 0)}
         for d in by_dept_leave_qs
     ]
 
@@ -292,7 +292,7 @@ def report_dashboard(request):
         {
             'name': e.user.full_name,
             'employee_id': e.employee_id,
-            'department': e.department.name if e.department else '—',
+            'department': e.department.translated_name if e.department else '—',
             'days': float(e.days or 0),
         }
         for e in top_employees_qs
@@ -361,7 +361,7 @@ def report_dashboard(request):
         .order_by('-avg_h')
     )
     avg_hours_by_dept_data = [
-        {'label': d.name, 'count': round(float(d.avg_h or 0), 2)}
+        {'label': d.translated_name, 'count': round(float(d.avg_h or 0), 2)}
         for d in avg_hours_by_dept_qs
     ]
 
@@ -378,7 +378,7 @@ def report_dashboard(request):
         .order_by('-late')
     )
     late_by_dept_data = [
-        {'label': d.name, 'count': int(d.late or 0)}
+        {'label': d.translated_name, 'count': int(d.late or 0)}
         for d in late_by_dept_qs
     ]
 
@@ -423,7 +423,7 @@ def report_dashboard(request):
         {
             'name': e.user.full_name,
             'employee_id': e.employee_id,
-            'department': e.department.name if e.department else '—',
+            'department': e.department.translated_name if e.department else '—',
             'late': int(e.late or 0),
         }
         for e in top_late_qs

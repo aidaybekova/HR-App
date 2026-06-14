@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe manage.py check)",
+      "Bash(.venv/Scripts/python.exe manage.py test)",
+      "Bash(.venv/Scripts/python.exe manage.py test payroll performance employees)",
+      "Bash(git check-ignore *)",
+      "Bash(.venv/Scripts/python.exe manage.py makemigrations performance)",
+      "Bash(.venv/Scripts/python.exe manage.py migrate performance)",
+      "Bash(grep -E \"\\\\.env$|sqlite\")",
+      "Bash(git rm *)",
+      "Bash(grep -E \"\\(^|/\\)\\\\.env$|sqlite|\\\\.idea/\")",
+      "Bash(git commit *)",
+      "Bash(git ls-tree *)",
+      "Bash(git add *)"
+    ]
+  }
+}

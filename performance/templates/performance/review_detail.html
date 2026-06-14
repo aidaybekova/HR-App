@@ -417,7 +417,7 @@
             <div class="review-emp-name">{{ review.employee.user.full_name }}</div>
             <div class="review-emp-meta">
                 {{ review.employee.employee_id }}
-                {% if review.employee.department %} · {{ review.employee.department.name }}{% endif %}
+                {% if review.employee.department %} · {{ review.employee.department.translated_name }}{% endif %}
                 {% if review.employee.position %} · {{ review.employee.position.title }}{% endif %}
             </div>
         </div>
@@ -692,7 +692,7 @@
 <div class="complete-bar">
     <div class="complete-bar-text">
         ✓ <strong>{% trans "Review completed" %}</strong>
-        {% if review.completed_at %} {% trans "on" %} {{ review.completed_at|date:"M j, Y" }}{% endif %}
+        {% if review.completed_at %} {% trans "on" %} {{ review.completed_at|date:"j N Y" }}{% endif %}
         {% if review.reviewed_by %} {% trans "by" %} {{ review.reviewed_by.full_name }}{% endif %}
     </div>
 </div>

@@ -248,7 +248,7 @@
                     {% for lt in form.leave_type.field.queryset %}
                     <option value="{{ lt.id }}"
                             {% if form.leave_type.value|stringformat:"s" == lt.id|stringformat:"s" %}selected{% endif %}>
-                        {{ lt.name }}{% if lt.default_days_per_year > 0 %} · {{ lt.default_days_per_year }} {% trans "days/year" %}{% endif %}
+                        {{ lt.display_name }}{% if lt.default_days_per_year > 0 %} · {{ lt.default_days_per_year }} {% trans "days/year" %}{% endif %}
                     </option>
                     {% endfor %}
                 </select>

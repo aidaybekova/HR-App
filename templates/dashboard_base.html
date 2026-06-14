@@ -335,6 +335,21 @@
 
         .content { padding: 32px; flex: 1; }
 
+        /* ====== FLASH MESSAGES ====== */
+        .messages { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .alert {
+            display: flex; align-items: center; gap: 10px;
+            padding: 13px 18px; border-radius: 10px;
+            font-size: 13px; font-weight: 500;
+            border: 1px solid transparent;
+        }
+        .alert svg { flex-shrink: 0; }
+        .alert-success { background: rgba(16,185,129,0.10); border-color: rgba(16,185,129,0.30); color: #6EE7B7; }
+        .alert-info    { background: rgba(79,70,229,0.10);  border-color: rgba(79,70,229,0.30);  color: #A5B4FC; }
+        .alert-warning { background: rgba(245,158,11,0.10); border-color: rgba(245,158,11,0.30); color: #FCD34D; }
+        .alert-error,
+        .alert-danger  { background: rgba(239,68,68,0.10);  border-color: rgba(239,68,68,0.30);  color: #F87171; }
+
         /* ====== UTILITIES ====== */
         .page-header { margin-bottom: 28px; }
         .page-title {
@@ -680,6 +695,16 @@
     </header>
 
     <main class="content">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="alert alert-{{ message.tags|default:'info' }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ message }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 </div>

@@ -57,7 +57,7 @@
         <tr onclick="window.location='{% url 'payroll:payslip_detail' pk=slip.pk %}'">
             <td>
                 <div class="period-name">{{ slip.period.name }}</div>
-                <div class="period-month">{{ slip.period.month|date:"F Y" }}</div>
+                <div class="period-month">{{ slip.period.month|date:"E Y" }}</div>
             </td>
             <td class="num">{{ slip.gross_pay|floatformat:0 }} {{ slip.currency }}</td>
             <td class="num">{{ slip.total_deductions|floatformat:0 }} {{ slip.currency }}</td>

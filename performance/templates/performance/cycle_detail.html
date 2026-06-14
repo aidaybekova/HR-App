@@ -255,7 +255,7 @@
     <div class="cycle-hero-top">
         <div>
             <h1>{{ cycle.name }}</h1>
-            <div class="cycle-hero-dates">{{ cycle.start_date|date:"M j, Y" }} → {{ cycle.end_date|date:"M j, Y" }}</div>
+            <div class="cycle-hero-dates">{{ cycle.start_date|date:"j N Y" }} → {{ cycle.end_date|date:"j N Y" }}</div>
         </div>
         <span class="cycle-status-pill {{ cycle.status|lower }}">{{ cycle.get_status_display }}</span>
     </div>
@@ -342,7 +342,7 @@
                     </div>
                 </div>
             </td>
-            <td>{{ r.employee.department.name|default:"—" }}</td>
+            <td>{{ r.employee.department.translated_name|default:"—" }}</td>
             <td>{{ r.employee.position.title|default:"—" }}</td>
             <td><span class="status-pill {{ r.status|lower }}">{{ r.get_status_display }}</span></td>
             <td class="score-cell">

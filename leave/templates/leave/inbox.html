@@ -342,13 +342,13 @@
                 <div class="req-emp-name">{{ r.employee.user.full_name }}</div>
                 <div class="req-emp-meta">
                     <span class="req-emp-id">{{ r.employee.employee_id }}</span>
-                    {% if r.employee.department %} · {{ r.employee.department.name }}{% endif %}
+                    {% if r.employee.department %} · {{ r.employee.department.translated_name }}{% endif %}
                     {% if r.employee.position %} · {{ r.employee.position.title }}{% endif %}
                 </div>
             </div>
             <span class="req-leave-pill">
                 <span class="req-leave-pill-dot"></span>
-                {{ r.leave_type.name }}
+                {{ r.leave_type.display_name }}
             </span>
             <a href="{% url 'leave:detail' pk=r.pk %}" class="view-detail-link" title="{% trans 'View details' %}">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -361,11 +361,11 @@
         <div class="req-details">
             <div class="req-detail">
                 <span class="req-detail-label">{% trans "Start" %}</span>
-                <span class="req-detail-value">{{ r.start_date|date:"M j, Y" }}</span>
+                <span class="req-detail-value">{{ r.start_date|date:"j N Y" }}</span>
             </div>
             <div class="req-detail">
                 <span class="req-detail-label">{% trans "End" %}</span>
-                <span class="req-detail-value">{{ r.end_date|date:"M j, Y" }}</span>
+                <span class="req-detail-value">{{ r.end_date|date:"j N Y" }}</span>
             </div>
             <div class="req-detail">
                 <span class="req-detail-label">{% trans "Days" %}</span>
@@ -373,7 +373,7 @@
             </div>
             <div class="req-detail">
                 <span class="req-detail-label">{% trans "Submitted" %}</span>
-                <span class="req-detail-value">{{ r.created_at|date:"M j" }}</span>
+                <span class="req-detail-value">{{ r.created_at|date:"j N" }}</span>
             </div>
         </div>
 

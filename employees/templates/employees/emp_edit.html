@@ -230,7 +230,7 @@
         <div class="edit-hero-name">{{ employee.user.full_name }}</div>
         <div class="edit-hero-meta">
             <span class="edit-hero-id">{{ employee.employee_id }}</span>
-            {% if employee.department %}{{ employee.department.name }}{% endif %}
+            {% if employee.department %}{{ employee.department.translated_name }}{% endif %}
             {% if employee.position %} · {{ employee.position.title }}{% endif %}
         </div>
     </div>
